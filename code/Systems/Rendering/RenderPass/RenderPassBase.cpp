@@ -40,7 +40,7 @@ namespace Systems
 			Systems::MaterialRendering::Bind(*obj.m_pMaterial, perObjectData, perFrameData, lightsConstBuffer);
 
 			int32_t shadowMapsRootSigIndex = pMaterial->GetShadowMapsRootSigIndex();
-			if (shadowMapsRootSigIndex != -1)
+			if (shadowMapsRootSigIndex != -1 && pShadowMapSrvHeap)
 			{
 				ID3D12DescriptorHeap* pDescriptorHeap[] = { pShadowMapSrvHeap->GetHeap() };
 				renderModule.GetRenderCommandList()->SetDescriptorHeaps(_countof(pDescriptorHeap), pDescriptorHeap);
