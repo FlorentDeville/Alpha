@@ -75,6 +75,7 @@
     <ClInclude Include="Reflection\ReflectionCoreTypes.h" />
     <ClInclude Include="Reflection\ReflectionStandardTypes.h" />
     <ClInclude Include="Reflection\ReflectionSystemsTypes.h" />
+    <ClInclude Include="Rendering\Debug\DebugRenderer.h" />
     <ClInclude Include="Rendering\MaterialRendering.h" />
     <ClInclude Include="Rendering\Renderable\RenderableCamera.h" />
     <ClInclude Include="Rendering\Renderable\RenderableLight.h" />
@@ -147,6 +148,7 @@
     <ClCompile Include="Reflection\ReflectionCoreTypes.cpp" />
     <ClCompile Include="Reflection\ReflectionStandardTypes.cpp" />
     <ClCompile Include="Reflection\ReflectionSystemsTypes.cpp" />
+    <ClCompile Include="Rendering\Debug\DebugRenderer.cpp" />
     <ClCompile Include="Rendering\MaterialRendering.cpp" />
     <ClCompile Include="Rendering\Renderable\RenderableObject.cpp" />
     <ClCompile Include="Rendering\Renderable\RenderableScene.cpp" />

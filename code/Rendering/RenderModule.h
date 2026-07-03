@@ -82,11 +82,7 @@ namespace Rendering
 
 		void SetScissorRectangle(const D3D12_RECT& rect);
 
-		void RenderPrimitiveCylinder(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe);
-		void RenderPrimitiveCone(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe);
-		void RenderPrimitiveTorus(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe);
-		void RenderPrimitiveCube(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe);
-		void RenderPrimitiveSphere(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe);
+		void RenderDebugMesh(const Mesh* pMesh) const;
 
 		void ExecuteRenderCommand();
 
@@ -179,20 +175,7 @@ namespace Rendering
 	public:
 		UINT m_currentBackBufferIndex;
 
-		Mesh* m_pCylinderMesh;
-		Mesh* m_pConeMesh;
-		Mesh* m_pTorusMesh;
-		Mesh* m_pCubeMesh;
-		Mesh* m_pSphereMesh;
-
 	private:
-
-		PipelineState* m_pBaseShapePso;
-		RootSignature* m_pBaseShapeRootSig;
-
-		PipelineState* m_pDebugWireframePso;
-		RootSignature* m_pDebugWireframeRootSig;
-
 		ID3D12Resource* m_pBackBuffers[m_numFrames];
 		ID3D12Resource* m_pMainDepthBuffer;
 		D3D12_CPU_DESCRIPTOR_HANDLE m_mainRTV[m_numFrames];
@@ -211,8 +194,5 @@ namespace Rendering
 
 		void ResizeSwapChain(uint32_t width, uint32_t height);
 		void ResizeDepthBuffer(uint32_t width, uint32_t height, ID3D12Resource** pResource, D3D12_CPU_DESCRIPTOR_HANDLE dsv);
-
-	public:
-		void RenderBaseShape(const Mesh* pMesh, const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe) const;
 	};
 }

@@ -4,7 +4,7 @@
 
 #include "Systems/Rendering/Renderable/RenderableObject.h"
 
-#include "Rendering/RenderModule.h"
+#include "Systems/Rendering/Debug/DebugRenderer.h"
 
 namespace Systems
 {
@@ -16,7 +16,7 @@ namespace Systems
 
 	void RenderableObject::DebugSphere(const Core::Vec4f& center, float radius, const Core::Float4& color, bool wireframe)
 	{
-		m_pMesh = Rendering::RenderModule::Get().m_pSphereMesh;
+		m_pMesh = DebugRenderer::GetSphereMesh();
 		m_pMaterial = nullptr;
 		
 		Core::Mat44f translation = Core::Mat44f::CreateTranslationMatrix(center);
