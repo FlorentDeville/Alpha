@@ -29,8 +29,12 @@
 #include "Rendering/ConstantBuffer/LightsCBuffer.h"
 #include "Rendering/ConstantBuffer/PerFrameCBuffer.h"
 #include "Rendering/ConstantBuffer/PerObjectCBuffer.h"
+#include "Rendering/PipelineState/PipelineState.h"
+#include "Rendering/PipelineState/PipelineStateDesc.h"
 #include "Rendering/RenderModule.h"
 #include "Rendering/RenderTargets/RenderTarget.h"
+#include "Rendering/RootSignature/RootSignatureMgr.h"
+#include "Rendering/Shaders/ShaderMgr.h"
 #include "Rendering/Texture/Texture.h"
 
 #include "Systems/Assets/AssetObjects/AssetUtil.h"
@@ -39,6 +43,8 @@
 #include "Systems/Clock/Clock.h"
 #include "systems/Rendering/Debug/DebugRenderer.h"
 #include "Systems/Rendering/MaterialRendering.h"
+#include "Systems/Rendering/Renderable/RenderableScene.h"
+#include "Systems/Rendering/RenderPass/RenderPassBase.h"
 
 #include "Widgets/Icon.h"
 #include "Widgets/Menu.h"
@@ -118,6 +124,9 @@ namespace Editors
 		, m_pGizmo(nullptr)
 		, m_pGizmoModel(nullptr)
 		, m_selectedAttachPoint(UINT32_MAX)
+		, m_pRenderPassBase(nullptr)
+		, m_pCopyPso(nullptr)
+		, m_pCopyRootSig(nullptr)
 	{
 		m_cameraEuler = Core::Vec4f(0, 0, 0, 1);
 		m_cameraTarget = Core::Vec4f(0, 0, 0, 1);
@@ -133,6 +142,12 @@ namespace Editors
 
 		delete m_pGizmo;
 		m_pGizmo = nullptr;
+
+		delete m_pRenderPassBase;
+		m_pRenderPassBase = nullptr;
+
+		delete m_pCopyPso;
+		m_pCopyPso = nullptr;
 	}
 
 	void MeshEditor::CreateEditor(const EditorParameter& param)
@@ -185,6 +200,21 @@ namespace Editors
 		m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 		m_pViewport->OnPreRender([this]() { Viewport_OnPreRender(); });
 		pRightSideSplit->AddTopPanel(m_pViewport);
+
+		m_pRenderPassBase = new Systems::RenderPassBase(1980, 1080);
+
+		//pso and rootsig to copy to the viewport
+		m_pCopyRootSig = Rendering::RootSignatureMgr::Get().GetRootSignature(Rendering::EngineRootSigs::COPY_RENDER_TARGET);
+
+		Rendering::PipelineStateDesc desc;
+		desc.m_depthStencilDesc.m_depthFunction = Rendering::DepthComparisonMode::ALWAYS;
+		desc.m_cullMode = Rendering::CullMode::NONE;
+		desc.m_pVs = Rendering::ShaderMgr::Get().GetShader(Rendering::EngineShaders::COPY_RENDER_TARGET_VS);
+		desc.m_pPs = Rendering::ShaderMgr::Get().GetShader(Rendering::EngineShaders::COPY_RENDER_TARGET_PS);
+		desc.m_pRs = m_pCopyRootSig;
+
+		m_pCopyPso = new Rendering::PipelineState();
+		m_pCopyPso->Init_Generic(desc);
 
 		//create property grid
 		PropertyGridWidget* pPropertyGrid = new PropertyGridWidget();
@@ -256,7 +286,7 @@ namespace Editors
 			});
 
 		//by default use the first material
-		if(!m_allMaterials.empty())
+		if (!m_allMaterials.empty())
 			m_materialId = m_allMaterials.front().m_Id;
 
 		//world axis render target
@@ -295,6 +325,7 @@ namespace Editors
 	{
 		const MaterialEntry& materialEntry = m_allMaterials[entryIndex];
 		m_materialId = materialEntry.m_Id;
+		Systems::AssetUtil::LoadAsset<Systems::MaterialInstanceAsset>(m_materialId, Systems::LoadingDomain::EDITOR);
 
 		return true;
 	}
@@ -504,37 +535,35 @@ namespace Editors
 
 	void MeshEditor::Viewport_OnRender()
 	{
-		m_pViewport->BeginScene();
-
-		//world
-		Core::Mat44f world = Core::Mat44f::CreateIdentity();
+		Systems::RenderableScene scene;
+		scene.m_camera.m_fov = FOV_RAD;
+		scene.m_camera.m_position = m_cameraPosition;
+		scene.m_camera.m_proj = m_cameraProj;
+		scene.m_camera.m_view = m_cameraView;
+		scene.m_time = Systems::Clock::Get().GetApplicationTime();
 
 		if (m_pSelectedMesh)
 		{
+			//render the mesh
+			Systems::RenderableObject& obj = scene.m_opaqueObjects.PushBackDefault();
+			obj.m_pMesh = m_pSelectedMesh->GetRenderingMesh();
+
+			Systems::MaterialInstanceAsset* pMaterial = Systems::AssetUtil::GetAsset<Systems::MaterialInstanceAsset>(m_materialId, Systems::LoadingDomain::EDITOR);
+			obj.m_pMaterial = pMaterial;
+
+			obj.m_view = Systems::RenderView::Game;
+
+			Core::Mat44f world = Core::Mat44f::CreateIdentity();
+			obj.m_worldTx = world;
+		}
+
+		m_pRenderPassBase->PreRender(scene);
+		m_pRenderPassBase->Render(scene);
+
+		//render the attach points
+		if (m_pSelectedMesh)
+		{
 			Core::Mat44f viewProj = m_cameraView * m_cameraProj;
-			Core::Mat44f mvpMatrix = world * viewProj;
-
-			Rendering::RenderModule& renderer = Rendering::RenderModule::Get();
-
-			Systems::MaterialInstanceAsset* pMaterial = Systems::AssetUtil::LoadAsset<Systems::MaterialInstanceAsset>(m_materialId, Systems::LoadingDomain::EDITOR);
-			if (pMaterial)
-			{
-				Rendering::PerObjectCBuffer perObjectData;
-				perObjectData.m_world = Core::Mat44f(world);
-
-				Core::Float3 cameraPosFloat3(m_cameraPosition.GetX(), m_cameraPosition.GetY(), m_cameraPosition.GetZ());
-				Rendering::PerFrameCBuffer perFrameData(m_cameraView, m_cameraProj, cameraPosFloat3, Systems::Clock::Get().GetApplicationTime());
-
-				Rendering::LightsArrayCBuffer lights;
-				lights.AddLight()->MakeDirectionalLight(Core::Float3(0, -1, 0), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1));
-
-				Systems::MaterialRendering::Bind(*pMaterial, perObjectData, perFrameData, lights);
-
-				const Rendering::Mesh* pMesh = m_pSelectedMesh->GetRenderingMesh();
-				renderer.RenderMesh(*pMesh);
-			}
-
-			//render the attach points
 			for (const Systems::AttachPoint& attachPoint : m_pSelectedMesh->GetAttachPoints())
 			{
 				const Core::Sqt& sqt = attachPoint.GetLocator();
@@ -542,6 +571,31 @@ namespace Editors
 			}
 
 			m_pGizmo->Render(viewProj, m_cameraPosition, FOV_RAD);
+		}
+
+		m_pRenderPassBase->PostRender(scene);
+
+		//now copy the base pass to the viewport
+		m_pViewport->BeginScene();
+
+		{
+			Rendering::RenderTarget* pFinalRT = m_pRenderPassBase->GetRenderTarget();
+			Rendering::Texture* pFinalTexture = pFinalRT->GetColorTexture();
+			pFinalTexture->TransitionToShaderResource();
+
+			Rendering::RenderModule& renderer = Rendering::RenderModule::Get();
+			renderer.BindMaterial(*m_pCopyPso, *m_pCopyRootSig);
+
+			{
+				ID3D12DescriptorHeap* pSrv = pFinalTexture->GetSRV();
+				ID3D12DescriptorHeap* pDescriptorHeap[] = { pSrv };
+
+				//I should have only 2 giant descriptor heaps, one for cbv,srv,uav and another one for sampler.
+				renderer.GetRenderCommandList()->SetDescriptorHeaps(_countof(pDescriptorHeap), pDescriptorHeap);
+				renderer.GetRenderCommandList()->SetGraphicsRootDescriptorTable(0, pSrv->GetGPUDescriptorHandleForHeapStart());
+			}
+
+			renderer.RenderNoBufferTriangle();
 		}
 
 		m_pViewport->EndScene();
@@ -617,6 +671,9 @@ namespace Editors
 		Systems::NewAssetId meshId = m_pMeshListModel->GetAssetId(selectedRow.GetStartIndex());
 
 		m_pSelectedMesh = Systems::AssetUtil::LoadAsset<Systems::MeshAsset>(meshId, Systems::LoadingDomain::EDITOR);
+
+		//Make sure the material is loaded
+		Systems::AssetUtil::LoadAsset<Systems::MaterialInstanceAsset>(m_materialId, Systems::LoadingDomain::EDITOR);
 
 		m_pPopulator->Populate(m_pSelectedMesh);
 	}

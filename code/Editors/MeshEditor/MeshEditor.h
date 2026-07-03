@@ -17,13 +17,16 @@
 
 namespace Rendering
 {
+	class PipelineState;
 	class RenderTarget;
+	class RootSignature;
 }
 
 namespace Systems
 {
 	class AssetMetadata;
 	class MeshAsset;
+	class RenderPassBase;
 }
 
 namespace Widgets
@@ -91,6 +94,10 @@ namespace Editors
 
 		GizmoModelAttachPoint* m_pGizmoModel;
 		GizmoWidget* m_pGizmo;
+
+		Systems::RenderPassBase* m_pRenderPassBase;
+		Rendering::RootSignature* m_pCopyRootSig;
+		Rendering::PipelineState* m_pCopyPso;
 
 		static constexpr float FOV = 45.f;
 		static constexpr float FOV_RAD = FOV * Core::PI_OVER_180;
