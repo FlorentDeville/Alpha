@@ -234,7 +234,7 @@ namespace Editors
 
 		assetMgr.ForEachMetadata([this, pMaterialLayout](const Systems::AssetMetadata& metadata)
 			{
-				if (metadata.GetAssetType() != MAKESID("Material"))
+				if (!metadata.IsA<Systems::MaterialInstanceAsset>())
 					return;
 
 				//create entry
@@ -242,7 +242,6 @@ namespace Editors
 				m_allMaterials.push_back(MaterialEntry());
 				MaterialEntry& materialEntry = m_allMaterials.back();
 				materialEntry.m_Id = metadata.GetAssetId();
-				Systems::AssetUtil::LoadAsset(materialEntry.m_Id, Systems::LoadingDomain::EDITOR);
 
 				//material widget
 				const int LINE_HEIGHT = 20;
@@ -517,8 +516,8 @@ namespace Editors
 
 			Rendering::RenderModule& renderer = Rendering::RenderModule::Get();
 
-			Systems::MaterialAsset* pMaterial = Systems::AssetUtil::GetAsset<Systems::MaterialAsset>(m_materialId, Systems::LoadingDomain::EDITOR);
-			if (pMaterial && pMaterial->IsValidForRendering())
+			Systems::MaterialInstanceAsset* pMaterial = Systems::AssetUtil::LoadAsset<Systems::MaterialInstanceAsset>(m_materialId, Systems::LoadingDomain::EDITOR);
+			if (pMaterial)
 			{
 				Rendering::PerObjectCBuffer perObjectData;
 				perObjectData.m_world = Core::Mat44f(world);
