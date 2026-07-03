@@ -34,6 +34,7 @@ namespace Systems
 
 	private:
 		Rendering::RenderTarget* m_pRenderTarget;
+		Rendering::RenderTarget* m_pMsaaRenderTarget;
 
 		Rendering::DescriptorHeap* m_pShadowMapSrvHeap;
 		Rendering::RenderTarget** m_pShadowRenderTargets;

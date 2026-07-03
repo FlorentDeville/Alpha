@@ -22,6 +22,7 @@
 #include "Systems/Rendering/Renderable/RenderableLight.h"
 #include "Systems/Rendering/Renderable/RenderableObject.h"
 #include "Systems/Rendering/Renderable/RenderableScene.h"
+#include "Systems/Rendering/RenderSettings.h"
 
 namespace Systems
 {
@@ -53,17 +54,23 @@ namespace Systems
 
 	RenderPassBase::RenderPassBase(uint32_t width, uint32_t height)
 		: IRenderPass()
-		, m_pRenderTarget(nullptr)
 		, m_pShadowRenderTargets(nullptr)
 		, m_shadowRenderTargetsCount(0)
 		, m_pShadowMapSrvHeap(nullptr)
 	{
-		m_pRenderTarget = new Rendering::RenderTarget(width, height, Rendering::BufferFormat::R16G16B16A16_FLOAT);
+		Rendering::BufferFormat backBufferFormat = Rendering::BufferFormat::R16G16B16A16_FLOAT;
+		Core::Vec4f clearColor(0.27f, 0.27f, 0.27f, 1.f);
+		uint32_t sampleCount = RenderSettings::s_msaaSampleCount;
+		uint32_t qualityLevel = RenderSettings::s_msaaQualityLevel;
+
+		m_pMsaaRenderTarget = new Rendering::RenderTarget(width, height, backBufferFormat, clearColor, sampleCount, qualityLevel);
+		m_pRenderTarget = new Rendering::RenderTarget(width, height, backBufferFormat);
 	}
 
 	RenderPassBase::~RenderPassBase()
 	{
 		delete m_pRenderTarget;
+		delete m_pMsaaRenderTarget;
 	}
 
 	void RenderPassBase::SetShadowMapRenderTargets(Rendering::RenderTarget** pShadowRenderTargets, uint32_t count, Rendering::DescriptorHeap* pShadowMapSrvHeap)
@@ -75,7 +82,7 @@ namespace Systems
 
 	void RenderPassBase::PreRender(const RenderableScene& scene)
 	{
-		m_pRenderTarget->BeginScene();
+		m_pMsaaRenderTarget->BeginScene();
 	}
 
 	void RenderPassBase::Render(const RenderableScene& scene)
@@ -85,12 +92,23 @@ namespace Systems
 
 	void RenderPassBase::PostRender(const RenderableScene& scene)
 	{
-		m_pRenderTarget->EndScene();
+		m_pMsaaRenderTarget->EndScene();
+
+		//resolve the msaa back buffer to a non-sampled back buffer
+		Rendering::Texture* pMsaaBackBuffer = m_pMsaaRenderTarget->GetColorTexture();
+		pMsaaBackBuffer->TransitionTo(Rendering::BufferState::RESOLVE_SOURCE);
+
+		Rendering::Texture* pFinalBackBuffer = m_pRenderTarget->GetColorTexture();
+		pFinalBackBuffer->TransitionTo(Rendering::BufferState::RESOLVE_DEST);
+
+		pFinalBackBuffer->ResolveSubresource(pMsaaBackBuffer);
+
+		pFinalBackBuffer->TransitionToShaderResource();
 	}
 
 	void RenderPassBase::ClearDepthBuffer()
 	{
-		m_pRenderTarget->ClearDepthBuffer();
+		m_pMsaaRenderTarget->ClearDepthBuffer();
 	}
 
 	Rendering::RenderTarget* RenderPassBase::GetRenderTarget()
