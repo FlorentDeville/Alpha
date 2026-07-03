@@ -56,6 +56,7 @@
 #include "Systems/Reflection/ReflectionCoreTypes.h"
 #include "Systems/Reflection/ReflectionStandardTypes.h"
 #include "Systems/Reflection/ReflectionSystemsTypes.h"
+#include "Systems/Rendering/Debug/DebugRenderer.h"
 
 #include "OsWin/SysWindow.h"
 
@@ -586,6 +587,8 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstanc
 	Rendering::RenderModule& render = Rendering::RenderModule::InitSingleton();
 	render.Init(g_pWindow->GetWindowHandle(), gameResolution, windowResolution, configuration.m_binPath);
 
+	Systems::DebugRenderer::Init();
+
 	Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::InitSingleton();
 	Widgets::WidgetMgrParameter widgetMgrParameter;
 	widgetMgrParameter.m_gameShaderPath = binPath;
@@ -721,6 +724,8 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstanc
 	containerMgr.Shutdown();
 	Systems::ContainerMgr::ReleaseSingleton();
 	Systems::AssetMgr::ReleaseSingleton();
+
+	Systems::DebugRenderer::Shutdown();
 
 	render.Release();
 	resourcesMgr.Shutdown();
