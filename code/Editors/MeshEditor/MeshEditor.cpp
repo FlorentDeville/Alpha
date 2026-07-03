@@ -45,6 +45,7 @@
 #include "Systems/Rendering/MaterialRendering.h"
 #include "Systems/Rendering/Renderable/RenderableScene.h"
 #include "Systems/Rendering/RenderPass/RenderPassBase.h"
+#include "Systems/Rendering/RenderSettings.h"
 
 #include "Widgets/Icon.h"
 #include "Widgets/Menu.h"
@@ -127,6 +128,7 @@ namespace Editors
 		, m_pRenderPassBase(nullptr)
 		, m_pCopyPso(nullptr)
 		, m_pCopyRootSig(nullptr)
+		, m_pWorldAxisTexture(nullptr)
 	{
 		m_cameraEuler = Core::Vec4f(0, 0, 0, 1);
 		m_cameraTarget = Core::Vec4f(0, 0, 0, 1);
@@ -148,6 +150,9 @@ namespace Editors
 
 		delete m_pCopyPso;
 		m_pCopyPso = nullptr;
+
+		delete m_pWorldAxisTexture;
+		m_pWorldAxisTexture = nullptr;
 	}
 
 	void MeshEditor::CreateEditor(const EditorParameter& param)
@@ -293,13 +298,18 @@ namespace Editors
 		{
 			const int WIDTH = 100;
 			const int HEIGHT = 100;
-			m_pWorldAxisRenderTarget = new Rendering::RenderTarget(WIDTH, HEIGHT, Rendering::BufferFormat::R16G16B16A16_FLOAT);
+			m_pWorldAxisRenderTarget = new Rendering::RenderTarget(WIDTH, HEIGHT, Rendering::BufferFormat::R16G16B16A16_FLOAT, Core::Vec4f(),
+				Systems::RenderSettings::s_msaaSampleCount, Systems::RenderSettings::s_msaaQualityLevel);
+
+			m_pWorldAxisTexture = new Rendering::Texture();
+			float clearColor[4] = { 0, 0, 0, 0 };
+			m_pWorldAxisTexture->InitAsRenderTarget(WIDTH, HEIGHT, clearColor, Rendering::BufferFormat::R16G16B16A16_FLOAT);
 			m_pWorldAxisRTRatio = WIDTH / HEIGHT;
 		}
 
 		m_pWorldAxisIcon = new Widgets::Icon();
 		m_pWorldAxisIcon->SetSize(Core::UInt2(100, 100));
-		m_pWorldAxisIcon->SetTexture(m_pWorldAxisRenderTarget->GetColorTexture());
+		m_pWorldAxisIcon->SetTexture(m_pWorldAxisTexture);
 		m_pViewport->AddWidget(m_pWorldAxisIcon);
 
 		//projection
@@ -652,7 +662,14 @@ namespace Editors
 
 		m_pWorldAxisRenderTarget->EndScene();
 
-		m_pWorldAxisRenderTarget->GetColorTexture()->TransitionToShaderResource();
+		//now resolve the msaa back buffer
+		Rendering::Texture* pSrcTexture = m_pWorldAxisRenderTarget->GetColorTexture();
+		pSrcTexture->TransitionTo(Rendering::BufferState::RESOLVE_SOURCE);
+
+		m_pWorldAxisTexture->TransitionTo(Rendering::BufferState::RESOLVE_DEST);
+		m_pWorldAxisTexture->ResolveSubresource(pSrcTexture);
+
+		m_pWorldAxisTexture->TransitionToShaderResource();
 	}
 
 	void MeshEditor::MeshTableView_OnSelectionChanged(const std::vector<Widgets::SelectionRow>& selected, const std::vector<Widgets::SelectionRow>& deselected)
