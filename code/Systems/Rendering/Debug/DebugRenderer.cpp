@@ -15,6 +15,8 @@
 #include "Rendering/RootSignature/RootSignatureMgr.h"
 #include "Rendering/Shaders/ShaderMgr.h"
 
+#include "Systems/Rendering/RenderSettings.h"
+
 namespace Systems
 {
 	namespace DebugRenderer
@@ -48,6 +50,9 @@ namespace Systems
 				psoDesc.m_pVs = pBaseShapeVS;
 				psoDesc.m_pPs = pBaseShapePS;
 
+				psoDesc.m_sampleDesc.m_count = RenderSettings::s_msaaSampleCount;
+				psoDesc.m_sampleDesc.m_quality = RenderSettings::s_msaaQualityLevel;
+
 				g_pBaseShapePso = new Rendering::PipelineState();
 				g_pBaseShapePso->Init_Generic(psoDesc);
 			}
@@ -61,6 +66,9 @@ namespace Systems
 				psoDesc.m_pVs = shaderMgr.GetShader(Rendering::EngineShaders::DEBUG_WIREFRAME_VS);
 				psoDesc.m_pPs = shaderMgr.GetShader(Rendering::EngineShaders::DEBUG_WIREFRAME_PS);
 				psoDesc.m_fillMode = Rendering::FillMode::WIREFRAME;
+
+				psoDesc.m_sampleDesc.m_count = RenderSettings::s_msaaSampleCount;
+				psoDesc.m_sampleDesc.m_quality = RenderSettings::s_msaaQualityLevel;
 
 				g_pDebugWireframePso = new Rendering::PipelineState();
 				g_pDebugWireframePso->Init_Generic(psoDesc);
