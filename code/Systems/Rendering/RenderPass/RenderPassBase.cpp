@@ -73,17 +73,19 @@ namespace Systems
 	}
 
 	void RenderPassBase::PreRender(const RenderableScene& scene)
-	{ }
+	{
+		m_pRenderTarget->BeginScene();
+	}
 
 	void RenderPassBase::Render(const RenderableScene& scene)
 	{
-		m_pRenderTarget->BeginScene();
 		RenderMsaaScene(scene);
-		m_pRenderTarget->EndScene();
 	}
 
 	void RenderPassBase::PostRender(const RenderableScene& scene)
-	{ }
+	{
+		m_pRenderTarget->EndScene();
+	}
 
 	void RenderPassBase::ClearDepthBuffer()
 	{
