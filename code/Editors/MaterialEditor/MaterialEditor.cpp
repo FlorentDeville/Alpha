@@ -30,6 +30,8 @@
 #include "Rendering/ConstantBuffer/PerFrameCBuffer.h"
 #include "Rendering/ConstantBuffer/PerObjectCBuffer.h"
 #include "Rendering/RenderModule.h"
+#include "Rendering/RenderTargets/RenderTarget.h"
+#include "Rendering/Texture/Texture.h"
 
 #include "Systems/Assets/AssetMgr.h"
 #include "Systems/Assets/AssetObjects/AssetUtil.h"
@@ -39,6 +41,7 @@
 #include "Systems/Container/ContainerMgr.h"
 #include "Systems/Objects/AssetObject.h"
 #include "Systems/Rendering/MaterialRendering.h"
+#include "Systems/Rendering/RenderSettings.h"
 
 #include "Widgets/Button.h"
 #include "Widgets/Label.h"
@@ -209,6 +212,7 @@ namespace Editors
 		, m_cameraEuler(0, 0, 0, 1)
 		, m_cameraTarget(0, 0, 0, 1)
 		, m_pViewport(nullptr)
+		, m_pMsaaRenderTarget(nullptr)
 	{ }
 
 	MaterialEditor::~MaterialEditor()
@@ -221,6 +225,9 @@ namespace Editors
 			
 		delete m_pPropertyGridPopulator;
 		m_pPropertyGridPopulator = nullptr;
+
+		delete m_pMsaaRenderTarget;
+		m_pMsaaRenderTarget = nullptr;
 	}
 
 	void MaterialEditor::CreateEditor(const EditorParameter& param)
@@ -263,6 +270,9 @@ namespace Editors
 			m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 			m_pViewport->OnUpdate([this](uint64_t dt) { Viewport_OnUpdate(dt); });
 			pHSplit->AddTopPanel(m_pViewport);
+
+			m_pMsaaRenderTarget = new Rendering::RenderTarget(WIDTH, HEIGHT, Rendering::BufferFormat::R16G16B16A16_FLOAT, Core::Vec4f(0.27f, 0.27f, 0.27f, 1.f),
+				Systems::RenderSettings::s_msaaSampleCount, Systems::RenderSettings::s_msaaQualityLevel);
 		}
 
 		//right panel : add option layout
@@ -696,79 +706,28 @@ namespace Editors
 
 	void MaterialEditor::Viewport_OnRender()
 	{
-		ViewportSceneJanitor janitor(m_pViewport);
-
-		if (m_selectedMaterialId == Systems::NewAssetId::INVALID)
-			return;
-
-		if (m_selectedMesh == DisplayMesh::Unknown)
-			return;
-
-		//world
-		Core::Mat44f world = Core::Mat44f::CreateIdentity();
-
-		//view
-		Core::Vec4f cameraUp(0, 1, 0, 1);
-
-		//calculate the camera position
-		Core::Mat44f rotationX = Core::Mat44f::CreateRotationX(m_cameraEuler.GetX());
-		Core::Mat44f rotationY = Core::Mat44f::CreateRotationY(m_cameraEuler.GetY());
-		Core::Mat44f rollPitchYaw = rotationX * rotationY;
-
-		Core::Mat44f tx = Core::Mat44f::CreateTranslationMatrix(Core::Vec4f(0, 0, m_cameraDistance, 1));
-
-		Core::Vec4f cameraPosition = m_cameraTarget * (tx * rollPitchYaw);
-
-		Core::Vec4f cameraDirection = m_cameraTarget - cameraPosition;
-		Core::Mat44f view = Core::Mat44f::CreateView(cameraPosition, cameraDirection, cameraUp);
-
-		//projection
-		constexpr float fov = 45.f;
-		float nearDistance = 0.1f;
-		float farDistance = 10000.f;
-		constexpr float fovRad = DirectX::XMConvertToRadians(fov);
-		Core::Mat44f proj = Core::Mat44f::CreatePerspective(fovRad, m_aspectRatio, nearDistance, farDistance);
-
-		Rendering::RenderModule& renderer = Rendering::RenderModule::Get();
-
-		bool isBaseMaterial = Systems::AssetUtil::IsA<Systems::MaterialAsset>(m_selectedMaterialId);
-		if (isBaseMaterial)
 		{
-			Systems::MaterialAsset* pMaterial = Systems::AssetUtil::GetAsset<Systems::MaterialAsset>(m_selectedMaterialId, Systems::LoadingDomain::EDITOR);
-			if (!pMaterial || !pMaterial->IsValidForRendering())
+			ViewportSceneJanitor janitor(m_pViewport);
+			if (m_selectedMaterialId == Systems::NewAssetId::INVALID)
 				return;
-			
-			Rendering::PerObjectCBuffer perObjectData;
-			perObjectData.m_world = world;
 
-			Core::Float3 cameraPosFloat3(cameraPosition.GetX(), cameraPosition.GetY(), cameraPosition.GetZ());
-			Rendering::PerFrameCBuffer perFrameData(view, proj, cameraPosFloat3, Systems::Clock::Get().GetApplicationTime());
-
-			Rendering::LightsArrayCBuffer lights;
-			lights.AddLight()->MakeDirectionalLight(Core::Float3(0, -1, 0), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1));
-
-			Systems::MaterialRendering::Bind(*pMaterial, perObjectData, perFrameData, lights);
-		}
-		else if (Systems::AssetUtil::IsA<Systems::MaterialInstanceAsset>(m_selectedMaterialId))
-		{
-			const Systems::MaterialInstanceAsset* pMaterialInstance = Systems::AssetUtil::GetAsset<Systems::MaterialInstanceAsset>(m_selectedMaterialId, Systems::LoadingDomain::EDITOR);
-			const Systems::MaterialAsset* pMaterial = pMaterialInstance->GetBaseMaterial();
-			if (!pMaterial || !pMaterial->IsValidForRendering())
+			if (m_selectedMesh == DisplayMesh::Unknown)
 				return;
-			
-			Rendering::PerObjectCBuffer perObjectData;
-			perObjectData.m_world = world;
-
-			Core::Float3 cameraPosFloat3(cameraPosition.GetX(), cameraPosition.GetY(), cameraPosition.GetZ());
-			Rendering::PerFrameCBuffer perFrameData(view, proj, cameraPosFloat3, Systems::Clock::Get().GetApplicationTime());
-
-			Rendering::LightsArrayCBuffer lights;
-			lights.AddLight()->MakeDirectionalLight(Core::Float3(0, -1, 0), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1));
-
-			Systems::MaterialRendering::Bind(*pMaterialInstance, perObjectData, perFrameData, lights);
 		}
 
-		renderer.RenderMesh(*m_pMeshes[m_selectedMesh]);
+		m_pMsaaRenderTarget->BeginScene();
+		RenderScene();
+		m_pMsaaRenderTarget->EndScene();
+
+		//now copy the msaa back buffer to the viewport
+		Rendering::Texture* pDstTexture = m_pViewport->GetRenderTarget()->GetColorTexture();
+		Rendering::Texture* pSrcTexture = m_pMsaaRenderTarget->GetColorTexture();
+
+		pDstTexture->TransitionTo(Rendering::BufferState::RESOLVE_DEST);
+		pSrcTexture->TransitionTo(Rendering::BufferState::RESOLVE_SOURCE);
+
+		pDstTexture->ResolveSubresource(pSrcTexture);
+		pDstTexture->TransitionToShaderResource();
 	}
 
 	void MaterialEditor::Viewport_OnUpdate(uint64_t dt)
@@ -846,5 +805,74 @@ namespace Editors
 		Core::LogModule::Get().LogInfo("Material %s compiled successfully.", pMetadata->GetVirtualName().c_str());
 
 		return true;
+	}
+
+	void MaterialEditor::RenderScene()
+	{
+		//world
+		Core::Mat44f world = Core::Mat44f::CreateIdentity();
+
+		//view
+		Core::Vec4f cameraUp(0, 1, 0, 1);
+
+		//calculate the camera position
+		Core::Mat44f rotationX = Core::Mat44f::CreateRotationX(m_cameraEuler.GetX());
+		Core::Mat44f rotationY = Core::Mat44f::CreateRotationY(m_cameraEuler.GetY());
+		Core::Mat44f rollPitchYaw = rotationX * rotationY;
+
+		Core::Mat44f tx = Core::Mat44f::CreateTranslationMatrix(Core::Vec4f(0, 0, m_cameraDistance, 1));
+
+		Core::Vec4f cameraPosition = m_cameraTarget * (tx * rollPitchYaw);
+
+		Core::Vec4f cameraDirection = m_cameraTarget - cameraPosition;
+		Core::Mat44f view = Core::Mat44f::CreateView(cameraPosition, cameraDirection, cameraUp);
+
+		//projection
+		constexpr float fov = 45.f;
+		float nearDistance = 0.1f;
+		float farDistance = 10000.f;
+		constexpr float fovRad = DirectX::XMConvertToRadians(fov);
+		Core::Mat44f proj = Core::Mat44f::CreatePerspective(fovRad, m_aspectRatio, nearDistance, farDistance);
+
+		Rendering::RenderModule& renderer = Rendering::RenderModule::Get();
+
+		bool isBaseMaterial = Systems::AssetUtil::IsA<Systems::MaterialAsset>(m_selectedMaterialId);
+		if (isBaseMaterial)
+		{
+			Systems::MaterialAsset* pMaterial = Systems::AssetUtil::GetAsset<Systems::MaterialAsset>(m_selectedMaterialId, Systems::LoadingDomain::EDITOR);
+			if (!pMaterial || !pMaterial->IsValidForRendering())
+				return;
+
+			Rendering::PerObjectCBuffer perObjectData;
+			perObjectData.m_world = world;
+
+			Core::Float3 cameraPosFloat3(cameraPosition.GetX(), cameraPosition.GetY(), cameraPosition.GetZ());
+			Rendering::PerFrameCBuffer perFrameData(view, proj, cameraPosFloat3, Systems::Clock::Get().GetApplicationTime());
+
+			Rendering::LightsArrayCBuffer lights;
+			lights.AddLight()->MakeDirectionalLight(Core::Float3(0, -1, 0), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1));
+
+			Systems::MaterialRendering::Bind(*pMaterial, perObjectData, perFrameData, lights);
+		}
+		else if (Systems::AssetUtil::IsA<Systems::MaterialInstanceAsset>(m_selectedMaterialId))
+		{
+			const Systems::MaterialInstanceAsset* pMaterialInstance = Systems::AssetUtil::GetAsset<Systems::MaterialInstanceAsset>(m_selectedMaterialId, Systems::LoadingDomain::EDITOR);
+			const Systems::MaterialAsset* pMaterial = pMaterialInstance->GetBaseMaterial();
+			if (!pMaterial || !pMaterial->IsValidForRendering())
+				return;
+
+			Rendering::PerObjectCBuffer perObjectData;
+			perObjectData.m_world = world;
+
+			Core::Float3 cameraPosFloat3(cameraPosition.GetX(), cameraPosition.GetY(), cameraPosition.GetZ());
+			Rendering::PerFrameCBuffer perFrameData(view, proj, cameraPosFloat3, Systems::Clock::Get().GetApplicationTime());
+
+			Rendering::LightsArrayCBuffer lights;
+			lights.AddLight()->MakeDirectionalLight(Core::Float3(0, -1, 0), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1), Core::Float3(1, 1, 1));
+
+			Systems::MaterialRendering::Bind(*pMaterialInstance, perObjectData, perFrameData, lights);
+		}
+
+		renderer.RenderMesh(*m_pMeshes[m_selectedMesh]);
 	}
 }

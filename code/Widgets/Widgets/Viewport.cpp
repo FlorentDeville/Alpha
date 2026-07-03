@@ -172,6 +172,11 @@ namespace Widgets
 		m_pRenderTarget->EndScene();
 	}
 
+	Rendering::RenderTarget* Viewport::GetRenderTarget()
+	{
+		return m_pRenderTarget;
+	}
+
 	void Viewport::Internal_Render()
 	{
 		m_onPreRender();

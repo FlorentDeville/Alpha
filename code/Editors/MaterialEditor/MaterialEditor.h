@@ -17,6 +17,7 @@
 namespace Rendering
 {
 	class Mesh;
+	class RenderTarget;
 }
 
 namespace Systems
@@ -88,6 +89,7 @@ namespace Editors
 		WidgetController* m_pController;
 
 		Widgets::Viewport* m_pViewport;
+		Rendering::RenderTarget* m_pMsaaRenderTarget;
 
 		void CreateFileMenu();
 		void CreateMeshMenu();
@@ -121,5 +123,7 @@ namespace Editors
 		void RefreshPropertyGrid();
 
 		bool InternalOnCompileClicked(bool debug);
+
+		void RenderScene();
 	};
 }
