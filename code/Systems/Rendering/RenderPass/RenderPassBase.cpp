@@ -16,6 +16,7 @@
 
 #include "Systems/Assets/AssetObjects/Material/MaterialAsset.h"
 #include "Systems/Assets/AssetObjects/MaterialInstance/MaterialInstanceAsset.h"
+#include "Systems/Rendering/Debug/DebugRenderer.h"
 #include "Systems/Rendering/MaterialRendering.h"
 #include "Systems/Rendering/Renderable/RenderableCamera.h"
 #include "Systems/Rendering/Renderable/RenderableLight.h"
@@ -134,7 +135,7 @@ namespace Systems
 
 			if (renderable.m_debug)
 			{
-				renderModule.RenderBaseShape(renderable.m_pMesh, renderable.m_worldTx * viewProj, renderable.m_debugColor, renderable.m_debugWireframe);
+				DebugRenderer::RenderDebugShape(renderable.m_pMesh, renderable.m_worldTx * viewProj, renderable.m_debugColor, renderable.m_debugWireframe);
 			}
 			else
 			{

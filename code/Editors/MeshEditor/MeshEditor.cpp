@@ -37,6 +37,7 @@
 #include "Systems/Assets/AssetObjects/Material/MaterialAsset.h"
 #include "Systems/Assets/AssetObjects/Mesh/MeshAsset.h"
 #include "Systems/Clock/Clock.h"
+#include "systems/Rendering/Debug/DebugRenderer.h"
 #include "Systems/Rendering/MaterialRendering.h"
 
 #include "Widgets/Icon.h"
@@ -74,14 +75,14 @@ namespace Editors
 			Core::Mat44f rotation = Core::Mat44f::CreateRotationZ(-Core::PI_OVER_TWO);
 
 			Core::Float4 red(1, 0, 0, 1);
-			renderer.RenderPrimitiveCylinder(scale * rotation * wvp, red, false);
+			Systems::DebugRenderer::RenderPrimitiveCylinder(scale * rotation * wvp, red, false);
 		}
 
 		//y axis
 		{
 			Core::Float4 green(0, 1, 0, 1);
 
-			renderer.RenderPrimitiveCylinder(scale * wvp, green, false);
+			Systems::DebugRenderer::RenderPrimitiveCylinder(scale * wvp, green, false);
 		}
 
 		//z axis
@@ -90,7 +91,7 @@ namespace Editors
 			Core::Mat44f rotation = Core::Mat44f::CreateRotationX(Core::PI_OVER_TWO);
 
 			Core::Float4 blue(0, 0, 1, 1);
-			renderer.RenderPrimitiveCylinder(scale * rotation * wvp, blue, false);
+			Systems::DebugRenderer::RenderPrimitiveCylinder(scale * rotation * wvp, blue, false);
 		}
 	}
 
@@ -574,7 +575,7 @@ namespace Editors
 			Core::Mat44f rotation = Core::Mat44f::CreateRotationZ(-Core::PI_OVER_TWO);
 
 			Core::Float4 red(1, 0, 0, 1);
-			renderer.RenderPrimitiveCylinder(scale * rotation * translation * viewProj, red, false);
+			Systems::DebugRenderer::RenderPrimitiveCylinder(scale * rotation * translation * viewProj, red, false);
 		}
 
 		//y axis
@@ -582,7 +583,7 @@ namespace Editors
 			Core::Mat44f translation = Core::Mat44f::CreateTranslationMatrix(0, HALF_SCALE_LENGTH, 0);
 			Core::Float4 green(0, 1, 0, 1);
 
-			renderer.RenderPrimitiveCylinder(scale * translation * viewProj, green, false);
+			Systems::DebugRenderer::RenderPrimitiveCylinder(scale * translation * viewProj, green, false);
 		}
 
 		//z axis
@@ -593,7 +594,7 @@ namespace Editors
 			Core::Mat44f rotation = Core::Mat44f::CreateRotationX(Core::PI_OVER_TWO);
 
 			Core::Float4 blue(0, 0, 1, 1);
-			renderer.RenderPrimitiveCylinder(scale * rotation * translation * viewProj, blue, false);
+			Systems::DebugRenderer::RenderPrimitiveCylinder(scale * rotation * translation * viewProj, blue, false);
 		}
 
 		m_pWorldAxisRenderTarget->EndScene();
