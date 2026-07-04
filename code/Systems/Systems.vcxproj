@@ -75,6 +75,7 @@
     <ClInclude Include="Reflection\ReflectionCoreTypes.h" />
     <ClInclude Include="Reflection\ReflectionStandardTypes.h" />
     <ClInclude Include="Reflection\ReflectionSystemsTypes.h" />
+    <ClInclude Include="Rendering\Debug\DebugRenderer.h" />
     <ClInclude Include="Rendering\MaterialRendering.h" />
     <ClInclude Include="Rendering\Renderable\RenderableCamera.h" />
     <ClInclude Include="Rendering\Renderable\RenderableLight.h" />
@@ -88,6 +89,7 @@
     <ClInclude Include="Rendering\RenderPass\RenderPassUI.h" />
     <ClInclude Include="Rendering\RenderPass\RenderView.h" />
     <ClInclude Include="Rendering\RenderPass\RenderPassShadowMaps.h" />
+    <ClInclude Include="Rendering\RenderSettings.h" />
     <ClInclude Include="Serialization\ContainerJsonDeserializer.h" />
     <ClInclude Include="Serialization\ContainerJsonSerializer.h" />
     <ClInclude Include="Serialization\ObjectHeader.h" />
@@ -146,6 +148,7 @@
     <ClCompile Include="Reflection\ReflectionCoreTypes.cpp" />
     <ClCompile Include="Reflection\ReflectionStandardTypes.cpp" />
     <ClCompile Include="Reflection\ReflectionSystemsTypes.cpp" />
+    <ClCompile Include="Rendering\Debug\DebugRenderer.cpp" />
     <ClCompile Include="Rendering\MaterialRendering.cpp" />
     <ClCompile Include="Rendering\Renderable\RenderableObject.cpp" />
     <ClCompile Include="Rendering\Renderable\RenderableScene.cpp" />
@@ -153,6 +156,7 @@
     <ClCompile Include="Rendering\RenderPass\RenderPassBloom.cpp" />
     <ClCompile Include="Rendering\RenderPass\RenderPassShadowMaps.cpp" />
     <ClCompile Include="Rendering\RenderPass\RenderPassUI.cpp" />
+    <ClCompile Include="Rendering\RenderSettings.cpp" />
     <ClCompile Include="Serialization\ContainerJsonDeserializer.cpp" />
     <ClCompile Include="Serialization\ContainerJsonSerializer.cpp" />
     <ClCompile Include="Serialization\ObjectJsonDeserializer.cpp" />

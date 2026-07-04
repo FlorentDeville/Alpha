@@ -7,8 +7,6 @@
 #include "Core/Math/Constants.h"
 #include "Core/Math/Vectors.h"
 
-#include "Rendering/RenderModule.h"
-
 #include "Systems/Assets/AssetObjects/Level/LevelAsset.h"
 #include "Systems/Assets/AssetObjects/Texture/Texture2DAsset.h"
 #include "Systems/Clock/Clock.h"
@@ -22,6 +20,7 @@
 #include "Systems/GameComponent/UI/UIBaseComponent.h"
 #include "Systems/Objects/GameObject.h"
 #include "Systems/Objects/StaticMesh.h"
+#include "Systems/Rendering/Debug/DebugRenderer.h"
 #include "Systems/Rendering/Renderable/RenderableLight.h"
 #include "Systems/Rendering/Renderable/RenderableObject.h"
 
@@ -141,7 +140,7 @@ namespace Systems
 						{
 							Systems::RenderableObject& renderable = scene.m_opaqueObjects.PushBackDefault();
 
-							renderable.m_pMesh = Rendering::RenderModule::Get().m_pCylinderMesh;
+							renderable.m_pMesh = DebugRenderer::GetCylinderMesh();
 							renderable.m_pMaterial = nullptr;
 							renderable.m_worldTx = proxyWorldTx;
 							renderable.m_debug = true;
@@ -159,7 +158,7 @@ namespace Systems
 							Core::Mat44f arrowTipRotation = Core::Mat44f::CreateRotationMatrixFromEulerAngles(Core::Vec4f(Core::PI, 0, 0, 0));
 							Core::Mat44f arrowTipScale = Core::Mat44f::CreateScaleMatrix(Core::Vec4f(arrowTipScaleValue, arrowTipScaleValue, arrowTipScaleValue, 0));
 
-							renderable.m_pMesh = Rendering::RenderModule::Get().m_pConeMesh;
+							renderable.m_pMesh = DebugRenderer::GetConeMesh();
 							renderable.m_pMaterial = nullptr;
 							renderable.m_worldTx = arrowTipScale * arrowTipRotation * arrowTipOffset * localTx * worldTx;
 							renderable.m_debug = true;
@@ -193,7 +192,7 @@ namespace Systems
 						sqt.SetTranslation(worldPosition);
 						sqt.SetScale(Core::Vec4f(realSize, realSize, realSize, 0));
 						Core::Mat44f proxyWorldTx = Core::Mat44f::CreateTransformMatrix(sqt);
-						renderable.m_pMesh = Rendering::RenderModule::Get().m_pSphereMesh;
+						renderable.m_pMesh = DebugRenderer::GetSphereMesh();
 						renderable.m_pMaterial = nullptr;
 						renderable.m_worldTx = proxyWorldTx;
 						renderable.m_debug = true;
@@ -256,7 +255,7 @@ namespace Systems
 
 						Systems::RenderableObject& renderable = scene.m_opaqueObjects.PushBackDefault();
 
-						renderable.m_pMesh = Rendering::RenderModule::Get().m_pConeMesh;
+						renderable.m_pMesh = DebugRenderer::GetConeMesh();
 						renderable.m_pMaterial = nullptr;
 						renderable.m_worldTx = proxyWorldTx;
 						renderable.m_debug = true;

@@ -56,6 +56,8 @@
 #include "Systems/Reflection/ReflectionCoreTypes.h"
 #include "Systems/Reflection/ReflectionStandardTypes.h"
 #include "Systems/Reflection/ReflectionSystemsTypes.h"
+#include "Systems/Rendering/Debug/DebugRenderer.h"
+#include "Systems/Rendering/RenderSettings.h"
 
 #include "OsWin/SysWindow.h"
 
@@ -513,6 +515,19 @@ void CreateMainWindow(const std::string& shaderPath)
 	//pMiddleTabContainer->SetSelectedTab(SID("Widgets"));
 }
 
+void SetMSAARenderSettings()
+{
+	uint32_t sampleCount = 4;
+	uint32_t maxQualityLevel = 0;
+	Rendering::RenderModule::Get().CheckMSAASupport(Rendering::BufferFormat::R16G16B16A16_FLOAT, sampleCount, maxQualityLevel);
+
+	if (maxQualityLevel > 0)
+	{
+		Systems::RenderSettings::s_msaaSampleCount = sampleCount;
+		Systems::RenderSettings::s_msaaQualityLevel = maxQualityLevel - 1;
+	}
+}
+
 int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstance*/, _In_ LPSTR /*lpCmdLine*/, _In_ int /*nCmdShow*/)
 {
 #ifdef _DEBUG
@@ -585,6 +600,11 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstanc
 
 	Rendering::RenderModule& render = Rendering::RenderModule::InitSingleton();
 	render.Init(g_pWindow->GetWindowHandle(), gameResolution, windowResolution, configuration.m_binPath);
+
+	//do this before creating any gfx related objects so they use the correct msaa settings.
+	SetMSAARenderSettings();
+
+	Systems::DebugRenderer::Init();
 
 	Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::InitSingleton();
 	Widgets::WidgetMgrParameter widgetMgrParameter;
@@ -721,6 +741,8 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstanc
 	containerMgr.Shutdown();
 	Systems::ContainerMgr::ReleaseSingleton();
 	Systems::AssetMgr::ReleaseSingleton();
+
+	Systems::DebugRenderer::Shutdown();
 
 	render.Release();
 	resourcesMgr.Shutdown();

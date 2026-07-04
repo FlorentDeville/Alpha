@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Rendering/BufferFormat.h"
+#include "Rendering/BufferState.h"
 
 #include <string>
 #include <d3d12.h>
@@ -25,6 +26,7 @@ namespace Rendering
 		void InitAsDDS(const unsigned char* pBuffer, uint64_t bufferSize);
 
 		void InitAsRenderTarget(int width, int height, float* clearColor, BufferFormat format);
+		void InitAsRenderTarget(int width, int height, float* clearColor, BufferFormat format, uint32_t msaaSampleCount, uint32_t msaaQualityLevel);
 
 		void InitAsReadbackBuffer(int width, int height, int depth);
 
@@ -35,7 +37,10 @@ namespace Rendering
 
 		void* Map();
 
+		void ResolveSubresource(Texture* pSrcBuffer);
+
 		void TransitionTo(D3D12_RESOURCE_STATES nextState);
+		void TransitionTo(BufferState nextState);
 		void TransitionToShaderResource();
 
 		const ID3D12DescriptorHeap* GetSRV() const;

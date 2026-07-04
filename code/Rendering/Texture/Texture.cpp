@@ -8,6 +8,7 @@
 
 #include "Rendering/CommandQueue.h"
 #include "Rendering/Internal/BufferFormatToDx12.h"
+#include "Rendering/Internal/BufferStateToDx12.h"
 #include "Rendering/RenderModule.h"
 #include "Rendering/Texture/DDSTextureLoader12.h"
 
@@ -132,12 +133,17 @@ namespace Rendering
 
 	void Texture::InitAsRenderTarget(int width, int height, float* clearColor, BufferFormat format)
 	{
+		InitAsRenderTarget(width, height, clearColor, format, 1, 0);
+	}
+
+	void Texture::InitAsRenderTarget(int width, int height, float* clearColor, BufferFormat format, uint32_t msaaSampleCount, uint32_t msaaQualityLevel)
+	{
 		m_currentState = D3D12_RESOURCE_STATE_RENDER_TARGET;
 
 		//Create a description
 		D3D12_HEAP_PROPERTIES heapProperty = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT);
 		DXGI_FORMAT dx12Format = Internal::GetDx12BufferFormat(format);
-		D3D12_RESOURCE_DESC resourceDesc = CD3DX12_RESOURCE_DESC::Tex2D(dx12Format, width, height, 1, 1, 1, 0, D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET);
+		D3D12_RESOURCE_DESC resourceDesc = CD3DX12_RESOURCE_DESC::Tex2D(dx12Format, width, height, 1, 1, msaaSampleCount, msaaQualityLevel, D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET);
 
 		//Create the texture
 		D3D12_CLEAR_VALUE clear;
@@ -165,7 +171,12 @@ namespace Rendering
 		{
 			D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = {};
 			srvDesc.Format = resourceDesc.Format;
-			srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
+
+			if (msaaSampleCount == 1)
+				srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
+			else
+				srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2DMS;
+
 			srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
 			srvDesc.Texture2D.MipLevels = 1;
 			pDevice->CreateShaderResourceView(m_pResource, &srvDesc, m_pSrvDescriptorHeap->GetCPUDescriptorHandleForHeapStart());
@@ -293,6 +304,15 @@ namespace Rendering
 		return ptr;
 	}
 
+	void Texture::ResolveSubresource(Texture* pSrcBuffer)
+	{
+		RenderModule& renderModule = RenderModule::Get();
+		ID3D12GraphicsCommandList2* pCommandList = renderModule.GetRenderCommandList();
+
+		DXGI_FORMAT dx12Format = m_pResource->GetDesc().Format;
+		pCommandList->ResolveSubresource(m_pResource, 0, pSrcBuffer->GetResource(), 0, dx12Format);
+	}
+
 	void Texture::TransitionTo(D3D12_RESOURCE_STATES nextState)
 	{
 		if (nextState == m_currentState)
@@ -305,6 +325,12 @@ namespace Rendering
 		pCommandList->ResourceBarrier(1, &barrier);
 
 		m_currentState = nextState;
+	}
+
+	void Texture::TransitionTo(BufferState nextState)
+	{
+		D3D12_RESOURCE_STATES dx12State = Internal::GetDx12BufferState(nextState);
+		TransitionTo(dx12State);
 	}
 
 	void Texture::TransitionToShaderResource()

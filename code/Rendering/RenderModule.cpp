@@ -60,13 +60,7 @@ namespace Rendering
 		, m_pDebugInterface(nullptr)
 #endif
 		, m_pRenderCommandList(nullptr)
-		, m_pCubeMesh(nullptr)
-		, m_pSphereMesh(nullptr)
 		, m_pLinearCBufferPool(nullptr)
-		, m_pBaseShapePso(nullptr)
-		, m_pBaseShapeRootSig(nullptr)
-		, m_pDebugWireframePso(nullptr)
-		, m_pDebugWireframeRootSig(nullptr)
 		, m_pNullCubemap(nullptr)
 		, m_pNullTexture2D(nullptr)
 	{
@@ -129,60 +123,6 @@ namespace Rendering
 		const int CBUFFER_COUNT = 4000;
 		m_pLinearCBufferPool->Init(CBUFFER_SIZE, CBUFFER_COUNT);
 
-
-		Rendering::MeshMgr& meshMgr = Rendering::MeshMgr::Get();
-
-		Rendering::MeshId cylinderMeshId;
-		meshMgr.CreateMesh(&m_pCylinderMesh, cylinderMeshId);
-		BaseShape::CreateCylinder(m_pCylinderMesh, 1, 1, 40);
-
-		Rendering::MeshId coneMeshId;
-		meshMgr.CreateMesh(&m_pConeMesh, coneMeshId);
-		BaseShape::CreateCone(m_pConeMesh, 1, 1, 40);
-
-		MeshId torusMeshId;
-		meshMgr.CreateMesh(&m_pTorusMesh, torusMeshId);
-		BaseShape::CreateTorus(m_pTorusMesh, 2, 0.02f, 40);
-
-		MeshId cubeMeshId;
-		meshMgr.CreateMesh(&m_pCubeMesh, cubeMeshId);
-		BaseShape::CreateCube(m_pCubeMesh);
-
-		MeshId sphereMeshId;
-		meshMgr.CreateMesh(&m_pSphereMesh, sphereMeshId);
-		BaseShape::CreateSphere(m_pSphereMesh, 10, 10);
-
-		//basic shape material (should be an app resources?)
-		{
-			m_pBaseShapeRootSig = rootSigMgr.GetRootSignature(EngineRootSigs::BASE_SHAPE);
-
-			Shader* pBaseShapeVS = shaderMgr.GetShader(EngineShaders::BASE_SHAPE_VS);
-			Shader* pBaseShapePS = shaderMgr.GetShader(EngineShaders::BASE_SHAPE_PS);
-
-			PipelineStateDesc psoDesc;
-			psoDesc.m_pRs = m_pBaseShapeRootSig;
-			psoDesc.m_pVs = pBaseShapeVS;
-			psoDesc.m_pPs = pBaseShapePS;
-
-			Rendering::PipelineStateId pid;
-			m_pBaseShapePso = Rendering::PipelineStateMgr::Get().CreatePipelineState(pid);
-			m_pBaseShapePso->Init_Generic(psoDesc);
-		}
-
-		//debug wireframe material
-		{
-			m_pDebugWireframeRootSig = rootSigMgr.GetRootSignature(EngineRootSigs::DEBUG_WIREFRAME);
-
-			PipelineStateDesc psoDesc;
-			psoDesc.m_pRs = m_pDebugWireframeRootSig;
-			psoDesc.m_pVs = shaderMgr.GetShader(EngineShaders::DEBUG_WIREFRAME_VS);
-			psoDesc.m_pPs = shaderMgr.GetShader(EngineShaders::DEBUG_WIREFRAME_PS);
-			psoDesc.m_fillMode = FillMode::WIREFRAME;
-
-			m_pDebugWireframePso = new PipelineState();
-			m_pDebugWireframePso->Init_Generic(psoDesc);
-		}
-
 		m_pNullCubemap = new Texture();
 		m_pNullCubemap->InitAsNullCubemap();
 
@@ -225,9 +165,6 @@ namespace Rendering
 
 		delete m_pNullTexture2D;
 		m_pNullTexture2D = nullptr;
-
-		delete m_pDebugWireframePso;
-		m_pDebugWireframePso = nullptr;
 
 #if defined(_DEBUG)
 		m_pDebugInterface->Release();
@@ -376,29 +313,24 @@ namespace Rendering
 		m_pRenderCommandList->RSSetScissorRects(1, &rect);
 	}
 
-	void RenderModule::RenderPrimitiveCylinder(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe)
+	void RenderModule::RenderDebugMesh(const Mesh* pMesh) const
 	{
-		RenderBaseShape(m_pCylinderMesh, wvp, color, wireframe);
-	}
+		m_pRenderCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-	void RenderModule::RenderPrimitiveCone(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe)
-	{
-		RenderBaseShape(m_pConeMesh, wvp, color, wireframe);
-	}
+		D3D12_VERTEX_BUFFER_VIEW vbv;
+		vbv.BufferLocation = pMesh->GetVertexBufferStartAddr() + pMesh->GetVertexBufferOffset();
+		vbv.SizeInBytes = pMesh->GetVertexBufferSize();
+		vbv.StrideInBytes = pMesh->GetVertexBufferStride();
 
-	void RenderModule::RenderPrimitiveTorus(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe)
-	{
-		RenderBaseShape(m_pTorusMesh, wvp, color, wireframe);
-	}
+		m_pRenderCommandList->IASetVertexBuffers(0, 1, &vbv);
 
-	void RenderModule::RenderPrimitiveCube(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe)
-	{
-		RenderBaseShape(m_pCubeMesh, wvp, color, wireframe);
-	}
+		D3D12_INDEX_BUFFER_VIEW ibv;
+		ibv.BufferLocation = pMesh->GetIndexBufferStartAddr() + pMesh->GetIndexBufferOffset();
+		ibv.Format = Internal::GetDx12BufferFormat(pMesh->GetIndexBufferFormat());
+		ibv.SizeInBytes = pMesh->GetIndexBufferSize();
+		m_pRenderCommandList->IASetIndexBuffer(&ibv);
 
-	void RenderModule::RenderPrimitiveSphere(const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe)
-	{
-		RenderBaseShape(m_pSphereMesh, wvp, color, wireframe);
+		m_pRenderCommandList->DrawIndexedInstanced(pMesh->GetIndicesCount(), 1, 0, 0, 0);
 	}
 
 	void RenderModule::ExecuteRenderCommand()
@@ -767,6 +699,18 @@ namespace Rendering
 		pCommandList->SetGraphicsRootDescriptorTable(rootSigIndex, pSrv->GetGPUDescriptorHandleForHeapStart());
 	}
 
+	void RenderModule::CheckMSAASupport(BufferFormat format, uint32_t sampleCount, uint32_t& maxQualityLevels)
+	{
+		D3D12_FEATURE_DATA_MULTISAMPLE_QUALITY_LEVELS data;
+		data.Format = Internal::GetDx12BufferFormat(format);
+		data.SampleCount = sampleCount;
+		data.Flags = D3D12_MULTISAMPLE_QUALITY_LEVELS_FLAG_NONE;
+
+		m_pDevice->GetDx12Device()->CheckFeatureSupport(D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS, &data, sizeof(data));
+
+		maxQualityLevels = data.NumQualityLevels;
+	}
+
 	void RenderModule::EnableDebugLayer()
 	{
 #if defined(_DEBUG)
@@ -862,50 +806,5 @@ namespace Rendering
 
 			m_pBackBuffers[ii] = backBuffer;
 		}
-	}
-
-	void RenderModule::RenderBaseShape(const Mesh* pMesh, const Core::Mat44f& wvp, const Core::Float4& color, bool wireframe) const
-	{
-		if (!wireframe)
-		{
-			m_pRenderCommandList->SetPipelineState(m_pBaseShapePso->GetPipelineState());
-			m_pRenderCommandList->SetGraphicsRootSignature(m_pBaseShapeRootSig->GetRootSignature());
-
-			m_pRenderCommandList->SetGraphicsRoot32BitConstants(0, sizeof(Core::Mat44f) / 4, &wvp, 0);
-			m_pRenderCommandList->SetGraphicsRoot32BitConstants(0, sizeof(DirectX::XMFLOAT4) / 4, &color, sizeof(Core::Mat44f) / 4);
-		}
-		else
-		{
-			m_pRenderCommandList->SetPipelineState(m_pDebugWireframePso->GetPipelineState());
-			m_pRenderCommandList->SetGraphicsRootSignature(m_pDebugWireframeRootSig->GetRootSignature());
-
-			struct DebugObjectParam
-			{
-				Core::Mat44f m_wvp;
-				Core::Float4 m_color;
-			};
-
-			DebugObjectParam param;
-			param.m_wvp = wvp;
-			param.m_color = color;
-			m_pRenderCommandList->SetGraphicsRoot32BitConstants(0, sizeof(DebugObjectParam) / 4, &param, 0);
-		}
-
-		m_pRenderCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-
-		D3D12_VERTEX_BUFFER_VIEW vbv;
-		vbv.BufferLocation = pMesh->GetVertexBufferStartAddr() + pMesh->GetVertexBufferOffset();
-		vbv.SizeInBytes = pMesh->GetVertexBufferSize();
-		vbv.StrideInBytes = pMesh->GetVertexBufferStride();
-
-		m_pRenderCommandList->IASetVertexBuffers(0, 1, &vbv);
-
-		D3D12_INDEX_BUFFER_VIEW ibv;
-		ibv.BufferLocation = pMesh->GetIndexBufferStartAddr() + pMesh->GetIndexBufferOffset();
-		ibv.Format = Internal::GetDx12BufferFormat(pMesh->GetIndexBufferFormat());
-		ibv.SizeInBytes = pMesh->GetIndexBufferSize();
-		m_pRenderCommandList->IASetIndexBuffer(&ibv);
-
-		m_pRenderCommandList->DrawIndexedInstanced(pMesh->GetIndicesCount(), 1, 0, 0, 0);
 	}
 }

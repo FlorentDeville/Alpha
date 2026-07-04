@@ -17,13 +17,17 @@
 
 namespace Rendering
 {
+	class PipelineState;
 	class RenderTarget;
+	class RootSignature;
+	class Texture;
 }
 
 namespace Systems
 {
 	class AssetMetadata;
 	class MeshAsset;
+	class RenderPassBase;
 }
 
 namespace Widgets
@@ -73,7 +77,8 @@ namespace Editors
 		Systems::NewAssetId m_materialId; //material to use to render the mesh
 
 		Widgets::Icon* m_pWorldAxisIcon;
-		Rendering::RenderTarget* m_pWorldAxisRenderTarget;
+		Rendering::RenderTarget* m_pWorldAxisRenderTarget; //uses msaa so I need to resolve it in a texture
+		Rendering::Texture* m_pWorldAxisTexture;
 		float m_pWorldAxisRTRatio;
 
 		Core::Int2 m_mousePreviousPos;
@@ -91,6 +96,10 @@ namespace Editors
 
 		GizmoModelAttachPoint* m_pGizmoModel;
 		GizmoWidget* m_pGizmo;
+
+		Systems::RenderPassBase* m_pRenderPassBase;
+		Rendering::RootSignature* m_pCopyRootSig;
+		Rendering::PipelineState* m_pCopyPso;
 
 		static constexpr float FOV = 45.f;
 		static constexpr float FOV_RAD = FOV * Core::PI_OVER_180;
