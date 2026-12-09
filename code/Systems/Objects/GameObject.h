@@ -71,6 +71,7 @@ namespace Systems
 
 		const Core::Array<GameComponent*>& GetComponents() const;
 		void AddComponent(GameComponent* pComponent);
+		void RemoveAllComponents(); //Remove the all components from the array of components. Do not delete the components.
 
 		const GameComponent* FindComponent(const Core::Guid& guid) const;
 		GameComponent* FindComponent(const Core::Guid& guid);

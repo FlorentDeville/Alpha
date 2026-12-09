@@ -103,6 +103,11 @@ namespace Systems
 		pComponent->SetOwner(this);
 	}
 
+	void GameObject::RemoveAllComponents()
+	{
+		m_components.Clear();
+	}
+
 	const GameComponent* GameObject::FindComponent(const Core::Guid& guid) const
 	{
 		for (const GameComponent* pComponent : m_components)

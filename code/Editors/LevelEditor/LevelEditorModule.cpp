@@ -255,9 +255,16 @@ namespace Editors
 
 		const Systems::GameObject* pParent = pSrcObj->GetTransform().GetParent();
 		Systems::GameObject* pNewGo = nullptr;
-		bool res = Internal_AddGameObject(pParent, pSrcObj->GetTypeDescriptor(), &pNewGo);
+		const Core::TypeDescriptor* pSrcObjType = pSrcObj->GetTypeDescriptor();
+		bool res = Internal_AddGameObject(pParent, pSrcObjType, &pNewGo);
 		if (!res)
 			return;
+
+		{
+			Core::Guid existingGuid = pNewGo->GetGuid();
+			pSrcObjType->Copy(pSrcObj, pNewGo);
+			pNewGo->SetGuid(existingGuid);
+		}
 
 		newNodeGuid = pNewGo->GetGuid();
 
@@ -303,7 +310,8 @@ namespace Editors
 
 		pNewGo->GetTransform().SetLocalTx(pSrcObj->GetTransform().GetLocalTx());
 		pNewGo->GetTransform().ComputeWorldTx();
-
+		
+		pNewGo->RemoveAllComponents();
 		const Core::Array<Systems::GameComponent*>& components = pSrcObj->GetComponents();
 		for (const Systems::GameComponent* pSrcComponent : components)
 		{
