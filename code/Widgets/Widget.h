@@ -21,6 +21,11 @@
 
 struct Message;
 
+namespace Core
+{
+	class Mat44f;
+}
+
 /********************************************************************/
 /* Base class for Widget											*/		
 /* Every widget local frame of reference is its top left corner.	*/
@@ -195,7 +200,7 @@ namespace Widgets
 		Core::Rect m_visibleRect;
 		bool m_isVisibleRectDirty;
 
-		void ComputeWVPMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const;
+		void ComputeWVPMatrix(const Core::Float2& windowSize, Core::Mat44f& wvp) const;
 
 	protected:
 		virtual void Internal_Render(); //only used by widgets rendering 3d like a viewport

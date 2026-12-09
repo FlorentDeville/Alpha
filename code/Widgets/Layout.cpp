@@ -4,6 +4,8 @@
 
 #include "Layout.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "Rendering/Mesh/MeshMgr.h"
 #include "Rendering/PipelineState/PipelineStateMgr.h"
 #include "Rendering/RenderModule.h"
@@ -52,7 +54,7 @@ namespace Widgets
 
 		if (pCurrentStyle->m_backgroundColor.m_channels[3] != 0) // 0 is full transparent, don't render
 		{
-			DirectX::XMMATRIX wvp;
+			Core::Mat44f wvp;
 			ComputeWVPMatrix(windowSize, wvp);
 			int valueShowBorder = pCurrentStyle->m_showBorder ? 1 : 0;
 			float rect[2] = { (float)m_size.x, (float)m_size.y };

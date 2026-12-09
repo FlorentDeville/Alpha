@@ -4,6 +4,8 @@
 
 #include "Widgets/Icon.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "Rendering/Mesh/MeshMgr.h"
 #include "Rendering/PipelineState/PipelineStateMgr.h"
 #include "Rendering/RenderModule.h"
@@ -65,7 +67,7 @@ namespace Widgets
 		if (m_isHidden || !m_pTexture)
 			return;
 
-		DirectX::XMMATRIX wvp;
+		Core::Mat44f wvp;
 		ComputeWVPMatrix(windowSize, wvp);
 
 		WidgetMgr& widgetMgr = WidgetMgr::Get();
