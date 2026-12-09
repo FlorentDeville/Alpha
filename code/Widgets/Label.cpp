@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/Label.h"
 
@@ -58,8 +58,8 @@ namespace Widgets
 	{
 		if (m_isVisibleRectDirty)
 		{
-			m_visibleRect = Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
-			Rect parent(scissor.left, scissor.right, scissor.top, scissor.bottom);
+			m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
+			Core::Rect parent(scissor.left, scissor.right, scissor.top, scissor.bottom);
 
 			m_visibleRect.Intersect(parent);
 			m_isVisibleRectDirty = false;

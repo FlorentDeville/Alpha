@@ -53,7 +53,7 @@ namespace Widgets
 		ReComputeSize(parentSize);
 		ReComputePosition(parentAbsPos, parentSize);
 
-		m_visibleRect = Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
+		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
 
 		//old ratio
 		switch (m_resizePolicy)

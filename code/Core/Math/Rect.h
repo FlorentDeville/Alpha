@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-namespace Widgets
+namespace Core
 {
 	class Rect
 	{
