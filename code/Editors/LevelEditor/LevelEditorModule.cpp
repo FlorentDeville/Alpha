@@ -270,42 +270,9 @@ namespace Editors
 
 		//set new name
 		{
-			uint32_t newSuffix = m_pLevel->GetGameObjectsArray().GetSize();
-			const int BUFFER_SIZE = 32;
-			char buffer[BUFFER_SIZE] = { '\0' };
-
-			//first find the base name
-			size_t pos = pSrcObj->GetName().find_last_of('_');
-			if (pos == std::string::npos)
-			{
-				snprintf(buffer, BUFFER_SIZE, "%s_%d", pSrcObj->GetName().c_str(), newSuffix);
-			}
-			else
-			{
-				bool isInteger = true;
-				std::string end = pSrcObj->GetName().substr(pos+1);
-				for (char c : end)
-				{
-					if (!std::isdigit(c))
-					{
-						isInteger = false;
-						break;
-					}
-				}
-
-				if (isInteger)
-				{
-					std::string baseName = pSrcObj->GetName().substr(0, pos);
-					snprintf(buffer, BUFFER_SIZE, "%s_%d", baseName.c_str(), newSuffix);
-
-				}
-				else
-				{
-					snprintf(buffer, BUFFER_SIZE, "%s_%d", pSrcObj->GetName().c_str(), newSuffix);
-				}
-			}
-		
-			pNewGo->SetName(buffer);
+			std::string newName;
+			GenerateNewObjectName(pSrcObj->GetName(), newName);
+			pNewGo->SetName(newName);
 		}
 
 		pNewGo->GetTransform().SetLocalTx(pSrcObj->GetTransform().GetLocalTx());
@@ -425,5 +392,45 @@ namespace Editors
 		m_pLevel->AddGameObject(*ppObj, parentGuid);
 
 		return true;
+	}
+
+	void LevelEditorModule::GenerateNewObjectName(const std::string& srcName, std::string& newName) const
+	{
+		uint32_t newSuffix = m_pLevel->GetGameObjectsArray().GetSize();
+		const int BUFFER_SIZE = 32;
+		char buffer[BUFFER_SIZE] = { '\0' };
+
+		//first find the base name
+		size_t pos = srcName.find_last_of('_');
+		if (pos == std::string::npos)
+		{
+			snprintf(buffer, BUFFER_SIZE, "%s_%d", srcName.c_str(), newSuffix);
+		}
+		else
+		{
+			bool isInteger = true;
+			std::string end = srcName.substr(pos + 1);
+			for (char c : end)
+			{
+				if (!std::isdigit(c))
+				{
+					isInteger = false;
+					break;
+				}
+			}
+
+			if (isInteger)
+			{
+				std::string baseName = srcName.substr(0, pos);
+				snprintf(buffer, BUFFER_SIZE, "%s_%d", baseName.c_str(), newSuffix);
+
+			}
+			else
+			{
+				snprintf(buffer, BUFFER_SIZE, "%s_%d", srcName.c_str(), newSuffix);
+			}
+		}
+
+		newName = buffer;
 	}
 }

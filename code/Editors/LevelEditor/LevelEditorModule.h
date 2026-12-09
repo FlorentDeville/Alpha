@@ -122,5 +122,7 @@ namespace Editors
 		float m_fovRad;
 
 		bool Internal_AddGameObject(const Systems::GameObject* pParent, const Core::TypeDescriptor* pType, Systems::GameObject** ppObj);
+
+		void GenerateNewObjectName(const std::string& srcName, std::string& newName) const;
 	};
 }
