@@ -4,11 +4,9 @@
 
 #pragma once
 
+#include <functional>
 #include <string>
 #include <vector>
-
-#include <DirectXMath.h>
-#include <functional>
 
 #include "Core/Callbacks/CallbackList.h"
 #include "Core/Callbacks/CallbackMacro.h"
