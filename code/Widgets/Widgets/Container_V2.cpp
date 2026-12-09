@@ -10,6 +10,8 @@
 
 namespace Widgets
 {
+	static uint32_t max(uint32_t a, uint32_t b) { return a > b ? a : b; }
+
 	static int32_t saturate(int32_t value, int32_t min, int32_t max)
 	{
 		if (value < min) return min;
