@@ -23,7 +23,6 @@ namespace Widgets
 		Icon();
 		Icon(Rendering::TextureId textureId);
 		Icon(const std::string& path);
-		Icon(const DirectX::XMINT2& pos, const DirectX::XMUINT2 size, const std::string& path);
 		~Icon();
 
 		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
