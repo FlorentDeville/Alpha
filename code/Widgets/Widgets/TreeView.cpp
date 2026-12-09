@@ -4,6 +4,9 @@
 
 #include "Widgets/Widgets/TreeView.h"
 
+#include "Core/Math/Mat44f.h"
+#include "Core/Math/Vec4f.h"
+
 #include "OsWin/Cursor/Cursor.h"
 #include "OsWin/Input.h"
 
@@ -991,11 +994,11 @@ namespace Widgets
 		m_rowLayoutTree[pParentRow].Erase(pRowToRemove);
 	}
 
-	void TreeView::ComputeBackgroundMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const
+	void TreeView::ComputeBackgroundMatrix(const Core::Float2& windowSize, Core::Mat44f& wvp) const
 	{
 		float width = static_cast<float>(m_virtualSize.x);
 		float height = static_cast<float>(m_virtualSize.y);
-		DirectX::XMMATRIX scale = DirectX::XMMatrixScaling(width, height, 0);
+		Core::Mat44f scale = Core::Mat44f::CreateScaleMatrix(width, height, 0);
 
 		//position : top left corner
 		float windowWidth = windowSize.x;
@@ -1007,22 +1010,20 @@ namespace Widgets
 		float x = (float)(m_absPos.x + m_absPosOffset.x) + (width * 0.5f) - (windowWidth * 0.5f);
 		float y = -(m_absPos.y + m_absPosOffset.y) - (height * 0.5f) + (windowHeight * 0.5f);
 		float z = (float)m_absPos.z;
-		DirectX::XMMATRIX position = DirectX::XMMatrixTranslation(x, y, z);
+		Core::Mat44f position = Core::Mat44f::CreateTranslationMatrix(x, y, z);
 
-		DirectX::XMMATRIX view = DirectX::XMMatrixLookAtLH(DirectX::XMVectorSet(0, 0, 0, 1), DirectX::XMVectorSet(0, 0, 10, 1), DirectX::XMVectorSet(0, 1, 0, 1));
+		Core::Mat44f view = Core::Mat44f::CreateLookAt(Core::Vec4f(0, 0, 0, 1), Core::Vec4f(0, 0, 10, 0), Core::Vec4f(0, 1, 0, 1));
 
-		float projWidth = static_cast<float>(windowWidth);
-		float projHeight = static_cast<float>(windowHeight);
-		DirectX::XMMATRIX projection = DirectX::XMMatrixOrthographicLH(projWidth, projHeight, NEAR_CAMERA_PLANE, FAR_CAMERA_PLANE);
+		float halfProjWidth = windowWidth * 0.5f;
+		float halfProjHeight = windowHeight * 0.5f;
+		Core::Mat44f projection = Core::Mat44f::CreateOrthographic(-halfProjWidth, halfProjWidth, -halfProjHeight, halfProjHeight, NEAR_CAMERA_PLANE, FAR_CAMERA_PLANE);
 
-		wvp = DirectX::XMMatrixMultiply(scale, position);
-		wvp = DirectX::XMMatrixMultiply(wvp, view);
-		wvp = DirectX::XMMatrixMultiply(wvp, projection);
+		wvp = scale * position * view * projection;
 	}
 
 	void TreeView::DrawBackground(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
-		DirectX::XMMATRIX wvp;
+		Core::Mat44f wvp;
 		ComputeBackgroundMatrix(windowSize, wvp);
 		int valueShowBorder = m_showBorder ? 1 : 0;
 		float rect[2] = { (float)m_virtualSize.x, (float)m_virtualSize.y };
