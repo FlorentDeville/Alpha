@@ -38,12 +38,12 @@ namespace Widgets
 	Layout::~Layout()
 	{}
 
-	void Layout::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Layout::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		//When a TableView is cropped, the visible rect of the cropped rows are not updated correctly
 		//because m_visibleRect is updated in Resize and Resize doesn't know anything about the parent visible rect.
 		//This triggers a bug where a not visible table row still receive mouse events.
-		Core::Rect parentRect(scissor.left, scissor.right, scissor.top, scissor.bottom);
+		Core::Rect parentRect(scissor.m_left, scissor.m_right, scissor.m_top, scissor.m_bottom);
 		m_visibleRect.Intersect(parentRect);
 
 		LayoutStyle* pCurrentStyle = &m_defaultStyle;

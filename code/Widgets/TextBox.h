@@ -26,7 +26,7 @@ namespace Widgets
 		~TextBox();
 
 		void Update(uint64_t dt) override;
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 		void ResizeChildren() override;
 
 		bool Handle(const GlobalEvent& ev) override;
@@ -77,6 +77,6 @@ namespace Widgets
 		void ComputeCursorPosition();
 		void ComputeTextLocalPosition();
 
-		void DrawText(const D3D12_RECT& scissor);
+		void Internal_DrawText(const Core::Rect& scissor);
 	};
 }

@@ -42,7 +42,7 @@ namespace Widgets
 	SplitVertical::~SplitVertical()
 	{}
 
-	void SplitVertical::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void SplitVertical::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		Widget::Draw(windowSize, scissor);
 	}

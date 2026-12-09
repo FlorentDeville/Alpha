@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2022 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2022 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #pragma once
 
@@ -25,7 +25,7 @@ namespace Widgets
 		SplitVertical();
 		~SplitVertical();
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 
 		void AddWidget(Widget* pWidget) override;

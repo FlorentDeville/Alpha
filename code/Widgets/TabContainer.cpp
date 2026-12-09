@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/TabContainer.h"
 
@@ -122,7 +122,7 @@ namespace Widgets
 		Widgets::WidgetMgr::Get().RequestResize();
 	}
 
-	void TabContainer::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void TabContainer::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		Widget::Draw(windowSize, scissor);
 	}

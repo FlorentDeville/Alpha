@@ -54,12 +54,12 @@ namespace Widgets
 	Label::~Label()
 	{}
 
-	void Label::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Label::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		if (m_isVisibleRectDirty)
 		{
 			m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
-			Core::Rect parent(scissor.left, scissor.right, scissor.top, scissor.bottom);
+			Core::Rect parent(scissor.m_left, scissor.m_right, scissor.m_top, scissor.m_bottom);
 
 			m_visibleRect.Intersect(parent);
 			m_isVisibleRectDirty = false;
@@ -76,16 +76,16 @@ namespace Widgets
 		//Discard the text if it goes out of the scissor vertically. I still send the
 		//render request if it goes out horizontally because the rendering will only discard the
 		//characters outside.
-		if (localScissorRect.bottom > scissor.bottom)
+		if (localScissorRect.bottom > scissor.m_bottom)
 			return;
 
-		if (localScissorRect.top < scissor.top)
+		if (localScissorRect.top < scissor.m_top)
 			return;
 
 		//intersect the scissor with the box of the widget
-		if (localScissorRect.left < scissor.left) localScissorRect.left = scissor.left;
-		if (localScissorRect.top < scissor.top) localScissorRect.top = scissor.top;
-		if (localScissorRect.right > scissor.right) localScissorRect.right = scissor.right;
+		if (localScissorRect.left < scissor.m_left) localScissorRect.left = scissor.m_left;
+		if (localScissorRect.top < scissor.m_top) localScissorRect.top = scissor.m_top;
+		if (localScissorRect.right > scissor.m_right) localScissorRect.right = scissor.m_right;
 
 		if (localScissorRect.left >= localScissorRect.right || localScissorRect.top >= localScissorRect.bottom)
 			return;

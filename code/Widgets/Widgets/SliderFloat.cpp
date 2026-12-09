@@ -107,23 +107,23 @@ namespace Widgets
 		}
 	}
 
-	void SliderFloat::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void SliderFloat::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		//compute local scissor
-		D3D12_RECT localScissorRect;
+		Core::Rect localScissorRect;
 		{
-			localScissorRect.left = m_absPos.x;
-			localScissorRect.right = m_absPos.x + m_size.x;
-			localScissorRect.top = m_absPos.y;
-			localScissorRect.bottom = m_absPos.y + m_size.y;
+			localScissorRect.m_left = m_absPos.x;
+			localScissorRect.m_right = m_absPos.x + m_size.x;
+			localScissorRect.m_top = m_absPos.y;
+			localScissorRect.m_bottom = m_absPos.y + m_size.y;
 
 			//intersection with the parent scissor
-			if (localScissorRect.left < scissor.left) localScissorRect.left = scissor.left;
-			if (localScissorRect.right > scissor.right) localScissorRect.right = scissor.right;
-			if (localScissorRect.top < scissor.top) localScissorRect.top = scissor.top;
-			if (localScissorRect.bottom > scissor.bottom) localScissorRect.bottom = scissor.bottom;
+			if (localScissorRect.m_left < scissor.m_left) localScissorRect.m_left = scissor.m_left;
+			if (localScissorRect.m_right > scissor.m_right) localScissorRect.m_right = scissor.m_right;
+			if (localScissorRect.m_top < scissor.m_top) localScissorRect.m_top = scissor.m_top;
+			if (localScissorRect.m_bottom > scissor.m_bottom) localScissorRect.m_bottom = scissor.m_bottom;
 
-			if (localScissorRect.left >= localScissorRect.right || localScissorRect.top >= localScissorRect.bottom)
+			if (localScissorRect.m_left >= localScissorRect.m_right || localScissorRect.m_top >= localScissorRect.m_bottom)
 				return;
 		}
 
@@ -179,7 +179,7 @@ namespace Widgets
 		return static_cast<int>(positionRatio);
 	}
 
-	void SliderFloat::DrawBackground(const Core::Float2& windowSize, const D3D12_RECT& localScissor)
+	void SliderFloat::DrawBackground(const Core::Float2& windowSize, const Core::Rect& localScissor)
 	{
 		DirectX::XMMATRIX mvpMatrix;
 		ComputeWVPMatrix(windowSize, mvpMatrix);
@@ -211,7 +211,7 @@ namespace Widgets
 		render.RenderMesh(*pMesh);
 	}
 
-	void SliderFloat::DrawSliderText(const Core::Float2& windowSize, const D3D12_RECT& localScissor)
+	void SliderFloat::DrawSliderText(const Core::Float2& windowSize, const Core::Rect& localScissor)
 	{
 		//All of this should be cached
 		const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(WidgetMgr::Get().GetUIFontId());
@@ -227,10 +227,10 @@ namespace Widgets
 		DirectX::XMFLOAT3 uiPos(x, y, (float)m_absPos.z - 2);
 
 		//compute a local scissor being the intersection of the 
-		DirectX::XMUINT4 localScissorText(localScissor.left, localScissor.top, localScissor.right - localScissor.left, localScissor.bottom - localScissor.top);
+		DirectX::XMUINT4 localScissorText(localScissor.m_left, localScissor.m_top, localScissor.m_right - localScissor.m_left, localScissor.m_bottom - localScissor.m_top);
 
 		int32_t bottom = static_cast<int32_t>(y) + textRect.y;
-		if (bottom <= localScissor.bottom)
+		if (bottom <= localScissor.m_bottom)
 			Rendering::RenderModule::Get().PrepareRenderText(m_strCurrentValue, WidgetMgr::Get().GetUIFontId(), uiPos, DirectX::XMFLOAT2(fontScale, fontScale), localScissorText, Widget::NEAR_CAMERA_PLANE, Widget::FAR_CAMERA_PLANE);
 	}
 

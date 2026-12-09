@@ -273,11 +273,11 @@ namespace Widgets
 			windowSize.x = static_cast<float>(m_pRoot->GetSize().x);
 			windowSize.y = static_cast<float>(m_pRoot->GetSize().y);
 
-			D3D12_RECT scissor;
-			scissor.left = 0;
-			scissor.right = static_cast<LONG>(windowSize.x);
-			scissor.top = 0;
-			scissor.bottom = static_cast<LONG>(windowSize.y);
+			Core::Rect scissor;
+			scissor.m_left = 0;
+			scissor.m_right = static_cast<int32_t>(windowSize.x);
+			scissor.m_top = 0;
+			scissor.m_bottom = static_cast<int32_t>(windowSize.y);
 
 			m_pRoot->Draw(windowSize, scissor);
 		}

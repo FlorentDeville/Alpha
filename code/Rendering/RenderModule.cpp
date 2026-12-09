@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "RenderModule.h"
 
@@ -13,6 +13,7 @@
 
 #include "CommandQueue.h"
 #include "Core/Helper.h"
+#include "Core/Math/Rect.h"
 
 #include "Rendering/BaseShape.h"
 #include "Rendering/Camera.h"
@@ -308,9 +309,14 @@ namespace Rendering
 		m_pRenderCommandList->DrawInstanced(3, 1, 0, 0);
 	}
 
-	void RenderModule::SetScissorRectangle(const D3D12_RECT& rect)
+	void RenderModule::SetScissorRectangle(const Core::Rect& rect)
 	{
-		m_pRenderCommandList->RSSetScissorRects(1, &rect);
+		D3D12_RECT dxRect;
+		dxRect.left = rect.m_left;
+		dxRect.right = rect.m_right;
+		dxRect.top = rect.m_top;
+		dxRect.bottom = rect.m_bottom;
+		m_pRenderCommandList->RSSetScissorRects(1, &dxRect);
 	}
 
 	void RenderModule::RenderDebugMesh(const Mesh* pMesh) const

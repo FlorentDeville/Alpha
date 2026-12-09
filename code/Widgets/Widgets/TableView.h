@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2024 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2024 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #pragma once
 
@@ -30,7 +30,7 @@ namespace Widgets
 
 		const AbstractViewModel* GetModel() const;
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor);
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor);
 
 		void SetModel(AbstractViewModel* pModel);
 
@@ -85,7 +85,7 @@ namespace Widgets
 
 		void HeaderSplit_OnDrag(const Core::Int2& mousePosition, Label* pHeader, int columnIndex);
 
-		void DrawBackground(const Core::Float2& windowSize, const D3D12_RECT& scissor);
+		void DrawBackground(const Core::Float2& windowSize, const Core::Rect& scissor);
 
 		void ComputeBackgroundMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp);
 	};

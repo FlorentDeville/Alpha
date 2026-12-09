@@ -36,6 +36,7 @@ namespace Core
 {
 	class Float4;
 	class Mat44f;
+	class Rect;
 }
 
 namespace Rendering
@@ -80,7 +81,7 @@ namespace Rendering
 		//Used to render a single triangle to copy a render target on another one or for post process.
 		void RenderNoBufferTriangle();
 
-		void SetScissorRectangle(const D3D12_RECT& rect);
+		void SetScissorRectangle(const Core::Rect& rect);
 
 		void RenderDebugMesh(const Mesh* pMesh) const;
 

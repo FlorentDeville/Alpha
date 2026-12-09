@@ -122,19 +122,19 @@ namespace Widgets
 		m_externalWidgets.Clear();
 	}
 
-	void Container_V2::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Container_V2::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
-		D3D12_RECT fullRect;
-		fullRect.left = m_absPos.x;
-		fullRect.right = m_absPos.x + m_size.x;
-		fullRect.top = m_absPos.y;
-		fullRect.bottom = m_absPos.y + m_size.y;
+		Core::Rect fullRect;
+		fullRect.m_left = m_absPos.x;
+		fullRect.m_right = m_absPos.x + m_size.x;
+		fullRect.m_top = m_absPos.y;
+		fullRect.m_bottom = m_absPos.y + m_size.y;
 
-		D3D12_RECT innerRect = fullRect;
+		Core::Rect innerRect = fullRect;
 		if(m_showVScrollBar)
-			innerRect.right = m_absPos.x + m_size.x - SCROLL_CONTAINER_SIZE;
+			innerRect.m_right = m_absPos.x + m_size.x - SCROLL_CONTAINER_SIZE;
 		if(m_showHScrollBar)
-			innerRect.bottom = m_absPos.y + m_size.y - SCROLL_CONTAINER_SIZE;
+			innerRect.m_bottom = m_absPos.y + m_size.y - SCROLL_CONTAINER_SIZE;
 
 		for (Widget* pChild : m_externalWidgets)
 			pChild->Draw(windowSize, innerRect);

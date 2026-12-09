@@ -56,7 +56,7 @@ namespace Widgets
 			m_onUpdate(dt);
 	}
 
-	void Viewport::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Viewport::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		Rendering::RenderModule& renderModule = Rendering::RenderModule::Get();
 		WidgetMgr& widgetMgr = WidgetMgr::Get();

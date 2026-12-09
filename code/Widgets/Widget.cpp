@@ -54,7 +54,7 @@ namespace Widgets
 	void Widget::Update(uint64_t dt)
 	{}
 
-	void Widget::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Widget::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		if (!IsEnabled())
 			return;
