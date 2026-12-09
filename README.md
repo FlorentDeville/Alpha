@@ -14,6 +14,7 @@ Custom game engine and editors. Just a playground to test ideas.
 
 <table>
   <tr><td colspan="3" align="center">Alpha</td></tr>
+  <tr><td colspan="3" align="center">Editors</td></tr>
   <tr><td colspan="3" align="center">Widgets</td></tr>
   <tr><td>Systems</td><td>Resources</td><td>Importers</td></tr>
   <tr><td>OsWin</td><td>Rendering</td><td>Inputs</td></tr>
