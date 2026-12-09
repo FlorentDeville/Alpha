@@ -4,6 +4,8 @@
 
 #include "Widgets/TextBox.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "OsWin/Clipboard.h"
 #include "OsWin/Input.h"
 #include "OsWin/VirtualKeyCode.h"
@@ -90,7 +92,7 @@ namespace Widgets
 		else if (m_currentState == READONLY)
 			pCurrentStyle = &m_readOnlyStyle;
 
-		DirectX::XMMATRIX wvp;
+		Core::Mat44f wvp;
 		ComputeWVPMatrix(windowSize, wvp);
 		int valueShowBorder = pCurrentStyle->m_showBorder ? 1 : 0;
 		float rect[2] = { (float)m_size.x, (float)m_size.y };

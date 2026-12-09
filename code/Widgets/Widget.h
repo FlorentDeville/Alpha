@@ -4,11 +4,9 @@
 
 #pragma once
 
+#include <functional>
 #include <string>
 #include <vector>
-
-#include <DirectXMath.h>
-#include <functional>
 
 #include "Core/Callbacks/CallbackList.h"
 #include "Core/Callbacks/CallbackMacro.h"
@@ -20,6 +18,11 @@
 #include "Widgets/Tools/SizeStyle.h"
 
 struct Message;
+
+namespace Core
+{
+	class Mat44f;
+}
 
 /********************************************************************/
 /* Base class for Widget											*/		
@@ -195,7 +198,7 @@ namespace Widgets
 		Core::Rect m_visibleRect;
 		bool m_isVisibleRectDirty;
 
-		void ComputeWVPMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const;
+		void ComputeWVPMatrix(const Core::Float2& windowSize, Core::Mat44f& wvp) const;
 
 	protected:
 		virtual void Internal_Render(); //only used by widgets rendering 3d like a viewport

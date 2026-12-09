@@ -76,7 +76,7 @@ namespace Widgets
 		renderer.RenderMesh(*pMesh);
 		
 		//Set Constant buffer
-		DirectX::XMMATRIX wvp;
+		Core::Mat44f wvp;
 		ComputeWVPMatrix(windowSize, wvp);
 
 		renderer.SetConstantBuffer(0, sizeof(wvp), &wvp, 0);

@@ -4,6 +4,8 @@
 
 #include "Widgets/Icon.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "Rendering/Mesh/MeshMgr.h"
 #include "Rendering/PipelineState/PipelineStateMgr.h"
 #include "Rendering/RenderModule.h"
@@ -47,16 +49,6 @@ namespace Widgets
 		SetY(0);
 	}
 
-	Icon::Icon(const DirectX::XMINT2& pos, const DirectX::XMUINT2 size, const std::string& path)
-		: Widget(size.x, size.y, pos.x, pos.y)
-	{
-		m_isHidden = false;
-		Rendering::TextureId id;
-		Rendering::TextureMgr::Get().CreateTexture(&m_pTexture, id);
-
-		m_pTexture->Init(path);
-	}
-
 	Icon::~Icon()
 	{}
 
@@ -65,7 +57,7 @@ namespace Widgets
 		if (m_isHidden || !m_pTexture)
 			return;
 
-		DirectX::XMMATRIX wvp;
+		Core::Mat44f wvp;
 		ComputeWVPMatrix(windowSize, wvp);
 
 		WidgetMgr& widgetMgr = WidgetMgr::Get();

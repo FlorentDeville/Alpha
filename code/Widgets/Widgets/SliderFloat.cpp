@@ -4,6 +4,8 @@
 
 #include "Widgets/Widgets/SliderFloat.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "Rendering/Font/FontMgr.h"
 #include "Rendering/Mesh/MeshMgr.h"
 #include "Rendering/PipelineState/PipelineStateMgr.h"
@@ -181,7 +183,7 @@ namespace Widgets
 
 	void SliderFloat::DrawBackground(const Core::Float2& windowSize, const Core::Rect& localScissor)
 	{
-		DirectX::XMMATRIX mvpMatrix;
+		Core::Mat44f mvpMatrix;
 		ComputeWVPMatrix(windowSize, mvpMatrix);
 
 		WidgetMgr& widgetMgr = WidgetMgr::Get();

@@ -4,6 +4,8 @@
 
 #include "Widgets/Split.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "OsWin/Cursor/Cursor.h"
 
 #include "Rendering/Mesh/MeshMgr.h"
@@ -34,7 +36,7 @@ Split::~Split()
 
 void Split::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 {
-	DirectX::XMMATRIX mvpMatrix;
+	Core::Mat44f mvpMatrix;
 	ComputeWVPMatrix(windowSize, mvpMatrix);
 
 	DirectX::XMVECTOR color = DirectX::XMVectorSet(0.18f, 0.18f, 0.18f, 1);

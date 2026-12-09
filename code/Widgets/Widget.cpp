@@ -4,6 +4,9 @@
 
 #include "Widget.h"
 
+#include "Core/Math/Mat44f.h"
+#include "Core/Math/Vec4f.h"
+
 #include "Widgets/Events/GlobalEvent.h"
 #include "Widgets/Tools/SizeStyle.h"
 #include "Widgets/WidgetMgr.h"
@@ -510,11 +513,11 @@ namespace Widgets
 		WidgetMgr::Get().PostEvent(event);
 	}
 
-	void Widget::ComputeWVPMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const
+	void Widget::ComputeWVPMatrix(const Core::Float2& windowSize, Core::Mat44f& wvp) const
 	{
 		float width = static_cast<float>(m_size.x);
 		float height = static_cast<float>(m_size.y);
-		DirectX::XMMATRIX scale = DirectX::XMMatrixScaling(width, height, 0);
+		Core::Mat44f scale = Core::Mat44f::CreateScaleMatrix(Core::Vec4f(width, height, 0, 0));
 
 		//position : top left corner
 		float windowWidth = windowSize.x;
@@ -526,17 +529,15 @@ namespace Widgets
 		float x = (float)m_absPos.x + (width * 0.5f) - (windowWidth * 0.5f);
 		float y = -m_absPos.y - (height * 0.5f) + (windowHeight * 0.5f);
 		float z = (float)m_absPos.z;
-		DirectX::XMMATRIX position = DirectX::XMMatrixTranslation(x, y, z);
+		Core::Mat44f position = Core::Mat44f::CreateTranslationMatrix(x, y, z);
 
-		DirectX::XMMATRIX view = DirectX::XMMatrixLookAtLH(DirectX::XMVectorSet(0, 0, 0, 1), DirectX::XMVectorSet(0, 0, 10, 1), DirectX::XMVectorSet(0, 1, 0, 1));
+		Core::Mat44f view = Core::Mat44f::CreateLookAt(Core::Vec4f(0, 0, 0, 1), Core::Vec4f(0, 0, 10, 0), Core::Vec4f(0, 1, 0, 1));
 
-		float projWidth = static_cast<float>(windowWidth);
-		float projHeight = static_cast<float>(windowHeight);
-		DirectX::XMMATRIX projection = DirectX::XMMatrixOrthographicLH(projWidth, projHeight, NEAR_CAMERA_PLANE, FAR_CAMERA_PLANE);
+		float halfProjWidth = windowWidth * 0.5f;
+		float halfProjHeight = windowHeight * 0.5f;
+		Core::Mat44f projection = Core::Mat44f::CreateOrthographic(-halfProjWidth, halfProjWidth, -halfProjHeight, halfProjHeight, NEAR_CAMERA_PLANE, FAR_CAMERA_PLANE);
 
-		wvp = DirectX::XMMatrixMultiply(scale, position);
-		wvp = DirectX::XMMatrixMultiply(wvp, view);
-		wvp = DirectX::XMMatrixMultiply(wvp, projection);
+		wvp = scale * position * view * projection;
 	}
 
 	void Widget::Internal_Render()

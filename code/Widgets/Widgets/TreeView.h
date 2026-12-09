@@ -132,7 +132,7 @@ namespace Widgets
 
 		void DeleteRowRecursively(Layout* pParentRow, Layout* pRowToRemove);
 
-		void ComputeBackgroundMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const;
+		void ComputeBackgroundMatrix(const Core::Float2& windowSize, Core::Mat44f& wvp) const;
 
 		void DrawBackground(const Core::Float2& windowSize, const Core::Rect& scissor);
 

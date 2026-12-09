@@ -6,6 +6,8 @@
 
 #include "Widgets/Widget.h"
 
+#include "Core/Math/Vectors.h"
+
 #include "Widgets/Style/TextBox/TextBoxStyle.h"
 
 namespace Widgets
@@ -69,7 +71,7 @@ namespace Widgets
 		
 		TextAlignment m_textAlignment;
 
-		DirectX::XMUINT2 m_textLocalPos;
+		Core::UInt2 m_textLocalPos;
 
 		bool OnGetFocusCallback();
 		bool OnLoseFocusCallback();

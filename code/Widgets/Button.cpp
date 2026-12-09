@@ -4,6 +4,8 @@
 
 #include "Button.h"
 
+#include "Core/Math/Mat44f.h"
+
 #include "Rendering/Mesh/MeshMgr.h"
 #include "Rendering/PipelineState/PipelineStateMgr.h"
 #include "Rendering/RenderModule.h"
@@ -70,7 +72,7 @@ namespace Widgets
 		if (m_isSelected)
 			pCurrentStyle = &m_selectedStyle;
 
-		DirectX::XMMATRIX mvpMatrix;
+		Core::Mat44f mvpMatrix;
 		ComputeWVPMatrix(windowSize, mvpMatrix);
 
 		WidgetMgr& widgetMgr = WidgetMgr::Get();

@@ -87,6 +87,6 @@ namespace Widgets
 
 		void DrawBackground(const Core::Float2& windowSize, const Core::Rect& scissor);
 
-		void ComputeBackgroundMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp);
+		void ComputeBackgroundMatrix(const Core::Float2& windowSize, Core::Mat44f& wvp);
 	};
 }
