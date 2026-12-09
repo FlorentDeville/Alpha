@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2023 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2023 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/MenuBar.h"
 
@@ -124,7 +124,7 @@ namespace Widgets
 
 	}
 
-	void MenuBar::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void MenuBar::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		//Widget::Draw(windowSize);
 		m_pLayout->Draw(windowSize, scissor);

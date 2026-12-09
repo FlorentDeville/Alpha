@@ -8,16 +8,15 @@
 #include <vector>
 
 #include <DirectXMath.h>
-#include <d3d12.h>
 #include <functional>
 
 #include "Core/Callbacks/CallbackList.h"
 #include "Core/Callbacks/CallbackMacro.h"
+#include "Core/Math/Rect.h"
 #include "Core/Math/Vectors.h"
 
 #include "Widgets/Events/PostedEventCallback.h"
 #include "Widgets/Tools/Color.h"
-#include "Widgets/Tools/Rect.h"
 #include "Widgets/Tools/SizeStyle.h"
 
 struct Message;
@@ -88,7 +87,7 @@ namespace Widgets
 		// Draw the widgets using the gfx api.
 		// windowSize : size of the entire window
 		// scissor : rectangle from which the widgets must be cropped.
-		virtual void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor);
+		virtual void Draw(const Core::Float2& windowSize, const Core::Rect& scissor);
 
 		virtual void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize);
 
@@ -193,7 +192,7 @@ namespace Widgets
 
 		std::string m_name;
 
-		Rect m_visibleRect;
+		Core::Rect m_visibleRect;
 		bool m_isVisibleRectDirty;
 
 		void ComputeWVPMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const;

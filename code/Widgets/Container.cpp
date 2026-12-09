@@ -34,7 +34,7 @@ namespace Widgets
 	Container::~Container()
 	{}
 
-	void Container::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Container::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		ContainerStyle* pStyle = &m_defaultStyle;
 		if (m_currentState == Hover)
@@ -47,19 +47,19 @@ namespace Widgets
 		Rendering::RenderModule& render = Rendering::RenderModule::Get();
 		Rendering::PipelineStateMgr& psoMgr = Rendering::PipelineStateMgr::Get();
 		
-		D3D12_RECT localScissorRect;
-		localScissorRect.left = m_absPos.x;
-		localScissorRect.right = m_absPos.x + m_size.x;
-		localScissorRect.top = m_absPos.y;
-		localScissorRect.bottom = m_absPos.y + m_size.y;
+		Core::Rect localScissorRect;
+		localScissorRect.m_left = m_absPos.x;
+		localScissorRect.m_right = m_absPos.x + m_size.x;
+		localScissorRect.m_top = m_absPos.y;
+		localScissorRect.m_bottom = m_absPos.y + m_size.y;
 
 		//intersection with the parent scissor
-		if (localScissorRect.left < scissor.left) localScissorRect.left = scissor.left;
-		if (localScissorRect.right > scissor.right) localScissorRect.right = scissor.right;
-		if (localScissorRect.top < scissor.top) localScissorRect.top = scissor.top;
-		if (localScissorRect.bottom > scissor.bottom) localScissorRect.bottom = scissor.bottom;
+		if (localScissorRect.m_left < scissor.m_left) localScissorRect.m_left = scissor.m_left;
+		if (localScissorRect.m_right > scissor.m_right) localScissorRect.m_right = scissor.m_right;
+		if (localScissorRect.m_top < scissor.m_top) localScissorRect.m_top = scissor.m_top;
+		if (localScissorRect.m_bottom > scissor.m_bottom) localScissorRect.m_bottom = scissor.m_bottom;
 
-		if (localScissorRect.left >= localScissorRect.right || localScissorRect.top >= localScissorRect.bottom)
+		if (localScissorRect.m_left >= localScissorRect.m_right || localScissorRect.m_top >= localScissorRect.m_bottom)
 			return;
 
 		if (pStyle->m_backgroundColor.m_channels[3] != 0)

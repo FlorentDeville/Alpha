@@ -79,17 +79,17 @@ namespace Widgets
 	ComboBox::~ComboBox()
 	{ }
 
-	void ComboBox::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void ComboBox::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		Container::Draw(windowSize, scissor);
 
 		if (m_displayOptions)
 		{
-			D3D12_RECT rect;
-			rect.left = m_pOptionsContainer->GetScreenX();
-			rect.right = rect.left + m_pOptionsContainer->GetWidth();
-			rect.top = m_pOptionsContainer->GetScreenY();
-			rect.bottom = rect.top + m_pOptionsContainer->GetHeight();
+			Core::Rect rect;
+			rect.m_left = m_pOptionsContainer->GetScreenX();
+			rect.m_right = rect.m_left + m_pOptionsContainer->GetWidth();
+			rect.m_top = m_pOptionsContainer->GetScreenY();
+			rect.m_bottom = rect.m_top + m_pOptionsContainer->GetHeight();
 			m_pOptionsContainer->Draw(windowSize, rect);
 		}
 		

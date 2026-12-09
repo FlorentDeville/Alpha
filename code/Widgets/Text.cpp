@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2022 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2022 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/Text.h"
 
@@ -20,7 +20,7 @@ namespace Widgets
 	Text::~Text()
 	{}
 
-	void Text::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Text::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		Rendering::RenderModule& renderer = Rendering::RenderModule::Get();
 

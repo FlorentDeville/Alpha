@@ -22,7 +22,7 @@ namespace Widgets
 		ComboBox();
 		~ComboBox();
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 
 		bool Handle(const GlobalEvent& ev) override;
 		void Enable(bool recursive = true) override;

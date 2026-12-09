@@ -25,7 +25,7 @@ namespace Widgets
 		void DeleteChild(Widget* pWidget) override;
 		void DeleteAllChildren() override;
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 		bool Handle(const GlobalEvent& ev) override;
 		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 		void ResizeChildren() override;

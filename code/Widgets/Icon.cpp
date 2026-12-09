@@ -60,7 +60,7 @@ namespace Widgets
 	Icon::~Icon()
 	{}
 
-	void Icon::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Icon::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		if (m_isHidden || !m_pTexture)
 			return;

@@ -32,7 +32,7 @@ namespace Widgets
 
 		void Enable(bool recursive = true) override;
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 
 		bool Handle(const GlobalEvent& ev) override;
 
@@ -134,7 +134,7 @@ namespace Widgets
 
 		void ComputeBackgroundMatrix(const Core::Float2& windowSize, DirectX::XMMATRIX& wvp) const;
 
-		void DrawBackground(const Core::Float2& windowSize, const D3D12_RECT& scissor);
+		void DrawBackground(const Core::Float2& windowSize, const Core::Rect& scissor);
 
 		void ScrollToLastSelectedItem();
 	};

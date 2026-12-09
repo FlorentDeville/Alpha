@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2023 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2023 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/Widgets/TableView.h"
 
@@ -60,7 +60,7 @@ namespace Widgets
 		return m_pModel;
 	}
 
-	void TableView::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void TableView::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		DrawBackground(windowSize, scissor);
 
@@ -414,23 +414,23 @@ namespace Widgets
 		WidgetMgr::Get().RequestResize();
 	}
 
-	void TableView::DrawBackground(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void TableView::DrawBackground(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		DirectX::XMMATRIX wvp;
 		ComputeBackgroundMatrix(windowSize, wvp);
 		int valueShowBorder = m_showBorder ? 1 : 0;
 		float rect[2] = { (float)m_virtualSize.x, (float)m_virtualSize.y };
 
-		D3D12_RECT localScissor = scissor;
-		if (localScissor.left < m_absPos.x) localScissor.left = m_absPos.x;
-		if (localScissor.right > m_absPos.x + (int32_t)m_size.x) localScissor.right = m_absPos.x + m_size.x;
-		if (localScissor.top < m_absPos.y) localScissor.top = m_absPos.y;
-		if (localScissor.bottom > m_absPos.y + (int32_t)m_size.y) localScissor.bottom = m_absPos.y + m_size.y;
+		Core::Rect localScissor = scissor;
+		if (localScissor.m_left < m_absPos.x) localScissor.m_left = m_absPos.x;
+		if (localScissor.m_right > m_absPos.x + (int32_t)m_size.x) localScissor.m_right = m_absPos.x + m_size.x;
+		if (localScissor.m_top < m_absPos.y) localScissor.m_top = m_absPos.y;
+		if (localScissor.m_bottom > m_absPos.y + (int32_t)m_size.y) localScissor.m_bottom = m_absPos.y + m_size.y;
 
 		if (m_showVScrollBar)
-			localScissor.right -= SCROLL_CONTAINER_SIZE;
+			localScissor.m_right -= SCROLL_CONTAINER_SIZE;
 		if (m_showHScrollBar)
-			localScissor.bottom -= SCROLL_CONTAINER_SIZE;
+			localScissor.m_bottom -= SCROLL_CONTAINER_SIZE;
 
 		{
 			WidgetMgr& widgetMgr = WidgetMgr::Get();

@@ -19,7 +19,7 @@ namespace Widgets
 		~SliderFloat();
 
 		void Update(uint64_t dt) override;
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 
 		void Enable(bool recursive = true) override;
@@ -59,8 +59,8 @@ namespace Widgets
 
 		int CalculateSliderLocalX();
 
-		void DrawBackground(const Core::Float2& windowSize, const D3D12_RECT& localScissor);
-		void DrawSliderText(const Core::Float2& windowSize, const D3D12_RECT& localScissor);
+		void DrawBackground(const Core::Float2& windowSize, const Core::Rect& localScissor);
+		void DrawSliderText(const Core::Float2& windowSize, const Core::Rect& localScissor);
 
 		void TransitionTextToSlider(bool valueChanged);
 		void TransitionSliderToText();

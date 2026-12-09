@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2021 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #pragma once
 
@@ -18,7 +18,7 @@ namespace Widgets
 		Label(int32_t locX, int32_t locY, float scale, const std::string& text);
 		virtual ~Label();
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 
 		void ReComputeSize(const Core::UInt2& parentSize) override;
 		void ReComputeSize_PostChildren() override;

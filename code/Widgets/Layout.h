@@ -31,7 +31,7 @@ namespace Widgets
 
 		void ReComputeSize_PostChildren() override;
 
-		void Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor) override;
+		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 
 		bool Handle(const GlobalEvent& ev) override;
 

@@ -2,20 +2,22 @@
 /* Copyright (C) 2026 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
 /********************************************************************************/
 
-#include "Widgets/Tools/Rect.h"
+#include "Core/Math/Rect.h"
 
-namespace Widgets
+namespace Core
 {
 	Rect::Rect()
 		: Rect(0, 0, 0, 0)
-	{ }
+	{
+	}
 
 	Rect::Rect(int32_t left, int32_t right, int32_t top, int32_t bottom)
 		: m_left(left)
 		, m_right(right)
 		, m_top(top)
 		, m_bottom(bottom)
-	{ }
+	{
+	}
 
 	void Rect::Intersect(const Rect& other)
 	{

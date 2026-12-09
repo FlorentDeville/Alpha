@@ -54,7 +54,7 @@ namespace Widgets
 	void Widget::Update(uint64_t dt)
 	{}
 
-	void Widget::Draw(const Core::Float2& windowSize, const D3D12_RECT& scissor)
+	void Widget::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		if (!IsEnabled())
 			return;
@@ -168,7 +168,7 @@ namespace Widgets
 
 		m_absPos.z = parentAbsPos.z - 1;
 
-		m_visibleRect = Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
+		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
 	}
 
 	void Widget::ResizeChildren()
@@ -195,7 +195,7 @@ namespace Widgets
 
 		ReComputeSize_PostChildren();
 
-		m_visibleRect = Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
+		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
 		m_isVisibleRectDirty = true;
 
 		//If my children forced me to change my size then I might need to reposition the children.
