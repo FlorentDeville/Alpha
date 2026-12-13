@@ -662,13 +662,17 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstanc
 	float renderFPSTimer = clock.GetRealApplicationTime();
 
 	MSG msg = { 0 };
-	while (msg.message != WM_QUIT)
+	bool quit = false;
+	while (!quit)
 	{
 		//always peek so I don't miss any message
-		if (::PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
+		while (::PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
 		{
 			::TranslateMessage(&msg);
 			::DispatchMessage(&msg);
+
+			if (msg.message == WM_QUIT)
+				quit = true;
 		}
 	
 		//now compute elapsed time
