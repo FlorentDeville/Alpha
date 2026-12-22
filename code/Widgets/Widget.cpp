@@ -19,7 +19,6 @@ namespace Widgets
 	Widget::Widget()
 		: m_children()
 		, m_size(0, 0)
-		, m_defaultSize(0, 0)
 		, m_locPos(0, 0, 0)
 		, m_absPos(0, 0, 0)
 		, m_hover(false)
@@ -27,9 +26,6 @@ namespace Widgets
 		, m_borderColor(Color(1.f, 1.f, 1.f))
 		, m_showBorder(false)
 		, m_borderWidth(1)
-		, m_sizeStyle(HSIZE_DEFAULT | VSIZE_DEFAULT)
-		, m_hPositionStyle(HPOSITION_STYLE::NONE)
-		, m_vPositionStyle(VPOSITION_STYLE::NONE)
 		, m_name()
 		, m_enabled(true)
 		, m_focusPolicy(FOCUS_POLICY::DEFAULT)
@@ -37,14 +33,19 @@ namespace Widgets
 		, m_padding()
 		, m_visibleRect()
 		, m_isVisibleRectDirty(false)
-	{ }
+	{
+		m_layout.m_sizeStyle = HSIZE_DEFAULT | VSIZE_DEFAULT;
+		m_layout.m_defaultSize = Core::UInt2(0, 0);
+		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
+		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
+	}
 
 	Widget::Widget(uint32_t w, uint32_t h, int32_t x, int32_t y)
 		: Widget()
 	{
 		m_size.x = w;
 		m_size.y = h;
-		m_defaultSize = m_size;
+		m_layout.m_defaultSize = m_size;
 		m_locPos = Core::Int3(x, y, 0);
 	}
 
@@ -71,25 +72,25 @@ namespace Widgets
 
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
 	{
-		if ((m_sizeStyle & HSIZE_STRETCH) != 0)
+		if ((m_layout.m_sizeStyle & HSIZE_STRETCH) != 0)
 			m_size.x = parentSize.x - m_locPos.x;
-		if ((m_sizeStyle & VSIZE_STRETCH) != 0)
+		if ((m_layout.m_sizeStyle & VSIZE_STRETCH) != 0)
 			m_size.y = parentSize.y - m_locPos.y;
 
 		//crop the size to the parent if the style is default
-		//if ((m_sizeStyle & HSIZE_DEFAULT) != 0 && m_defaultSize.x > parentSize.x - m_locPos.x)
+		//if ((m_layout.m_sizeStyle & HSIZE_DEFAULT) != 0 && m_defaultSize.x > parentSize.x - m_locPos.x)
 		//	m_size.x = parentSize.x - m_locPos.x;
-		//if ((m_sizeStyle & VSIZE_STRETCH) != 0 && m_defaultSize.y > parentSize.y - m_locPos.y)
+		//if ((m_layout.m_sizeStyle & VSIZE_STRETCH) != 0 && m_defaultSize.y > parentSize.y - m_locPos.y)
 		//	m_size.y = parentSize.y - m_locPos.y;
 	}
 
 	void Widget::ReComputeSize_PostChildren()
 	{
-		if (m_sizeStyle & HSIZE_FIT)
+		if (m_layout.m_sizeStyle & HSIZE_FIT)
 		{
 			if (m_children.empty())
 			{
-				m_size.x = m_defaultSize.x;
+				m_size.x = m_layout.m_defaultSize.x;
 			}
 			else
 			{
@@ -106,11 +107,11 @@ namespace Widgets
 				m_size.x = maxSize;
 			}
 		}
-		if (m_sizeStyle & VSIZE_FIT)
+		if (m_layout.m_sizeStyle & VSIZE_FIT)
 		{
 			if (m_children.empty())
 			{
-				m_size.y = m_defaultSize.y;
+				m_size.y = m_layout.m_defaultSize.y;
 			}
 			else
 			{
@@ -131,7 +132,7 @@ namespace Widgets
 
 	void Widget::ReComputePosition(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
 	{
-		switch (m_hPositionStyle)
+		switch (m_layout.m_hPositionStyle)
 		{
 		case HPOSITION_STYLE::NONE:
 			m_absPos.x = parentAbsPos.x + m_locPos.x;
@@ -150,7 +151,7 @@ namespace Widgets
 			break;
 		}
 
-		switch (m_vPositionStyle)
+		switch (m_layout.m_vPositionStyle)
 		{
 		case VPOSITION_STYLE::NONE:
 			m_absPos.y = parentAbsPos.y + m_locPos.y;
@@ -361,19 +362,19 @@ namespace Widgets
 
 	void Widget::SetSize(const Core::UInt2& size)
 	{
-		m_defaultSize = size;
+		m_layout.m_defaultSize = size;
 		m_size = size;
 	}
 
 	void Widget::SetWidth(uint32_t width)
 	{
-		m_defaultSize.x = width;
+		m_layout.m_defaultSize.x = width;
 		m_size.x = width;
 	}
 
 	void Widget::SetHeight(uint32_t height)
 	{
-		m_defaultSize.y = height;
+		m_layout.m_defaultSize.y = height;
 		m_size.y = height;
 	}
 
@@ -390,13 +391,13 @@ namespace Widgets
 
 	void Widget::SetSizeStyle(SIZE_STYLE sizeStyle)
 	{
-		m_sizeStyle = sizeStyle;
+		m_layout.m_sizeStyle = sizeStyle;
 	}
 
 	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)
 	{
-		m_hPositionStyle = hStyle;
-		m_vPositionStyle = vStyle;
+		m_layout.m_hPositionStyle = hStyle;
+		m_layout.m_vPositionStyle = vStyle;
 	}
 
 	void Widget::SetName(const std::string& name)
