@@ -21,7 +21,7 @@ namespace Widgets
 		GetDefaultStyle().SetBorderColor(DefaultColors::FrameBorder);
 
 		m_pInternalLayout = new Layout();
-		m_pInternalLayout->SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::FILL);
+		m_pInternalLayout->SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
 		m_pInternalLayout->SetDirection(Layout::Vertical);
 		Container::AddWidget(m_pInternalLayout);
 
@@ -31,19 +31,19 @@ namespace Widgets
 		m_pInternalLayout->AddWidget(m_pTitleLayout);
 
 		m_pInternalContainer = new Container();
-		m_pInternalContainer->SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::FILL);
+		m_pInternalContainer->SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
 		m_pInternalLayout->AddWidget(m_pInternalContainer);
 
 		//title bar
 		m_pTitleLayout->AddWidget(new Container(5, 0));
 
 		m_pTitleLabel = new Label(title);
-		m_pTitleLabel->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
+		m_pTitleLabel->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pTitleLayout->AddWidget(m_pTitleLabel);
 
 		Layout* pIconLayout = new Layout();
 		pIconLayout->SetDirection(Layout::Horizontal_Reverse);
-		pIconLayout->SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::FILL);
+		pIconLayout->SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
 		m_pTitleLayout->AddWidget(pIconLayout);
 
 		const WidgetMgr& widgetMgr = WidgetMgr::Get();

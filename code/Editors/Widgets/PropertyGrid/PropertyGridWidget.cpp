@@ -43,7 +43,7 @@ namespace Editors
 
 		Widgets::Layout* pPropertyLayout = new Widgets::Layout();
 		pPropertyLayout->SetDirection(Widgets::Layout::Direction::Horizontal);
-		pPropertyLayout->SetSizeStyle(Widgets::SIZE_STYLE::FILL, Widgets::SIZE_STYLE::CONTENT);
+		pPropertyLayout->SetSizeStyle(Widgets::SizePolicy::FILL, Widgets::SizePolicy::CONTENT);
 
 		if (m_pInternalLayout->GetChildrenCount() % 2 == 0)
 			pPropertyLayout->GetDefaultStyle().SetBackgroundColor(Widgets::TableViewStyle::s_evenRowBackgroundColor);

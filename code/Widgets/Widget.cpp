@@ -87,7 +87,7 @@ namespace Widgets
 
 	void Widget::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_widthStyle & CONTENT)
+		if (m_layout.m_widthStyle == CONTENT)
 		{
 			if (m_children.empty())
 			{
@@ -108,7 +108,7 @@ namespace Widgets
 				m_size.x = maxSize;
 			}
 		}
-		if (m_layout.m_heightStyle & CONTENT)
+		if (m_layout.m_heightStyle == CONTENT)
 		{
 			if (m_children.empty())
 			{
@@ -390,7 +390,7 @@ namespace Widgets
 		m_backgroundColor = color;
 	}
 
-	void Widget::SetSizeStyle(SIZE_STYLE widthStyle, SIZE_STYLE heightStyle)
+	void Widget::SetSizeStyle(SizePolicy widthStyle, SizePolicy heightStyle)
 	{
 		m_layout.m_widthStyle = widthStyle;
 		m_layout.m_heightStyle = heightStyle;

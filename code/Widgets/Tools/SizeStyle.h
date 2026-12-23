@@ -4,20 +4,13 @@
 
 #pragma once
 
-#include <cstdint>
-
 namespace Widgets
 {
-	// Defines how to compute the size of a widget:
-	// DEFAULT	: fixed size.
-	// STRETCH	: stretch the widget to take all its parent's space.
-	// FIT		: take the size of its content.
-	enum SIZE_STYLE
+	// Defines how to compute the size of a widget
+	enum SizePolicy
 	{
-		FIXED	= 1 << 0,
-
-		FILL	= 1 << 2,
-
-		CONTENT		= 1 << 4 //FIT
+		FIXED,	// Use the fixed size.
+		FILL,	// Stretch to take all the parent space.
+		CONTENT	// Shrink to wrap around the children.
 	};
 }

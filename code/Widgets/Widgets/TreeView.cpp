@@ -49,10 +49,10 @@ namespace Widgets
 		, m_dragModelIndex()
 		, m_pDraggedRowLayout(nullptr)
 	{
-		SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::FILL);
+		SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
 
 		m_pLayout = new Layout();
-		m_pLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
+		m_pLayout->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pLayout->SetDirection(Layout::Vertical);
 		m_pLayout->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
 		m_pLayout->GetHoverStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
@@ -318,7 +318,7 @@ namespace Widgets
 	void TreeView::CreateHeader()
 	{
 		Layout* pHeaderLayout = new Layout();
-		pHeaderLayout->SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::CONTENT);
+		pHeaderLayout->SetSizeStyle(SizePolicy::FILL, SizePolicy::CONTENT);
 		pHeaderLayout->SetDirection(Layout::Horizontal);
 		pHeaderLayout->GetDefaultStyle().SetBackgroundColor(m_headerBackgroundColor);
 		pHeaderLayout->GetHoverStyle().SetBackgroundColor(m_headerBackgroundColor);
@@ -329,7 +329,7 @@ namespace Widgets
 			std::string data = "  " + m_pModel->GetHeaderData(jj);
 
 			Label* pLabel = new Label(data);
-			pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::FIXED);
+			pLabel->SetSizeStyle(SizePolicy::FIXED, SizePolicy::FIXED);
 
 			if (m_columnWidth.IsValidIndex(jj))
 				pLabel->SetSize(Core::UInt2(m_columnWidth[jj], m_cellDefaultSize.y));
@@ -679,7 +679,7 @@ namespace Widgets
 	{
 		Layout* pRowLayout = new Layout();
 		pRowLayout->SetSpace(Core::Int2(5, 0));
-		pRowLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
+		pRowLayout->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		pRowLayout->SetDirection(Layout::Horizontal);
 		pRowLayout->GetHoverStyle().SetBackgroundColor(m_hoverBackgroundColor);
 		pRowLayout->OnMouseDown([this, pRowLayout](const Widgets::MouseEvent& ev) { OnMouseDown_ItemLayout(ev, pRowLayout); });
@@ -710,7 +710,7 @@ namespace Widgets
 			if (jj == 0)
 			{
 				Layout* pExpandLayout = new Layout();
-				pExpandLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
+				pExpandLayout->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
 				pExpandLayout->SetDirection(Layout::Horizontal);
 				pExpandLayout->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
 				pExpandLayout->GetHoverStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
@@ -737,7 +737,7 @@ namespace Widgets
 				pContainer = pExpandLayout;
 			}
 
-			pContainer->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::FIXED);
+			pContainer->SetSizeStyle(SizePolicy::FIXED, SizePolicy::FIXED);
 			Core::UInt2 cellSize(m_columnWidth[jj], m_cellDefaultSize.y);
 			pContainer->SetSize(cellSize);
 			

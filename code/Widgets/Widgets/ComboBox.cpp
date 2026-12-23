@@ -26,7 +26,7 @@ namespace Widgets
 		SetSize(Core::UInt2(100, 22));
 		SetSizeStyle(FILL, FIXED);
 		
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SIZE_STYLE::FILL, SIZE_STYLE::FILL);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SizePolicy::FILL, SizePolicy::FILL);
 		AddWidget(pLayout);
 
 		const Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::Get();
@@ -54,7 +54,7 @@ namespace Widgets
 		m_pOptionsContainer->GetHoverStyle() = m_pOptionsContainer->GetDefaultStyle();
 		AddWidget(m_pOptionsContainer);
 
-		m_pOptionsLayout = new Layout(Layout::Vertical, SIZE_STYLE::FILL, SIZE_STYLE::CONTENT);
+		m_pOptionsLayout = new Layout(Layout::Vertical, SizePolicy::FILL, SizePolicy::CONTENT);
 		m_pOptionsLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsContainer->AddWidget(m_pOptionsLayout);

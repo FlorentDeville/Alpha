@@ -38,10 +38,10 @@ namespace Widgets
 		, m_cellDefaultSize(75, 20)
 		, m_columnWidth()
 	{
-		SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::FILL);
+		SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
 
 		m_pLayout = new Layout();
-		m_pLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
+		m_pLayout->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pLayout->SetDirection(Layout::Vertical);
 		m_pLayout->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f)); //transparent
 		m_pLayout->GetHoverStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f)); //transparent
@@ -137,7 +137,7 @@ namespace Widgets
 	void TableView::CreateHeader()
 	{
 		Layout* pHeaderLayout = new Layout();
-		pHeaderLayout->SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::CONTENT);
+		pHeaderLayout->SetSizeStyle(SizePolicy::FILL, SizePolicy::CONTENT);
 		pHeaderLayout->SetDirection(Layout::Horizontal);
 		pHeaderLayout->GetDefaultStyle().SetBackgroundColor(m_headerBackgroundColor);
 		pHeaderLayout->GetHoverStyle().SetBackgroundColor(m_headerBackgroundColor);
@@ -149,7 +149,7 @@ namespace Widgets
 
 			Label* pLabel = new Label(data);
 
-			pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::FIXED);
+			pLabel->SetSizeStyle(SizePolicy::FIXED, SizePolicy::FIXED);
 			pLabel->SetSize(m_cellDefaultSize);
 
 			pHeaderLayout->AddWidget(pLabel);
@@ -330,7 +330,7 @@ namespace Widgets
 	{
 		Layout* pRowLayout = new Layout();
 		pRowLayout->SetSpace(Core::Int2(5, 0));
-		pRowLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
+		pRowLayout->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		pRowLayout->SetDirection(Layout::Horizontal);
 		pRowLayout->GetHoverStyle().SetBackgroundColor(m_hoverBackgroundColor);
 		pRowLayout->OnMouseDown([this, pRowLayout](const Widgets::MouseEvent& ev) { OnMouseDown_ItemLayout(ev, pRowLayout); });
@@ -346,7 +346,7 @@ namespace Widgets
 			std::string data = m_pModel->GetData(rowIndex);
 
 			Label* pLabel = new Label(data);
-			pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::FIXED);
+			pLabel->SetSizeStyle(SizePolicy::FIXED, SizePolicy::FIXED);
 			Core::UInt2 cellSize(m_columnWidth[jj], m_cellDefaultSize.y);
 			pLabel->SetSize(cellSize);
 
