@@ -87,7 +87,7 @@ namespace Widgets
 
 	void Widget::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_widthStyle & HSIZE_FIT)
+		if (m_layout.m_widthStyle & CONTENT)
 		{
 			if (m_children.empty())
 			{
@@ -394,8 +394,8 @@ namespace Widgets
 	{
 		if (style & SIZE_STYLE::HSIZE_DEFAULT)
 			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
-		else if (style & SIZE_STYLE::HSIZE_FIT)
-			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_FIT;
+		else if (style & SIZE_STYLE::CONTENT)
+			m_layout.m_widthStyle = SIZE_STYLE::CONTENT;
 		else if (style & SIZE_STYLE::HSIZE_STRETCH)
 			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_STRETCH;
 		else 

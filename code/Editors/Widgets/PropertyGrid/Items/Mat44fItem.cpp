@@ -36,7 +36,7 @@ namespace Editors
 
 		for (int row = 0; row < 4; ++row)
 		{
-			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
+			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::CONTENT, Widgets::VSIZE_FIT);
 			pLayout->AddWidget(pRowLayout);
 			for (int column = 0; column < 4; ++column)
 			{

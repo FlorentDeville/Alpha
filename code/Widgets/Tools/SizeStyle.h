@@ -20,7 +20,7 @@ namespace Widgets
 		HSIZE_STRETCH	= 1 << 2,
 		VSIZE_STRETCH	= 1 << 3,
 
-		HSIZE_FIT		= 1 << 4,
+		CONTENT		= 1 << 4,
 		VSIZE_FIT		= 1 << 5
 	};
 }

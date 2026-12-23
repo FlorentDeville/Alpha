@@ -35,7 +35,7 @@ namespace Editors
 		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
-		pLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
+		pLabel->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
 		pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		Widgets::Button* pButton = new Widgets::Button(30, 20, 0, 0);

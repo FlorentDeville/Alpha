@@ -217,7 +217,7 @@ namespace Widgets
 
 	void Layout::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_widthStyle & HSIZE_FIT)
+		if (m_layout.m_widthStyle & CONTENT)
 		{
 			int maxSize = 0;
 			for (const Widget* pChild : m_children)
