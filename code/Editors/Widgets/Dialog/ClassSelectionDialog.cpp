@@ -146,11 +146,11 @@ namespace Editors
 		const int WIDTH = 500;
 		const int HEIGHT = 500;
 
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical_Reverse, Widgets::STRETCH);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical_Reverse, Widgets::FILL, Widgets::FILL);
 		AddWidget(pLayout);
 
 		//ok/cancel button
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, (Widgets::SIZE_STYLE)(Widgets::HSIZE_STRETCH | Widgets::VSIZE_FIT));
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 		pLayout->AddWidget(pButtonLayout);
 
 		const int BUTTON_HEIGHT = 40;
@@ -174,7 +174,7 @@ namespace Editors
 		m_pClassView->SetColumnWidth(0, WIDTH - 2); // -2 for the border size
 
 		SetSize(Core::UInt2(WIDTH, HEIGHT));
-		SetSizeStyle(Widgets::DEFAULT);
+		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 	}
 

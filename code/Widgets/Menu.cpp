@@ -13,10 +13,10 @@ namespace Widgets
 	Menu::Menu()
 		: Container()
 	{
-		SetSizeStyle(FIT);
+		SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 
 		m_pLayout = new Layout();
-		m_pLayout->SetSizeStyle(FIT);
+		m_pLayout->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pLayout->GetDefaultStyle().ShowBorder(true);
 		m_pLayout->GetDefaultStyle().SetBorderColor(Color(0.44f, 0.44f, 0.44f, 1.f));
 		m_pLayout->GetDefaultStyle().SetBackgroundColor(Color(0.24f, 0.24f, 0.24f, 1.f));

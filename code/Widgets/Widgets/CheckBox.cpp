@@ -31,7 +31,7 @@ namespace Widgets
 		AddWidget(m_pContainer);
 
 		m_pLabel = new Label(text);
-		m_pLabel->SetSizeStyle(FIT);
+		m_pLabel->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pLabel->SetX(15);
 		m_pLabel->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
 		AddWidget(m_pLabel);
@@ -59,7 +59,7 @@ namespace Widgets
 		{
 			const int CHECKMARK_SIZE = 10;
 			pCheckedIcon = new Icon(WidgetMgr::Get().GetIconTextureId(IconId::kIconCheckmarkWhite));
-			pCheckedIcon->SetSizeStyle(SIZE_STYLE::DEFAULT);
+			pCheckedIcon->SetSizePolicy(SizePolicy::FIXED, SizePolicy::FIXED);
 			pCheckedIcon->SetWidth(CHECKMARK_SIZE);
 			pCheckedIcon->SetHeight(CHECKMARK_SIZE);
 			m_pContainer->AddWidget(pCheckedIcon);
@@ -74,7 +74,7 @@ namespace Widgets
 			pCheckedIcon->Disable();
 		}
 
-		m_defaultSize.y = 20;
+		m_layout.m_defaultSize.y = 20;
 
 		OnMouseDown([this](const MouseEvent& ev) { Internal_OnMouseDown(ev); });
 	}
@@ -94,12 +94,12 @@ namespace Widgets
 		if (m_showLabel)
 		{
 			m_size.x = m_pLabel->GetPosition().x + m_pLabel->GetSize().x + 1; //+1 is a margin to make sure the text is inside
-			m_size.y = m_defaultSize.y;
+			m_size.y = m_layout.m_defaultSize.y;
 		}
 		else
 		{
 			m_size.x = m_pContainer->GetPosition().x + m_pContainer->GetSize().x + 2; //+2 is a margin so the entire container is inside.
-			m_size.y = m_defaultSize.y;
+			m_size.y = m_layout.m_defaultSize.y;
 		}
 	}
 

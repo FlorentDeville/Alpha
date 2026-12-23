@@ -14,7 +14,7 @@ namespace Widgets
 	Tab::Tab()
 		: Widget()
 	{
-		SetSizeStyle(HSIZE_STRETCH | VSIZE_STRETCH);
+		SetSizePolicy(FILL, FILL);
 	}
 
 	Tab::~Tab()

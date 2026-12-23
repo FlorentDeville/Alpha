@@ -117,7 +117,8 @@ namespace Widgets
 		void SetFocus();
 
 		void SetBackgroundColor(const Color& color);
-		void SetSizeStyle(SIZE_STYLE sizeStyle);
+		void SetSizePolicy(SizePolicy width, SizePolicy height);
+		void SetSizePolicy(SizePolicy policy);	// Apply the same policy for width and height
 		void SetPositionStyle(HPOSITION_STYLE hStyle, VPOSITION_STYLE vStyle);
 
 		void SetName(const std::string& name);
@@ -170,8 +171,19 @@ namespace Widgets
 		EVENT_DECL(FocusLost, void(const FocusEvent&))
 
 	protected:
+
+		class LayoutData
+		{
+		public:
+			SizePolicy m_widthPolicy;
+			SizePolicy m_heightPolicy;
+			HPOSITION_STYLE m_hPositionStyle;
+			VPOSITION_STYLE m_vPositionStyle;
+			Core::UInt2 m_defaultSize; // size provided by the client and used when style is default
+		};
+
 		Core::UInt2 m_size; //current size in pixels
-		Core::UInt2 m_defaultSize; // size provided by the client and used when style is default
+		
 		Core::Int3 m_locPos; //local position of the top left corner in pixel
 		Core::Int3 m_absPos; //absolute position (from the top left corner)
 
@@ -187,9 +199,9 @@ namespace Widgets
 		std::vector<Widget*> m_children;
 		Widget* m_pParent;
 
-		SIZE_STYLE m_sizeStyle;
-		HPOSITION_STYLE m_hPositionStyle;
-		VPOSITION_STYLE m_vPositionStyle;
+		//Layout information used to compute the size and position of the widget.
+		//All the members of LayoutDat should be read only for the Widget class. Only the user cshould change values.
+		LayoutData m_layout;
 
 		FOCUS_POLICY m_focusPolicy;
 

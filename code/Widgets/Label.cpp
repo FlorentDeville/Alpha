@@ -17,7 +17,7 @@ namespace Widgets
 		, m_fontScale(1)
 		, m_text()
 	{
-		SetSizeStyle(HSIZE_STRETCH);
+		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
 
@@ -31,7 +31,7 @@ namespace Widgets
 
 		Core::UInt2 coreSize(size.x, size.y);
 		SetSize(coreSize);
-		SetSizeStyle(HSIZE_STRETCH);
+		SetSizePolicy(FILL, FIXED);
 	}
 
 	Label::Label(int32_t locX, int32_t locY, float scale, const std::string& text)
@@ -47,7 +47,7 @@ namespace Widgets
 		Core::UInt2 coreSize(size.x, size.y);
 		SetSize(coreSize);
 
-		SetSizeStyle(HSIZE_STRETCH);
+		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
 
@@ -96,8 +96,8 @@ namespace Widgets
 
 	void Label::ReComputeSize(const Core::UInt2& parentSize)
 	{
-		bool anyNotFit = ((m_sizeStyle & HSIZE_FIT) == 0) && ((m_sizeStyle & VSIZE_FIT) == 0);
-		bool anyFit = (m_sizeStyle & HSIZE_FIT) || (m_sizeStyle & VSIZE_FIT);
+		bool anyNotFit = (m_layout.m_widthPolicy != CONTENT) && (m_layout.m_heightPolicy != CONTENT);
+		bool anyFit = (m_layout.m_widthPolicy == CONTENT) || (m_layout.m_heightPolicy == CONTENT);
 
 		if (anyNotFit)
 		{
@@ -112,12 +112,12 @@ namespace Widgets
 			DirectX::XMUINT2 textSize;
 			pFont->ComputeRect(m_text, textSize);
 
-			if ((m_sizeStyle & HSIZE_FIT) != 0)
+			if (m_layout.m_widthPolicy == CONTENT)
 			{
 				m_size.x = textSize.x;
 			}
 
-			if ((m_sizeStyle & VSIZE_FIT) != 0)
+			if (m_layout.m_heightPolicy == CONTENT)
 			{
 				m_size.y = textSize.y;
 			}

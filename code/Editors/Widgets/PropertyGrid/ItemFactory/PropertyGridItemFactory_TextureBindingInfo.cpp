@@ -41,12 +41,12 @@ namespace Editors
 			pBindingInfo = pField->GetDataPtr<Systems::TextureBindingInfo>(pObj);
 		}
 
-		Widgets::Layout* pRootLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::STRETCH);
+		Widgets::Layout* pRootLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
 
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::HSTRETCH_VFIT);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::FILL, Widgets::CONTENT);
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
-		pLabel->SetSizeStyle(Widgets::FIT);
+		pLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		Widgets::TextBox* pTextbox = new Widgets::TextBox();
@@ -54,7 +54,7 @@ namespace Editors
 		UpdateTextbox(pBindingInfo, pTextbox);
 
 		Widgets::Button* pButton = new Widgets::Button(30, 20, 0, 0);
-		pButton->SetSizeStyle(Widgets::DEFAULT);
+		pButton->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pButton->AddWidget(pLabel);
 		pButton->OnClick([pBindingInfo, pTextbox]() { OpenDialogBox(pBindingInfo, pTextbox); });
 

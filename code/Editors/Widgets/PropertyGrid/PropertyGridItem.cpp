@@ -111,7 +111,7 @@ namespace Editors
 	{
 		assert(m_pField->GetType()->IsContainer());
 
-		Widgets::Layout* pNameLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FIT);
+		Widgets::Layout* pNameLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::CONTENT, Widgets::CONTENT);
 		pNameLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pNameLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pNameLayout->SetSpace(Core::Int2(5, 0));
@@ -127,7 +127,7 @@ namespace Editors
 		pNameLayout->AddWidget(m_pDeleteButton);
 
 		m_pFieldName = new Widgets::Label();
-		m_pFieldName->SetSizeStyle(Widgets::HSIZE_FIT | Widgets::VSIZE_DEFAULT);
+		m_pFieldName->SetSizePolicy(Widgets::CONTENT, Widgets::FIXED);
 		pNameLayout->AddWidget(m_pFieldName);
 
 		ArrayItemLabel_Init();

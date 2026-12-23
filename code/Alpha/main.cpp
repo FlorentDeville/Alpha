@@ -451,7 +451,7 @@ void Render()
 void CreateMainWindow(const std::string& shaderPath)
 {
 	Widgets::Container* pContainer = new Widgets::Container();
-	pContainer->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_STRETCH);
+	pContainer->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 	Widgets::WidgetMgr::Get().SetRoot(pContainer);
 
 	Widgets::TabContainer* pMiddleTabContainer = new Widgets::TabContainer();
@@ -472,7 +472,7 @@ void CreateMainWindow(const std::string& shaderPath)
 	{
 		Widgets::Tab* pTab = new Widgets::Tab();
 		//Widgets::Layout* pLayout = new Widgets::Layout();
-		//pLayout->SetSizeStyle(Widgets::Widget::STRETCH);
+		//pLayout->SetSizePolicy(Widgets::Widget::STRETCH);
 		/*pLayout->GetDefaultStyle().ShowBorder(true);
 		pLayout->GetDefaultStyle().SetBorderSize(1);
 		pLayout->GetHoverStyle().ShowBorder(true);
@@ -483,7 +483,7 @@ void CreateMainWindow(const std::string& shaderPath)
 
 		//Widgets::Container_V2* pOffsetContainer = new Widgets::Container_V2();
 		//Widgets::Container* pOffsetContainer = new Widgets::Container();
-		//pOffsetContainer->SetSizeStyle(Widgets::Widget::DEFAULT);
+		//pOffsetContainer->SetSizePolicy(Widgets::Widget::DEFAULT);
 		//pOffsetContainer->SetSize(Core::UInt2(500, 200));
 		//pOffsetContainer->SetX(20);
 		//pOffsetContainer->SetY(30);
@@ -493,7 +493,7 @@ void CreateMainWindow(const std::string& shaderPath)
 		//pLayout->AddWidget(pOffsetContainer);
 
 		Widgets::TableView* pTableView = new Widgets::TableView();
-		pTableView->SetSizeStyle(Widgets::DEFAULT);
+		pTableView->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pTableView->SetSize(Core::UInt2(500, 200));
 		pTableView->SetX(20);
 		pTableView->SetY(30);

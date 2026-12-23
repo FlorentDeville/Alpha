@@ -30,11 +30,11 @@ namespace Widgets
 		, m_defaultStyle()
 	{}
 
-	Layout::Layout(Direction dir, SIZE_STYLE sizeStyle)
+	Layout::Layout(Direction dir, SizePolicy widthStyle, SizePolicy heightStyle)
 		: Layout()
 	{
 		m_dir = dir;
-		SetSizeStyle(sizeStyle);
+		SetSizePolicy(widthStyle, heightStyle);
 	}
 
 	Layout::~Layout()
@@ -210,7 +210,7 @@ namespace Widgets
 
 	void Layout::ReComputeSize_PostChildren()
 	{
-		if (m_sizeStyle & HSIZE_FIT)
+		if (m_layout.m_widthPolicy == CONTENT)
 		{
 			int maxSize = 0;
 			for (const Widget* pChild : m_children)
@@ -224,7 +224,7 @@ namespace Widgets
 
 			m_size.x = maxSize;
 		}
-		if (m_sizeStyle & VSIZE_FIT)
+		if (m_layout.m_heightPolicy == CONTENT)
 		{
 			int maxSize = 0;
 			for (const Widget* pChild : m_children)

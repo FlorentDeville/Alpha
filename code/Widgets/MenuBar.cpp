@@ -19,11 +19,11 @@ namespace Widgets
 	MenuBar::MenuBar()
 		:Widget()
 	{
-		SetSizeStyle(HSIZE_STRETCH | VSIZE_FIT);
+		SetSizePolicy(FILL, CONTENT);
 
 		m_pLayout = new Layout();
 		m_pLayout->SetDirection(Layout::Direction::Horizontal);
-		m_pLayout->SetSizeStyle(HSIZE_STRETCH | VSIZE_FIT);
+		m_pLayout->SetSizePolicy(FILL, CONTENT);
 		AddWidget(m_pLayout);
 	}
 
@@ -95,13 +95,13 @@ namespace Widgets
 
 	void MenuBar::ReComputeSize_PostChildren()
 	{
-		if (m_sizeStyle & HSIZE_FIT)
+		if (m_layout.m_widthPolicy == CONTENT)
 		{
 			int max = m_pLayout->GetWidth() + m_pLayout->GetX();
 			m_size.x = max;
 		}
 
-		if (m_sizeStyle & VSIZE_FIT)
+		if (m_layout.m_heightPolicy == CONTENT)
 		{
 			int max = m_pLayout->GetHeight() + m_pLayout->GetY();
 			m_size.y = max;
