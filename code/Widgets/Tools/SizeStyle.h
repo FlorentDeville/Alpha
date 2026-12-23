@@ -23,14 +23,4 @@ namespace Widgets
 		HSIZE_FIT		= 1 << 4,
 		VSIZE_FIT		= 1 << 5
 	};
-
-	inline SIZE_STYLE operator|(SIZE_STYLE a, SIZE_STYLE b)
-	{
-		return static_cast<SIZE_STYLE>(static_cast<uint32_t>(a) | static_cast<uint32_t>(b));
-	}
-
-	inline bool operator&(SIZE_STYLE a, SIZE_STYLE b)
-	{
-		return (static_cast<uint32_t>(a) & static_cast<uint32_t>(b)) != 0;
-	}
 }
