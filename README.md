@@ -6,7 +6,7 @@ Custom game engine and editors. Just a playground to test ideas.
 
 * **Single Executable:** Editors and engine in the same executable.
 * **Minimum External Dependencies:** xxh64 for hashes, OpenFBX to import fbx files, DX12 for rendering.
-* **Assets:** Assets identified with unique ids and can be moved or renamed without loosing references.
+* **Assets:** Assets identified with unique ids and can be moved or renamed without losing references.
 * **Widgets:** Editors are made using a custom widgets library. Widgets are rendered using the dx12 renderer.
 * **Data Reflection:** Each asset uses reflection for serialization and authoring in editors.
 
