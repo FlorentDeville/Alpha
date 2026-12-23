@@ -188,7 +188,7 @@ namespace Widgets
 		};
 
 		Core::UInt2 m_size; //current size in pixels
-		
+		Core::UInt2 m_desiredSize; //desired size calculated during the Measure step.
 		Core::Int3 m_absPos; //absolute position (from the top left corner)
 
 		Margin m_margin; //Space outside the widget.
