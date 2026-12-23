@@ -41,7 +41,7 @@ namespace Widgets
 		SetSizeStyle(STRETCH);
 
 		m_pLayout = new Layout();
-		m_pLayout->SetSizeStyle(SIZE_STYLE::FIT);
+		m_pLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);
 		m_pLayout->SetDirection(Layout::Vertical);
 		m_pLayout->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f)); //transparent
 		m_pLayout->GetHoverStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f)); //transparent

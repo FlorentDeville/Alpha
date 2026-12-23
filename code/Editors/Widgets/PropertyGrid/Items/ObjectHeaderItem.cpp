@@ -29,7 +29,7 @@ namespace Editors
 		Widgets::Label* pNameLabel = new Widgets::Label(buffer);
 		pNameLabel->SetSizeStyle(Widgets::HSIZE_FIT | Widgets::VSIZE_DEFAULT);
 
-		Widgets::Layout* pNameLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FIT);
+		Widgets::Layout* pNameLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pNameLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pNameLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pNameLayout->SetSpace(Core::Int2(5, 0));

@@ -40,7 +40,7 @@ namespace Editors
 		const uint32_t TEXTBOX_WIDTH = 50;
 		//T
 		{
-			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::FIT);
+			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pLayout->AddWidget(pRowLayout);
 
 			Widgets::Label* pLabel = new Widgets::Label("T ");
@@ -75,7 +75,7 @@ namespace Editors
 
 		//Q
 		{
-			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::FIT);
+			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pLayout->AddWidget(pRowLayout);
 
 			Widgets::Label* pLabel = new Widgets::Label("R ");
@@ -118,7 +118,7 @@ namespace Editors
 
 		//S
 		{
-			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::FIT);
+			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pLayout->AddWidget(pRowLayout);
 
 			Widgets::Label* pLabel = new Widgets::Label("S ");

@@ -391,7 +391,7 @@ namespace Editors
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, "OK");
-		pOkLabel->SetSizeStyle(Widgets::FIT);
+		pOkLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pOkLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
 		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT | Widgets::VSIZE_STRETCH);
@@ -406,7 +406,7 @@ namespace Editors
 
 		Widgets::Button* pCancelButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "CANCEL");
-		pCancelLabel->SetSizeStyle(Widgets::FIT);
+		pCancelLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pCancelLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
 		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT | Widgets::VSIZE_STRETCH);
@@ -841,7 +841,7 @@ namespace Editors
 
 		const int SNAP_TEXTBOX_WIDTH = 40;
 		Widgets::Label* pSnapLabel = new Widgets::Label("Snap: T");
-		pSnapLabel->SetSizeStyle(Widgets::FIT);
+		pSnapLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pViewportMenuLayout->AddWidget(pSnapLabel);
 
 		Widgets::TextBox* pSnapT = new Widgets::TextBox();
@@ -850,7 +850,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapT);
 
 		Widgets::Label* pSnapLabelR = new Widgets::Label("R");
-		pSnapLabelR->SetSizeStyle(Widgets::FIT);
+		pSnapLabelR->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pViewportMenuLayout->AddWidget(pSnapLabelR);
 		Widgets::TextBox* pSnapR = new Widgets::TextBox();
 		pSnapR->SetWidth(SNAP_TEXTBOX_WIDTH);
@@ -858,7 +858,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapR);
 
 		Widgets::Label* pSnapLabelS = new Widgets::Label("S");
-		pSnapLabelS->SetSizeStyle(Widgets::FIT);
+		pSnapLabelS->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pViewportMenuLayout->AddWidget(pSnapLabelS);
 		Widgets::TextBox* pSnapS = new Widgets::TextBox();
 		pSnapS->SetWidth(SNAP_TEXTBOX_WIDTH);

@@ -52,7 +52,7 @@ namespace Widgets
 		SetSizeStyle(STRETCH);
 
 		m_pLayout = new Layout();
-		m_pLayout->SetSizeStyle(SIZE_STYLE::FIT);
+		m_pLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);
 		m_pLayout->SetDirection(Layout::Vertical);
 		m_pLayout->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
 		m_pLayout->GetHoverStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
@@ -679,7 +679,7 @@ namespace Widgets
 	{
 		Layout* pRowLayout = new Layout();
 		pRowLayout->SetSpace(Core::Int2(5, 0));
-		pRowLayout->SetSizeStyle(SIZE_STYLE::FIT);
+		pRowLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);
 		pRowLayout->SetDirection(Layout::Horizontal);
 		pRowLayout->GetHoverStyle().SetBackgroundColor(m_hoverBackgroundColor);
 		pRowLayout->OnMouseDown([this, pRowLayout](const Widgets::MouseEvent& ev) { OnMouseDown_ItemLayout(ev, pRowLayout); });
@@ -710,7 +710,7 @@ namespace Widgets
 			if (jj == 0)
 			{
 				Layout* pExpandLayout = new Layout();
-				pExpandLayout->SetSizeStyle(FIT);
+				pExpandLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);
 				pExpandLayout->SetDirection(Layout::Horizontal);
 				pExpandLayout->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));
 				pExpandLayout->GetHoverStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 0.f));

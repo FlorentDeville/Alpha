@@ -38,7 +38,7 @@ namespace Widgets
 		m_pTitleLayout->AddWidget(new Container(5, 0));
 
 		m_pTitleLabel = new Label(title);
-		m_pTitleLabel->SetSizeStyle(FIT);
+		m_pTitleLabel->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);
 		m_pTitleLayout->AddWidget(m_pTitleLabel);
 
 		Layout* pIconLayout = new Layout();

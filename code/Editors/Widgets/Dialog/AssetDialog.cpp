@@ -180,7 +180,7 @@ namespace Editors
 			std::string okLabel = "Select";
 			Widgets::Button* pOkButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 			Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, okLabel);
-			pOkLabel->SetSizeStyle(Widgets::FIT);
+			pOkLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 			pOkButton->AddWidget(pOkLabel);
 			pOkButton->SetSizeStyle(Widgets::DEFAULT);
@@ -190,7 +190,7 @@ namespace Editors
 
 			Widgets::Button* pCancelButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 			Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "Cancel");
-			pCancelLabel->SetSizeStyle(Widgets::FIT);
+			pCancelLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 			pCancelButton->AddWidget(pCancelLabel);
 			pCancelButton->SetSizeStyle(Widgets::DEFAULT);
