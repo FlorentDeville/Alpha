@@ -15,7 +15,7 @@ namespace Editors
 		: Widgets::Layout()
 	{
 		SetDirection(Widgets::Layout::Horizontal);
-		SetSizeStyle(Widgets::FILL, Widgets::CONTENT);
+		SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
 
 		Widgets::Container* pSpacer = new Widgets::Container(10, 20);
 		AddWidget(pSpacer);

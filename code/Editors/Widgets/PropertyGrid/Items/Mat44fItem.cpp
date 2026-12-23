@@ -29,7 +29,7 @@ namespace Editors
 	{
 		Widgets::Layout* pLayout = new Widgets::Layout();
 		pLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		pLayout->SetSizeStyle(Widgets::FIXED, Widgets::CONTENT);
+		pLayout->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 		pLayout->GetDefaultStyle().SetBorderSize(1);
 		pLayout->GetDefaultStyle().SetBorderColor(Widgets::Color(255, 0, 0, 255));
 		pLayout->GetDefaultStyle().ShowBorder(true);
@@ -41,7 +41,7 @@ namespace Editors
 			for (int column = 0; column < 4; ++column)
 			{
 				m_pTextbox[row][column] = new Widgets::TextBox();
-				m_pTextbox[row][column]->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+				m_pTextbox[row][column]->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 				m_pTextbox[row][column]->SetReadOnly(m_pField->IsReadOnly());
 				m_pTextbox[row][column]->SetWidth(40);
 				m_pTextbox[row][column]->OnValidate([row, column, this](const std::string& value)

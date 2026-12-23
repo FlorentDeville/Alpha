@@ -31,7 +31,7 @@ namespace Widgets
 		AddWidget(m_pContainer);
 
 		m_pLabel = new Label(text);
-		m_pLabel->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
+		m_pLabel->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pLabel->SetX(15);
 		m_pLabel->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
 		AddWidget(m_pLabel);
@@ -59,7 +59,7 @@ namespace Widgets
 		{
 			const int CHECKMARK_SIZE = 10;
 			pCheckedIcon = new Icon(WidgetMgr::Get().GetIconTextureId(IconId::kIconCheckmarkWhite));
-			pCheckedIcon->SetSizeStyle(SizePolicy::FIXED, SizePolicy::FIXED);
+			pCheckedIcon->SetSizePolicy(SizePolicy::FIXED, SizePolicy::FIXED);
 			pCheckedIcon->SetWidth(CHECKMARK_SIZE);
 			pCheckedIcon->SetHeight(CHECKMARK_SIZE);
 			m_pContainer->AddWidget(pCheckedIcon);

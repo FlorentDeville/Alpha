@@ -17,7 +17,7 @@ namespace Widgets
 		, m_fontScale(1)
 		, m_text()
 	{
-		SetSizeStyle(FILL, FIXED);
+		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
 
@@ -31,7 +31,7 @@ namespace Widgets
 
 		Core::UInt2 coreSize(size.x, size.y);
 		SetSize(coreSize);
-		SetSizeStyle(FILL, FIXED);
+		SetSizePolicy(FILL, FIXED);
 	}
 
 	Label::Label(int32_t locX, int32_t locY, float scale, const std::string& text)
@@ -47,7 +47,7 @@ namespace Widgets
 		Core::UInt2 coreSize(size.x, size.y);
 		SetSize(coreSize);
 
-		SetSizeStyle(FILL, FIXED);
+		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
 

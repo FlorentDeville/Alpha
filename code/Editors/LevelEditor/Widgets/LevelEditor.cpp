@@ -101,19 +101,19 @@ namespace Editors
 
 		//create the split between viewport and right panel
 		m_pSplit = new Widgets::SplitVertical();
-		m_pSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		m_pSplit->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		m_pSplit->SetRightPanelWidth(400);
 		m_pSplit->SetResizePolicy(Widgets::SplitVertical::KeepRightSize);
 		m_pInternalLayout->AddWidget(m_pSplit);
 
 		m_pViewport = new LevelEditorViewportWidget(width, height);
-		m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		m_pViewport->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		m_pViewport->GetGizmoWidget()->SetEnable(false);
 		m_pViewport->OnMouseEnter([this](const Widgets::MouseEvent& ev) -> bool { m_pViewport->SetFocus(); return true; });
 
 		//create split between viewport and left panel
 		m_pLeftSplit = new Widgets::SplitVertical();
-		m_pLeftSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		m_pLeftSplit->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		m_pLeftSplit->SetLeftPanelWidth(300);
 		m_pLeftSplit->SetResizePolicy(Widgets::SplitVertical::KeepLeftSize);
 		m_pLeftSplit->AddRightPanel(m_pViewport);
@@ -267,7 +267,7 @@ namespace Editors
 		pSplit->AddRightPanel(pFrame);
 
 		Widgets::Layout* pLayout = new Widgets::Layout(0, 0, 0, 0);
-		pLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pLayout->SetDirection(Widgets::Layout::Vertical);
 
 		pFrame->AddWidget(pLayout);
@@ -361,19 +361,19 @@ namespace Editors
 		//show a modal window to enter the entity name
 		Widgets::ModalWindow* pWindow = new Widgets::ModalWindow("Entity Name");
 		pWindow->SetSize(Core::UInt2(500, 70));
-		pWindow->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		pWindow->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pWindow->AddWidget(pVLayout);
 
 		//text box for the name of the entity
 		Widgets::TextBox* pNameTextBox = new Widgets::TextBox();
 		pNameTextBox->SetSize(Core::UInt2(0, 20));
-		pNameTextBox->SetSizeStyle(Widgets::FILL, Widgets::FIXED);
+		pNameTextBox->SetSizePolicy(Widgets::FILL, Widgets::FIXED);
 
 		pNameTextBox->OnValidate([this, callback](const std::string& value) -> bool
 			{
@@ -386,15 +386,15 @@ namespace Editors
 		//button ok escape
 		Widgets::Layout* pHLayout = new Widgets::Layout();
 		pHLayout->SetDirection(Widgets::Layout::Horizontal);
-		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pHLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pVLayout->AddWidget(pHLayout);
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, "OK");
-		pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pOkLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pOkLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
-		pOkButton->SetSizeStyle(Widgets::FIXED, Widgets::FILL);
+		pOkButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pOkButton->OnClick([this, pNameTextBox, callback]() -> bool
 			{
 				const std::string& text = pNameTextBox->GetText();
@@ -406,10 +406,10 @@ namespace Editors
 
 		Widgets::Button* pCancelButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "CANCEL");
-		pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pCancelLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pCancelLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
-		pCancelButton->SetSizeStyle(Widgets::FIXED, Widgets::FILL);
+		pCancelButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pCancelButton->OnClick([]() -> bool { Widgets::WidgetMgr::Get().CloseModalWindow(); return true; });
 		pHLayout->AddWidget(pCancelButton);
 
@@ -827,11 +827,11 @@ namespace Editors
 		const int OK_CANCEL_HEIGHT = 30;
 
 		pNewWindow->SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		pNewWindow->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		pNewWindow->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::CONTENT);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pVLayout->SetSpace(Core::Int2(0, 5));
 		pNewWindow->AddWidget(pVLayout);
 
@@ -841,28 +841,28 @@ namespace Editors
 
 		const int SNAP_TEXTBOX_WIDTH = 40;
 		Widgets::Label* pSnapLabel = new Widgets::Label("Snap: T");
-		pSnapLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pSnapLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pViewportMenuLayout->AddWidget(pSnapLabel);
 
 		Widgets::TextBox* pSnapT = new Widgets::TextBox();
-		pSnapT->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		pSnapT->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pSnapT->SetWidth(SNAP_TEXTBOX_WIDTH);
 		pViewportMenuLayout->AddWidget(pSnapT);
 
 		Widgets::Label* pSnapLabelR = new Widgets::Label("R");
-		pSnapLabelR->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pSnapLabelR->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pViewportMenuLayout->AddWidget(pSnapLabelR);
 		Widgets::TextBox* pSnapR = new Widgets::TextBox();
 		pSnapR->SetWidth(SNAP_TEXTBOX_WIDTH);
-		pSnapR->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		pSnapR->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pViewportMenuLayout->AddWidget(pSnapR);
 
 		Widgets::Label* pSnapLabelS = new Widgets::Label("S");
-		pSnapLabelS->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pSnapLabelS->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pViewportMenuLayout->AddWidget(pSnapLabelS);
 		Widgets::TextBox* pSnapS = new Widgets::TextBox();
 		pSnapS->SetWidth(SNAP_TEXTBOX_WIDTH);
-		pSnapS->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		pSnapS->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pViewportMenuLayout->AddWidget(pSnapS);
 
 		{

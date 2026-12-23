@@ -185,13 +185,13 @@ namespace Editors
 
 		//create the split
 		Widgets::SplitVertical* pSplit = new Widgets::SplitVertical();
-		pSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pSplit->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pSplit->SetLeftPanelWidth(400);
 		m_pInternalLayout->AddWidget(pSplit);
 
 		//create right side vertical split
 		Widgets::SplitHorizontal* pRightSideSplit = new Widgets::SplitHorizontal();
-		pRightSideSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pRightSideSplit->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pRightSideSplit->SetTopPanelHeight(700);
 		pSplit->AddRightPanel(pRightSideSplit);
 		
@@ -200,7 +200,7 @@ namespace Editors
 		const int VIEWPORT_HEIGHT = 720;
 		m_aspectRatio = VIEWPORT_WIDTH / static_cast<float>(VIEWPORT_HEIGHT);
 		m_pViewport = new Widgets::Viewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-		m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		m_pViewport->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		m_pViewport->OnUpdate([this](uint64_t dt) { Viewport_OnUpdate(); });
 		m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 		m_pViewport->OnPreRender([this]() { Viewport_OnPreRender(); });
@@ -231,7 +231,7 @@ namespace Editors
 
 		//split the left panel to, top for the list of meshes, bottom for the logs and materials
 		Widgets::SplitHorizontal* pLeftPanelSplit = new Widgets::SplitHorizontal();
-		pLeftPanelSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pLeftPanelSplit->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pSplit->AddLeftPanel(pLeftPanelSplit);
 
 		{
@@ -251,14 +251,14 @@ namespace Editors
 
 		//bottom split : tab container for materials and logs
 		Widgets::TabContainer* pTabContainer = new Widgets::TabContainer();
-		pTabContainer->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pTabContainer->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pLeftPanelSplit->AddBottomPanel(pTabContainer);
 
 		Widgets::Tab* pMaterialTab = new Widgets::Tab();
 		pTabContainer->AddTab("Material", pMaterialTab);
 
 		Widgets::Layout* pMaterialLayout = new Widgets::Layout(0, 0, 0, 0);
-		pMaterialLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pMaterialLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pMaterialLayout->SetDirection(Widgets::Layout::Vertical);
 		pMaterialTab->AddWidget(pMaterialLayout);
 
@@ -281,7 +281,7 @@ namespace Editors
 				//material widget
 				const int LINE_HEIGHT = 20;
 				Widgets::Button* pButton = new Widgets::Button(0, LINE_HEIGHT, 0, 0);
-				pButton->SetSizeStyle(Widgets::FILL, Widgets::FIXED);
+				pButton->SetSizePolicy(Widgets::FILL, Widgets::FIXED);
 				pButton->OnClick([this, materialIndex]() -> bool { return OnMaterialClicked(materialIndex); });
 				pMaterialLayout->AddWidget(pButton);
 

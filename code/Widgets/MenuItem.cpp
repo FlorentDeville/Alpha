@@ -21,7 +21,7 @@ namespace Widgets
 		, m_isChecked(false)
 	{
 		SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
-		SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
+		SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		const int HEIGHT = 20;
 		GetHoverStyle().SetBorderColor(Color(0.48f, 0.48f, 0.48f, 1.f));
 
@@ -36,7 +36,7 @@ namespace Widgets
 		//checkbox icon
 		{
 			m_pCheckmarkIcon = new Icon(WidgetMgr::Get().GetIconTextureId(IconId::kIconCheckmark));
-			m_pCheckmarkIcon->SetSizeStyle(SizePolicy::CONTENT, SizePolicy::CONTENT);
+			m_pCheckmarkIcon->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 			m_pCheckmarkIcon->SetX(CHECK_BOX_X);
 			m_pCheckmarkIcon->SetY((HEIGHT - CHECKBOX_WIDTH) / 2);
 			m_pCheckmarkIcon->Disable();
@@ -45,7 +45,7 @@ namespace Widgets
 
 		{
 			m_pLabel = new Label(name);
-			m_pLabel->SetSizeStyle(SizePolicy::FIXED, SizePolicy::FIXED);
+			m_pLabel->SetSizePolicy(SizePolicy::FIXED, SizePolicy::FIXED);
 			m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 			Core::UInt2 size = m_pLabel->GetSize();
 			size.x = LABEL_WIDTH;
@@ -59,7 +59,7 @@ namespace Widgets
 
 		{
 			m_pShortcutLabel = new Label();
-			m_pShortcutLabel->SetSizeStyle(SizePolicy::FIXED, SizePolicy::CONTENT);
+			m_pShortcutLabel->SetSizePolicy(SizePolicy::FIXED, SizePolicy::CONTENT);
 			m_pShortcutLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 			Core::UInt2 size = m_pShortcutLabel->GetSize();
 			size.x = SHORTCUT_WIDTH;

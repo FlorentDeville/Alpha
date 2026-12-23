@@ -20,20 +20,20 @@ namespace Editors
 		const int OK_CANCEL_HEIGHT = 50;
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		AddWidget(pVLayout);
 
 		//input
 		m_pTextBox = new Widgets::TextBox();
 		m_pTextBox->SetText(defaultValue);
 		m_pTextBox->SetSize(Core::UInt2(0, 20));
-		m_pTextBox->SetSizeStyle(Widgets::FILL, Widgets::FIXED);
+		m_pTextBox->SetSizePolicy(Widgets::FILL, Widgets::FIXED);
 		m_pTextBox->OnValidate([this](const std::string& text) { OnOk(); });
 		m_pTextBox->OnEscape([this]() { OnCancel(); });
 		pVLayout->AddWidget(m_pTextBox);
@@ -41,25 +41,25 @@ namespace Editors
 		//ok cancel button
 		Widgets::Layout* pHLayout = new Widgets::Layout();
 		pHLayout->SetDirection(Widgets::Layout::Horizontal);
-		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pHLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pVLayout->AddWidget(pHLayout);
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 		Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, "Ok");
-		pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pOkLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
-		pOkButton->SetSizeStyle(Widgets::FIXED, Widgets::FILL);
+		pOkButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pOkButton->OnClick([this]() { OnOk(); });
 
 		pHLayout->AddWidget(pOkButton);
 
 		Widgets::Button* pCancelButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 		Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "Cancel");
-		pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		pCancelLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
-		pCancelButton->SetSizeStyle(Widgets::FIXED, Widgets::FILL);
+		pCancelButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pCancelButton->OnClick([this]() { OnCancel(); });
 		pHLayout->AddWidget(pCancelButton);
 	}

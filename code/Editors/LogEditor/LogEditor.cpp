@@ -37,12 +37,12 @@ namespace Editors
 		}
 
 		Widgets::Container_V2* pScrollContainer = new Widgets::Container_V2();
-		pScrollContainer->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pScrollContainer->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pViewportTab->AddWidget(pScrollContainer);
 
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+		m_pInternalLayout->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 		pScrollContainer->AddWidget(m_pInternalLayout);
 
 		Core::LogModule& logModule = Core::LogModule::Get();
@@ -58,7 +58,7 @@ namespace Editors
 		//strip \r\n
 		
 		Widgets::Label* pNewLabel = new Widgets::Label(text);
-		pNewLabel->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		pNewLabel->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		m_pInternalLayout->AddWidget(pNewLabel);
 	}
 }

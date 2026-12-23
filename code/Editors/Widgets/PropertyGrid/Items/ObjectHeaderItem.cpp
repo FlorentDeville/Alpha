@@ -27,7 +27,7 @@ namespace Editors
 		sprintf_s(buffer, "%s (%s)", m_pField->GetName().c_str(), m_pField->GetType()->GetName().c_str());
 
 		Widgets::Label* pNameLabel = new Widgets::Label(buffer);
-		pNameLabel->SetSizeStyle(Widgets::CONTENT, Widgets::FIXED);
+		pNameLabel->SetSizePolicy(Widgets::CONTENT, Widgets::FIXED);
 
 		Widgets::Layout* pNameLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::CONTENT, Widgets::CONTENT);
 		pNameLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));

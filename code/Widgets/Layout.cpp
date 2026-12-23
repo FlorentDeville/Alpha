@@ -34,7 +34,7 @@ namespace Widgets
 		: Layout()
 	{
 		m_dir = dir;
-		SetSizeStyle(widthStyle, heightStyle);
+		SetSizePolicy(widthStyle, heightStyle);
 	}
 
 	Layout::~Layout()

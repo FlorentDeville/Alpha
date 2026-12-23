@@ -19,11 +19,11 @@ namespace Widgets
 	MenuBar::MenuBar()
 		:Widget()
 	{
-		SetSizeStyle(FILL, CONTENT);
+		SetSizePolicy(FILL, CONTENT);
 
 		m_pLayout = new Layout();
 		m_pLayout->SetDirection(Layout::Direction::Horizontal);
-		m_pLayout->SetSizeStyle(FILL, CONTENT);
+		m_pLayout->SetSizePolicy(FILL, CONTENT);
 		AddWidget(m_pLayout);
 	}
 

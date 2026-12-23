@@ -23,7 +23,7 @@ namespace Widgets
 		, m_hoverStyle()
 		, m_currentState(State::Default)
 	{
-		SetSizeStyle(FILL, FILL);
+		SetSizePolicy(FILL, FILL);
 	}
 
 	Container::Container(int width, int height)

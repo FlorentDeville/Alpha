@@ -161,46 +161,46 @@ namespace Editors
 		int TABLE_HEIGHT = WINDOW_HEIGHT - OK_CANCEL_HEIGHT;
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical_Reverse);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		AddWidget(pVLayout);
 
 		{
 			//button ok escape
 			Widgets::Layout* pHLayout = new Widgets::Layout();
 			pHLayout->SetDirection(Widgets::Layout::Horizontal);
-			pHLayout->SetSizeStyle(Widgets::FILL, Widgets::CONTENT);
+			pHLayout->SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
 			pVLayout->AddWidget(pHLayout);
 
 			std::string okLabel = "Select";
 			Widgets::Button* pOkButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 			Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, okLabel);
-			pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+			pOkLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 			pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 			pOkButton->AddWidget(pOkLabel);
-			pOkButton->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+			pOkButton->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 			pOkButton->OnClick([this]() { OnOk(); });
 
 			pHLayout->AddWidget(pOkButton);
 
 			Widgets::Button* pCancelButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 			Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "Cancel");
-			pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
+			pCancelLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
 			pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 			pCancelButton->AddWidget(pCancelLabel);
-			pCancelButton->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
+			pCancelButton->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 			pCancelButton->OnClick([this]() { OnCancel(); });
 			pHLayout->AddWidget(pCancelButton);
 		}
 
 		//list
 		m_pAssetView = new Widgets::TableView();
-		m_pAssetView->SetSizeStyle(Widgets::FILL, Widgets::FILL);
+		m_pAssetView->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		m_pAssetView->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
 
 		m_pAssetViewModel = new Editors::AssetListModel(assetType);

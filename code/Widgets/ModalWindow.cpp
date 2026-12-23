@@ -22,12 +22,12 @@ namespace Widgets
 
 		m_pInnerLayout = new Widgets::Layout();
 		m_pInnerLayout->SetDirection(Widgets::Layout::Vertical);
-		m_pInnerLayout->SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
+		m_pInnerLayout->SetSizePolicy(SizePolicy::FILL, SizePolicy::FILL);
 		
 		Container::AddWidget(m_pInnerLayout);
 
 		Container* pLabelContainer = new Container(0, TITLE_HEIGHT);
-		pLabelContainer->SetSizeStyle(FILL, FIXED);
+		pLabelContainer->SetSizePolicy(FILL, FIXED);
 		pLabelContainer->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 1.f));
 		m_pInnerLayout->AddWidget(pLabelContainer);
 
@@ -38,7 +38,7 @@ namespace Widgets
 		pLabelContainer->AddWidget(m_pTitleLabel);
 
 		m_pContent = new Widgets::Container();
-		m_pContent->SetSizeStyle(SizePolicy::FILL, SizePolicy::FILL);
+		m_pContent->SetSizePolicy(SizePolicy::FILL, SizePolicy::FILL);
 		m_pInnerLayout->AddWidget(m_pContent);
 	}
 

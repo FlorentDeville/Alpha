@@ -117,7 +117,7 @@ namespace Widgets
 		void SetFocus();
 
 		void SetBackgroundColor(const Color& color);
-		void SetSizeStyle(SizePolicy widthStyle, SizePolicy heightStyle);
+		void SetSizePolicy(SizePolicy width, SizePolicy height);
 		void SetPositionStyle(HPOSITION_STYLE hStyle, VPOSITION_STYLE vStyle);
 
 		void SetName(const std::string& name);

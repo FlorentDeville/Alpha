@@ -24,7 +24,7 @@ namespace Widgets
 		, m_readOnly(false)
 	{
 		SetSize(Core::UInt2(100, 22));
-		SetSizeStyle(FILL, FIXED);
+		SetSizePolicy(FILL, FIXED);
 		
 		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SizePolicy::FILL, SizePolicy::FILL);
 		AddWidget(pLayout);
@@ -46,7 +46,7 @@ namespace Widgets
 
 		m_pOptionsContainer = new Container();
 		m_pOptionsContainer->Disable();
-		m_pOptionsContainer->SetSizeStyle(FIXED, CONTENT);
+		m_pOptionsContainer->SetSizePolicy(FIXED, CONTENT);
 		m_pOptionsContainer->GetDefaultStyle().SetBorderSize(1);
 		m_pOptionsContainer->GetDefaultStyle().ShowBorder(true);
 		m_pOptionsContainer->GetDefaultStyle().SetBackgroundColor(Widgets::Color(46, 46, 46));
@@ -139,7 +139,7 @@ namespace Widgets
 		m_options.PushBack(newOption);
 
 		Button* pButton = new Button(label);
-		pButton->SetSizeStyle(FILL, FIXED);
+		pButton->SetSizePolicy(FILL, FIXED);
 		pButton->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS, true);
 		pButton->OnMouseDown([this, optionIndex](const Widgets::MouseEvent& ev)
 			{

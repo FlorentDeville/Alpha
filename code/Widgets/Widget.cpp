@@ -390,10 +390,10 @@ namespace Widgets
 		m_backgroundColor = color;
 	}
 
-	void Widget::SetSizeStyle(SizePolicy widthStyle, SizePolicy heightStyle)
+	void Widget::SetSizePolicy(SizePolicy width, SizePolicy height)
 	{
-		m_layout.m_widthStyle = widthStyle;
-		m_layout.m_heightStyle = heightStyle;
+		m_layout.m_widthStyle = width;
+		m_layout.m_heightStyle = height;
 	}
 
 	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)
