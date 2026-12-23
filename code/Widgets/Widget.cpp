@@ -121,7 +121,7 @@ namespace Widgets
 		//if I had min and max, clamp it here
 		
 		//return the desired size. Set it as the size.
-		m_size = desiredSize;
+		m_desiredSize = desiredSize;
 		return desiredSize;
 	}
 
@@ -132,6 +132,9 @@ namespace Widgets
 
 		for (Widget* pChildren : m_children)
 		{
+			if (!pChildren->IsEnabled())
+				continue;
+
 			Core::UInt2 desiredSize = pChildren->Measure(availableSize);
 			maxSize.x = max(maxSize.x, desiredSize.x);
 			maxSize.y = max(maxSize.y, desiredSize.y);
