@@ -22,7 +22,7 @@ namespace Widgets
 
 		m_pInnerLayout = new Widgets::Layout();
 		m_pInnerLayout->SetDirection(Widgets::Layout::Vertical);
-		m_pInnerLayout->SetSizeStyle(STRETCH);
+		m_pInnerLayout->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
 		
 		Container::AddWidget(m_pInnerLayout);
 
@@ -38,7 +38,7 @@ namespace Widgets
 		pLabelContainer->AddWidget(m_pTitleLabel);
 
 		m_pContent = new Widgets::Container();
-		m_pContent->SetSizeStyle(STRETCH);
+		m_pContent->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
 		m_pInnerLayout->AddWidget(m_pContent);
 	}
 

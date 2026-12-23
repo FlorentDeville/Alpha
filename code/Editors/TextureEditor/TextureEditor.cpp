@@ -182,7 +182,7 @@ namespace Editors
 			});
 
 		Widgets::SplitHorizontal* pHorizontalSplit = new Widgets::SplitHorizontal();
-		pHorizontalSplit->SetSizeStyle(Widgets::STRETCH);
+		pHorizontalSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pHorizontalSplit->SetTopPanelHeight(800);
 		pVerticalSplit->AddRightPanel(pHorizontalSplit);
 

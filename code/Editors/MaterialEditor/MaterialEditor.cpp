@@ -247,7 +247,7 @@ namespace Editors
 
 		//create a button and label per shader
 		m_pShaderListLayout = new Widgets::Layout(0, 0, 0, 0);
-		m_pShaderListLayout->SetSizeStyle(Widgets::STRETCH);
+		m_pShaderListLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		m_pShaderListLayout->SetDirection(Widgets::Layout::Direction::Vertical);
 		pSplit->AddLeftPanel(m_pShaderListLayout);
 
@@ -674,7 +674,7 @@ namespace Editors
 	void MaterialEditor::CreateShadersList()
 	{
 		Widgets::TableView* pTableView = new Widgets::TableView();
-		pTableView->SetSizeStyle(Widgets::STRETCH);
+		pTableView->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		m_pShaderListLayout->AddWidget(pTableView);
 
 		m_pMaterialListModel = new MaterialListModel();

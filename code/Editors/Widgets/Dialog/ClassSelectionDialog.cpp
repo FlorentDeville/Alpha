@@ -146,7 +146,7 @@ namespace Editors
 		const int WIDTH = 500;
 		const int HEIGHT = 500;
 
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical_Reverse, Widgets::STRETCH);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical_Reverse, Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		AddWidget(pLayout);
 
 		//ok/cancel button

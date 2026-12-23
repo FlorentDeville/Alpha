@@ -123,7 +123,7 @@ namespace Editors
 		pVerticalSplit->AddLeftPanel(pTable);
 
 		Widgets::SplitHorizontal* pHorizontalSplit = new Widgets::SplitHorizontal();
-		pHorizontalSplit->SetSizeStyle(Widgets::STRETCH);
+		pHorizontalSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pHorizontalSplit->SetTopPanelHeight(600);
 		pVerticalSplit->AddRightPanel(pHorizontalSplit);
 

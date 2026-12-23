@@ -26,7 +26,7 @@ namespace Widgets
 		SetSize(Core::UInt2(100, 22));
 		SetSizeStyle(HSIZE_STRETCH | VSIZE_DEFAULT);
 		
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, STRETCH);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
 		AddWidget(pLayout);
 
 		const Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::Get();

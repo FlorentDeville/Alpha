@@ -66,7 +66,7 @@ namespace Editors
 		const int HEIGHT = 1080;
 
 		m_pViewport = new Widgets::Viewport(WIDTH, HEIGHT);
-		m_pViewport->SetSizeStyle(Widgets::STRETCH);
+		m_pViewport->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 
 		m_pInternalLayout->AddWidget(m_pViewport);

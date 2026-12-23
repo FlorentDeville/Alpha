@@ -41,7 +41,7 @@ namespace Editors
 			pBindingInfo = pField->GetDataPtr<Systems::TextureBindingInfo>(pObj);
 		}
 
-		Widgets::Layout* pRootLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::STRETCH);
+		Widgets::Layout* pRootLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 
 		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 

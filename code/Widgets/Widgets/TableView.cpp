@@ -38,7 +38,7 @@ namespace Widgets
 		, m_cellDefaultSize(75, 20)
 		, m_columnWidth()
 	{
-		SetSizeStyle(STRETCH);
+		SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
 
 		m_pLayout = new Layout();
 		m_pLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);

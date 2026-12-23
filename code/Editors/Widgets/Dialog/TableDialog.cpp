@@ -32,7 +32,7 @@ namespace Editors
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical_Reverse);
-		pVLayout->SetSizeStyle(Widgets::STRETCH);
+		pVLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		AddWidget(pVLayout);
 
 		{
@@ -65,7 +65,7 @@ namespace Editors
 
 		//list
 		m_pTable = new Widgets::TableView();
-		m_pTable->SetSizeStyle(Widgets::STRETCH);
+		m_pTable->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		m_pTable->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
 		m_pTable->SetModel(pModel);
 

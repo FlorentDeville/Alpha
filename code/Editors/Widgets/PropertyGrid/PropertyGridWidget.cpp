@@ -20,7 +20,7 @@ namespace Editors
 	{
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizeStyle(Widgets::SIZE_STYLE::STRETCH);
+		m_pInternalLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		AddWidget(m_pInternalLayout);
 
 		m_pClassName = new Widgets::Label();

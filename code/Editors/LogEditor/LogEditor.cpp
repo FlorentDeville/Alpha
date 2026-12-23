@@ -37,7 +37,7 @@ namespace Editors
 		}
 
 		Widgets::Container_V2* pScrollContainer = new Widgets::Container_V2();
-		pScrollContainer->SetSizeStyle(Widgets::STRETCH);
+		pScrollContainer->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pViewportTab->AddWidget(pScrollContainer);
 
 		m_pInternalLayout = new Widgets::Layout();
