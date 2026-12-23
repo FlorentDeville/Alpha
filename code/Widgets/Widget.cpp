@@ -16,6 +16,8 @@ namespace Widgets
 	const float Widget::NEAR_CAMERA_PLANE = 0.1f;
 	const float Widget::FAR_CAMERA_PLANE = 100;
 
+	static uint32_t max(uint32_t a, uint32_t b) { return a > b ? a : b; }
+
 	Widget::Widget()
 		: m_children()
 		, m_size(0, 0)
@@ -69,6 +71,73 @@ namespace Widgets
 			if(pChild->IsEnabled())
 				pChild->Draw(windowSize, scissor);
 		}
+	}
+
+	Core::UInt2 Widget::Measure(const Core::UInt2& parentSize)
+	{
+		Core::UInt2 availableSize = parentSize;
+
+		// calculate the available size based on the size policy.
+		// for CONTENT policy, leave the available size equal to the parent so MeasureContent can measure the children
+		// using as much space as possible.
+		if (m_layout.m_widthPolicy == FIXED)
+			availableSize.x = m_layout.m_defaultSize.x;
+		else if (m_layout.m_widthPolicy == FILL)
+			availableSize.x = parentSize.x;
+
+		if (m_layout.m_heightPolicy == FIXED)
+			availableSize.y = m_layout.m_defaultSize.y;
+		else if (m_layout.m_heightPolicy == FILL)
+			availableSize.y = parentSize.y;
+
+		//remove the border if any. The border take space even if it's not visible.
+		if (m_borderWidth > 0)
+		{
+			availableSize.x = max(0, availableSize.x - 2 * m_borderWidth);
+			availableSize.y = max(0, availableSize.y - 2 * m_borderWidth);
+		}
+
+		//if I had min and max size, it should be clamped here before passing to the children
+		
+		//measure the content or children
+		Core::UInt2 contentSize = MeasureContent(availableSize);
+
+		//base on policy pick the desired size
+		Core::UInt2 desiredSize(0, 0);
+		if (m_layout.m_widthPolicy == FIXED)
+			desiredSize.x = m_layout.m_defaultSize.x;
+		else if (m_layout.m_widthPolicy == FILL)
+			desiredSize.x = parentSize.x;
+		else // CONTENT
+			desiredSize.x = contentSize.x + m_borderWidth * 2;
+
+		if (m_layout.m_heightPolicy == FIXED)
+			desiredSize.y = m_layout.m_defaultSize.y;
+		else if (m_layout.m_heightPolicy == FILL)
+			desiredSize.y = parentSize.y;
+		else // CONTENT
+			desiredSize.y = contentSize.y + m_borderWidth * 2;
+
+		//if I had min and max, clamp it here
+		
+		//return the desired size. Set it as the size.
+		m_size = desiredSize;
+		return desiredSize;
+	}
+
+	Core::UInt2 Widget::MeasureContent(const Core::UInt2& availableSize)
+	{
+		//by default reutrn the max size
+		Core::UInt2 maxSize(0, 0);
+
+		for (Widget* pChildren : m_children)
+		{
+			Core::UInt2 desiredSize = pChildren->Measure(availableSize);
+			maxSize.x = max(maxSize.x, desiredSize.x);
+			maxSize.y = max(maxSize.y, desiredSize.y);
+		}
+
+		return maxSize;
 	}
 
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
