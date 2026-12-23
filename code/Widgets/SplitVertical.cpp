@@ -1,6 +1,6 @@
-/********************************************************************/
-/* © 2022 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2022 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/SplitVertical.h"
 
@@ -17,7 +17,7 @@ namespace Widgets
 		, m_pRightContainer(nullptr)
 		, m_pSplit(nullptr)
 		, m_pLayout(nullptr)
-		, m_resizePolicy(KeepRatio)
+		, m_resizePolicy(KeepLeftSize)
 	{
 		m_pLayout = new Layout(0, 0, 0, 0);
 		m_pLayout->SetSizePolicy(FILL, FILL);
@@ -58,20 +58,6 @@ namespace Widgets
 		//old ratio
 		switch (m_resizePolicy)
 		{
-		case KeepRatio:
-		{
-			float leftContainerRatio = 1;
-			if (oldSize.x != 0)
-				leftContainerRatio = m_pLeftContainer->GetSize().x / static_cast<float>(oldSize.x);
-			else
-				leftContainerRatio = m_pLeftContainer->GetSize().x / static_cast<float>(parentSize.x);
-
-			Core::UInt2 leftcontainerNewSize = m_pLeftContainer->GetSize();
-			leftcontainerNewSize.x = static_cast<uint32_t>(leftContainerRatio * m_size.x);
-			m_pLeftContainer->SetSize(leftcontainerNewSize);
-		}
-		break;
-
 		case KeepLeftSize:
 		{
 			//nothig to do
@@ -89,7 +75,6 @@ namespace Widgets
 
 		for (Widget* pChild : m_children)
 			pChild->Resize(m_absPos, m_size);
-
 	}
 
 	void SplitVertical::AddWidget(Widget* pWidget)

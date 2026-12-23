@@ -17,7 +17,6 @@ namespace Widgets
 	public:
 		enum ResizePolicy
 		{
-			KeepRatio,		//each panel keeps the same percentage of the total space
 			KeepLeftSize,	//left panel keeps constant size
 			KeepRightSize	//right panel keeps constant size
 		};
