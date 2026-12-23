@@ -25,6 +25,8 @@ namespace Widgets
 
 		virtual ~Layout();
 
+		Core::UInt2 MeasureContent(const Core::UInt2& availableSize) override;
+
 		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 
 		void ReComputeSize_PostChildren() override;

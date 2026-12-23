@@ -114,6 +114,49 @@ namespace Widgets
 		return false;
 	}
 
+	Core::UInt2 Layout::MeasureContent(const Core::UInt2& availableSize)
+	{
+		Core::UInt2 desiredSize(0, 0);
+
+		Core::UInt2 leftOverSize = availableSize;
+
+		uint32_t start = 0;
+		uint32_t end = static_cast<uint32_t>(m_children.size());
+		uint32_t inc = 1;
+
+		if (m_dir == Horizontal_Reverse || m_dir == Vertical_Reverse)
+		{
+			start = end - 1;
+			end = 0;
+			inc = -1;
+		}
+
+		for (uint32_t ii = start; ii != end; ii += inc)
+		{
+			Widget* pChild = m_children[ii];
+			if (!pChild->IsEnabled())
+				continue;
+
+			Core::UInt2 childDesiredSize = pChild->Measure(leftOverSize);
+
+			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+			{
+				desiredSize.x += childDesiredSize.x;
+				desiredSize.y = desiredSize.y > childDesiredSize.y ? desiredSize.y : childDesiredSize.y;
+				leftOverSize.x -= childDesiredSize.x;
+			}
+			else //Vertical || Vertical_Reverse
+			{
+				desiredSize.y += childDesiredSize.y;
+				desiredSize.x = desiredSize.x > childDesiredSize.x ? desiredSize.x : childDesiredSize.x;
+				leftOverSize.y -= childDesiredSize.y;
+			}
+		}
+
+		m_desiredSize = desiredSize;
+		return desiredSize;
+	}
+
 	void Layout::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
 	{
 		m_absPos.x = parentAbsPos.x + m_locPos.x;
