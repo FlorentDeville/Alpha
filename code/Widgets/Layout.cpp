@@ -30,13 +30,6 @@ namespace Widgets
 		, m_defaultStyle()
 	{}
 
-	Layout::Layout(Direction dir, SIZE_STYLE sizeStyle)
-		: Layout()
-	{
-		m_dir = dir;
-		SetSizeStyle(sizeStyle);
-	}
-
 	Layout::Layout(Direction dir, SIZE_STYLE widthStyle, SIZE_STYLE heightStyle)
 		: Layout()
 	{
