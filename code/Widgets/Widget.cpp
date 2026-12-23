@@ -411,6 +411,12 @@ namespace Widgets
 			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_DEFAULT;
 	}
 
+	void Widget::SetSizeStyle(SIZE_STYLE widthStyle, SIZE_STYLE heightStyle)
+	{
+		m_layout.m_widthStyle = widthStyle;
+		m_layout.m_heightStyle = heightStyle;
+	}
+
 	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)
 	{
 		m_layout.m_hPositionStyle = hStyle;
