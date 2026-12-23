@@ -17,7 +17,7 @@ namespace Widgets
 		HSIZE_DEFAULT	= 1 << 0,
 		VSIZE_DEFAULT	= 1 << 1,
 
-		HSIZE_STRETCH	= 1 << 2,
+		FILL	= 1 << 2,
 		VSIZE_STRETCH	= 1 << 3,
 
 		CONTENT		= 1 << 4 //FIT

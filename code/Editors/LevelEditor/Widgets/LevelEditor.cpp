@@ -101,19 +101,19 @@ namespace Editors
 
 		//create the split between viewport and right panel
 		m_pSplit = new Widgets::SplitVertical();
-		m_pSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		m_pSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		m_pSplit->SetRightPanelWidth(400);
 		m_pSplit->SetResizePolicy(Widgets::SplitVertical::KeepRightSize);
 		m_pInternalLayout->AddWidget(m_pSplit);
 
 		m_pViewport = new LevelEditorViewportWidget(width, height);
-		m_pViewport->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		m_pViewport->GetGizmoWidget()->SetEnable(false);
 		m_pViewport->OnMouseEnter([this](const Widgets::MouseEvent& ev) -> bool { m_pViewport->SetFocus(); return true; });
 
 		//create split between viewport and left panel
 		m_pLeftSplit = new Widgets::SplitVertical();
-		m_pLeftSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		m_pLeftSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		m_pLeftSplit->SetLeftPanelWidth(300);
 		m_pLeftSplit->SetResizePolicy(Widgets::SplitVertical::KeepLeftSize);
 		m_pLeftSplit->AddRightPanel(m_pViewport);
@@ -267,7 +267,7 @@ namespace Editors
 		pSplit->AddRightPanel(pFrame);
 
 		Widgets::Layout* pLayout = new Widgets::Layout(0, 0, 0, 0);
-		pLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		pLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		pLayout->SetDirection(Widgets::Layout::Vertical);
 
 		pFrame->AddWidget(pLayout);
@@ -367,13 +367,13 @@ namespace Editors
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		pWindow->AddWidget(pVLayout);
 
 		//text box for the name of the entity
 		Widgets::TextBox* pNameTextBox = new Widgets::TextBox();
 		pNameTextBox->SetSize(Core::UInt2(0, 20));
-		pNameTextBox->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_DEFAULT);
+		pNameTextBox->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_DEFAULT);
 
 		pNameTextBox->OnValidate([this, callback](const std::string& value) -> bool
 			{
@@ -386,7 +386,7 @@ namespace Editors
 		//button ok escape
 		Widgets::Layout* pHLayout = new Widgets::Layout();
 		pHLayout->SetDirection(Widgets::Layout::Horizontal);
-		pHLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		pVLayout->AddWidget(pHLayout);
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, 25, 0, 0);
@@ -830,12 +830,12 @@ namespace Editors
 		pNewWindow->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
-		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
-		pVLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::CONTENT);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		pVLayout->SetSpace(Core::Int2(0, 5));
 		pNewWindow->AddWidget(pVLayout);
 
-		Widgets::Layout* pViewportMenuLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+		Widgets::Layout* pViewportMenuLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 		pViewportMenuLayout->SetSpace(Core::Int2(3, 0));
 		pVLayout->AddWidget(pViewportMenuLayout);
 
@@ -904,7 +904,7 @@ namespace Editors
 				});
 		}
 
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 		pVLayout->AddWidget(pButtonLayout);
 
 		Widgets::Button* pOk = new Widgets::Button("Close", WINDOW_WIDTH - 2, OK_CANCEL_HEIGHT);

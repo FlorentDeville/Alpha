@@ -26,14 +26,14 @@ namespace Editors
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		AddWidget(pVLayout);
 
 		//input
 		m_pTextBox = new Widgets::TextBox();
 		m_pTextBox->SetText(defaultValue);
 		m_pTextBox->SetSize(Core::UInt2(0, 20));
-		m_pTextBox->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_DEFAULT);
+		m_pTextBox->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_DEFAULT);
 		m_pTextBox->OnValidate([this](const std::string& text) { OnOk(); });
 		m_pTextBox->OnEscape([this]() { OnCancel(); });
 		pVLayout->AddWidget(m_pTextBox);
@@ -41,7 +41,7 @@ namespace Editors
 		//ok cancel button
 		Widgets::Layout* pHLayout = new Widgets::Layout();
 		pHLayout->SetDirection(Widgets::Layout::Horizontal);
-		pHLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		pVLayout->AddWidget(pHLayout);
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);

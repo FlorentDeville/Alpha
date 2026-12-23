@@ -32,7 +32,7 @@ namespace Editors
 
 	void ComponentRefItem::CreateWidgets()
 	{
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::FILL, Widgets::CONTENT);
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
 		pLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);

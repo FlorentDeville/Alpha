@@ -53,7 +53,7 @@ namespace Editors
 			float* pFloat = reinterpret_cast<float*>(pMatParamDesc->m_value.GetData());
 
 			Widgets::Layout* pLayout = new Widgets::Layout();
-			pLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+			pLayout->SetSizeStyle(Widgets::FILL, Widgets::CONTENT);
 			pLayout->SetDirection(Widgets::Layout::Horizontal);
 			pLayout->SetSpace(Core::Int2(SPACE, 0));
 			pLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0.f, 0.f, 0.f, 0.f));
@@ -73,7 +73,7 @@ namespace Editors
 			Widgets::Color currentColor(pFloat[0], pFloat[1], pFloat[2], 1.f);
 
 			Widgets::Layout* pLayout = new Widgets::Layout();
-			pLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+			pLayout->SetSizeStyle(Widgets::FILL, Widgets::CONTENT);
 			pLayout->SetDirection(Widgets::Layout::Horizontal);
 			pLayout->SetSpace(Core::Int2(SPACE, 0));
 			pLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0.f, 0.f, 0.f, 0.f));
@@ -144,7 +144,7 @@ namespace Editors
 			float* pFloat = reinterpret_cast<float*>(pMatParamDesc->m_value.GetData());
 
 			Widgets::Layout* pLayout = new Widgets::Layout();
-			pLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+			pLayout->SetSizeStyle(Widgets::FILL, Widgets::CONTENT);
 			pLayout->SetDirection(Widgets::Layout::Horizontal);
 			pLayout->SetSpace(Core::Int2(SPACE, 0));
 			pLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0.f, 0.f, 0.f, 0.f));

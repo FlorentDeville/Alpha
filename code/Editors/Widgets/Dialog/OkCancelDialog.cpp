@@ -32,7 +32,7 @@ namespace Editors
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//create layout
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::VSIZE_STRETCH);
 		AddWidget(pLayout);
 
 		//create a container for the label
@@ -46,7 +46,7 @@ namespace Editors
 		pContainer->AddWidget(pLabel);
 
 		//create layout containing ok and cancel buttons
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 		pLayout->AddWidget(pButtonLayout);
 
 		//create ok button

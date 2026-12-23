@@ -20,7 +20,7 @@ namespace Editors
 	{
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		m_pInternalLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		AddWidget(m_pInternalLayout);
 
 		m_pClassName = new Widgets::Label();
@@ -43,7 +43,7 @@ namespace Editors
 
 		Widgets::Layout* pPropertyLayout = new Widgets::Layout();
 		pPropertyLayout->SetDirection(Widgets::Layout::Direction::Horizontal);
-		pPropertyLayout->SetSizeStyle(Widgets::SIZE_STYLE::HSIZE_STRETCH, Widgets::SIZE_STYLE::CONTENT);
+		pPropertyLayout->SetSizeStyle(Widgets::SIZE_STYLE::FILL, Widgets::SIZE_STYLE::CONTENT);
 
 		if (m_pInternalLayout->GetChildrenCount() % 2 == 0)
 			pPropertyLayout->GetDefaultStyle().SetBackgroundColor(Widgets::TableViewStyle::s_evenRowBackgroundColor);

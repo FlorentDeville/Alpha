@@ -49,7 +49,7 @@ namespace Widgets
 		, m_dragModelIndex()
 		, m_pDraggedRowLayout(nullptr)
 	{
-		SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
+		SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::VSIZE_STRETCH);
 
 		m_pLayout = new Layout();
 		m_pLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
@@ -318,7 +318,7 @@ namespace Widgets
 	void TreeView::CreateHeader()
 	{
 		Layout* pHeaderLayout = new Layout();
-		pHeaderLayout->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::CONTENT);
+		pHeaderLayout->SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::CONTENT);
 		pHeaderLayout->SetDirection(Layout::Horizontal);
 		pHeaderLayout->GetDefaultStyle().SetBackgroundColor(m_headerBackgroundColor);
 		pHeaderLayout->GetHoverStyle().SetBackgroundColor(m_headerBackgroundColor);

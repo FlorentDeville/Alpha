@@ -167,14 +167,14 @@ namespace Editors
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical_Reverse);
-		pVLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		AddWidget(pVLayout);
 
 		{
 			//button ok escape
 			Widgets::Layout* pHLayout = new Widgets::Layout();
 			pHLayout->SetDirection(Widgets::Layout::Horizontal);
-			pHLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+			pHLayout->SetSizeStyle(Widgets::FILL, Widgets::CONTENT);
 			pVLayout->AddWidget(pHLayout);
 
 			std::string okLabel = "Select";
@@ -200,7 +200,7 @@ namespace Editors
 
 		//list
 		m_pAssetView = new Widgets::TableView();
-		m_pAssetView->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		m_pAssetView->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		m_pAssetView->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
 
 		m_pAssetViewModel = new Editors::AssetListModel(assetType);

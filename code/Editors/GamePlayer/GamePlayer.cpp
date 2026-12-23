@@ -43,7 +43,7 @@ namespace Editors
 	{
 		CreateDefaultWidgets(param.m_pParent, "Game");
 	
-		Widgets::Layout* pMenu = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
+		Widgets::Layout* pMenu = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 		m_pInternalLayout->AddWidget(pMenu);
 
 		Widgets::Button* pPlayButton = new Widgets::Button("Play");
@@ -66,7 +66,7 @@ namespace Editors
 		const int HEIGHT = 1080;
 
 		m_pViewport = new Widgets::Viewport(WIDTH, HEIGHT);
-		m_pViewport->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 		m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 
 		m_pInternalLayout->AddWidget(m_pViewport);

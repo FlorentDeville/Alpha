@@ -37,7 +37,7 @@ namespace Widgets
 			OnMouseEnter([this](const Widgets::MouseEvent& ev) -> bool { SetFocus(); return true; });
 		}
 
-		SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
+		SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
 	}
 
 	Viewport::~Viewport()

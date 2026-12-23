@@ -73,7 +73,7 @@ namespace Widgets
 
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
 	{
-		if ((m_layout.m_widthStyle & HSIZE_STRETCH) != 0)
+		if ((m_layout.m_widthStyle & FILL) != 0)
 			m_size.x = parentSize.x - m_locPos.x;
 		if ((m_layout.m_heightStyle & VSIZE_STRETCH) != 0)
 			m_size.y = parentSize.y - m_locPos.y;
@@ -396,8 +396,8 @@ namespace Widgets
 			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
 		else if (style & SIZE_STYLE::CONTENT)
 			m_layout.m_widthStyle = SIZE_STYLE::CONTENT;
-		else if (style & SIZE_STYLE::HSIZE_STRETCH)
-			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_STRETCH;
+		else if (style & SIZE_STYLE::FILL)
+			m_layout.m_widthStyle = SIZE_STYLE::FILL;
 		else 
 			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
 

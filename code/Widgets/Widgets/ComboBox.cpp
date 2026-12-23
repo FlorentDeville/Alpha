@@ -24,9 +24,9 @@ namespace Widgets
 		, m_readOnly(false)
 	{
 		SetSize(Core::UInt2(100, 22));
-		SetSizeStyle(HSIZE_STRETCH, VSIZE_DEFAULT);
+		SetSizeStyle(FILL, VSIZE_DEFAULT);
 		
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SIZE_STYLE::FILL, SIZE_STYLE::VSIZE_STRETCH);
 		AddWidget(pLayout);
 
 		const Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::Get();
@@ -54,7 +54,7 @@ namespace Widgets
 		m_pOptionsContainer->GetHoverStyle() = m_pOptionsContainer->GetDefaultStyle();
 		AddWidget(m_pOptionsContainer);
 
-		m_pOptionsLayout = new Layout(Layout::Vertical, SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::CONTENT);
+		m_pOptionsLayout = new Layout(Layout::Vertical, SIZE_STYLE::FILL, SIZE_STYLE::CONTENT);
 		m_pOptionsLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsContainer->AddWidget(m_pOptionsLayout);
@@ -139,7 +139,7 @@ namespace Widgets
 		m_options.PushBack(newOption);
 
 		Button* pButton = new Button(label);
-		pButton->SetSizeStyle(HSIZE_STRETCH);
+		pButton->SetSizeStyle(FILL);
 		pButton->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS, true);
 		pButton->OnMouseDown([this, optionIndex](const Widgets::MouseEvent& ev)
 			{
