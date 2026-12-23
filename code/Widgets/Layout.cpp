@@ -210,7 +210,7 @@ namespace Widgets
 
 	void Layout::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_widthPolicy & CONTENT)
+		if (m_layout.m_widthPolicy == CONTENT)
 		{
 			int maxSize = 0;
 			for (const Widget* pChild : m_children)
@@ -224,7 +224,7 @@ namespace Widgets
 
 			m_size.x = maxSize;
 		}
-		if (m_layout.m_heightPolicy & CONTENT)
+		if (m_layout.m_heightPolicy == CONTENT)
 		{
 			int maxSize = 0;
 			for (const Widget* pChild : m_children)
