@@ -139,7 +139,7 @@ namespace Widgets
 		m_options.PushBack(newOption);
 
 		Button* pButton = new Button(label);
-		pButton->SetSizeStyle(FILL, FILL);
+		pButton->SetSizeStyle(FILL, VSIZE_DEFAULT);
 		pButton->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS, true);
 		pButton->OnMouseDown([this, optionIndex](const Widgets::MouseEvent& ev)
 			{
