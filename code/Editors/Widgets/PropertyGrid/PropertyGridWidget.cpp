@@ -20,7 +20,7 @@ namespace Editors
 	{
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		m_pInternalLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		AddWidget(m_pInternalLayout);
 
 		m_pClassName = new Widgets::Label();
@@ -61,7 +61,7 @@ namespace Editors
 				const int OFFSET_DEPTH = 10;
 				uint32_t containerWidth = OFFSET_DEPTH * depth;
 				Widgets::Widget* pSpacer = new Widgets::Widget(containerWidth, 0, 0, 0);
-				pSpacer->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+				pSpacer->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 				pPropertyLayout->AddWidget(pSpacer);
 
 				nameColumnWidth -= containerWidth;
@@ -75,14 +75,14 @@ namespace Editors
 		else
 		{
 			Widgets::Widget* pSpacer = new Widgets::Widget(m_nameColumnWidth, 0, 0, 0);
-			pSpacer->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+			pSpacer->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 			pPropertyLayout->AddWidget(pSpacer);
 		}
 
 		if (pNewProperty->GetEditingWidget())
 		{
 			Widgets::Widget* pSpacer = new Widgets::Widget(10, 0, 0, 0);
-			pSpacer->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+			pSpacer->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 
 			pPropertyLayout->AddWidget(pSpacer);
 			pPropertyLayout->AddWidget(pNewProperty->GetEditingWidget());

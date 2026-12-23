@@ -240,14 +240,14 @@ namespace Editors
 
 		//create the split
 		Widgets::SplitVertical* pSplit = new Widgets::SplitVertical();
-		pSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pSplit->SetLeftPanelWidth(500);
 
 		m_pInternalLayout->AddWidget(pSplit);
 
 		//create a button and label per shader
 		m_pShaderListLayout = new Widgets::Layout(0, 0, 0, 0);
-		m_pShaderListLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		m_pShaderListLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		m_pShaderListLayout->SetDirection(Widgets::Layout::Direction::Vertical);
 		pSplit->AddLeftPanel(m_pShaderListLayout);
 
@@ -255,7 +255,7 @@ namespace Editors
 
 		//create the horizontal split between the viewport and the property grid
 		Widgets::SplitHorizontal* pHSplit = new Widgets::SplitHorizontal();
-		pHSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pHSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pHSplit->SetTopPanelHeight(500);
 		pSplit->AddRightPanel(pHSplit);
 
@@ -266,7 +266,7 @@ namespace Editors
 			m_aspectRatio = WIDTH / static_cast<float>(HEIGHT);
 
 			m_pViewport = new Widgets::Viewport(WIDTH, HEIGHT);
-			m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+			m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 			m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 			m_pViewport->OnUpdate([this](uint64_t dt) { Viewport_OnUpdate(dt); });
 			pHSplit->AddTopPanel(m_pViewport);
@@ -277,7 +277,7 @@ namespace Editors
 
 		//right panel : add option layout
 		Widgets::Layout* pRightPanelLayout = new Widgets::Layout(0, 0, 0, 0);
-		pRightPanelLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pRightPanelLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pRightPanelLayout->SetDirection(Widgets::Layout::Direction::Vertical);
 		pHSplit->AddBottomPanel(pRightPanelLayout);
 		
@@ -674,7 +674,7 @@ namespace Editors
 	void MaterialEditor::CreateShadersList()
 	{
 		Widgets::TableView* pTableView = new Widgets::TableView();
-		pTableView->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pTableView->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		m_pShaderListLayout->AddWidget(pTableView);
 
 		m_pMaterialListModel = new MaterialListModel();

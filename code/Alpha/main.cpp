@@ -451,7 +451,7 @@ void Render()
 void CreateMainWindow(const std::string& shaderPath)
 {
 	Widgets::Container* pContainer = new Widgets::Container();
-	pContainer->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+	pContainer->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 	Widgets::WidgetMgr::Get().SetRoot(pContainer);
 
 	Widgets::TabContainer* pMiddleTabContainer = new Widgets::TabContainer();

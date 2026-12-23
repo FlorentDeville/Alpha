@@ -20,22 +20,22 @@ namespace Widgets
 		, m_resizePolicy(KeepRatio)
 	{
 		m_pLayout = new Layout(0, 0, 0, 0);
-		m_pLayout->SetSizeStyle(FILL, VSIZE_STRETCH);
+		m_pLayout->SetSizeStyle(FILL, FILL);
 		m_pLayout->SetDirection(Layout::Direction::Horizontal);
 		Widget::AddWidget(m_pLayout);
 
 		m_pLeftContainer = new Container(200, 0);
-		m_pLeftContainer->SetSizeStyle(HSIZE_DEFAULT, VSIZE_STRETCH);
+		m_pLeftContainer->SetSizeStyle(HSIZE_DEFAULT, FILL);
 		m_pLayout->AddWidget(m_pLeftContainer);
 
 		m_pSplit = new Split(true);
-		m_pSplit->SetSizeStyle(HSIZE_DEFAULT, VSIZE_STRETCH);
+		m_pSplit->SetSizeStyle(HSIZE_DEFAULT, FILL);
 		m_pSplit->OnDrag([this](const Core::Int2& mousePosition) { Split_OnDrag(mousePosition); });
 
 		m_pLayout->AddWidget(m_pSplit);
 
 		m_pRightContainer = new Container(200, 0);
-		m_pRightContainer->SetSizeStyle(FILL, VSIZE_STRETCH);
+		m_pRightContainer->SetSizeStyle(FILL, FILL);
 		m_pLayout->AddWidget(m_pRightContainer);
 	}
 

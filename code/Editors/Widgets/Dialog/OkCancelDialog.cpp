@@ -32,7 +32,7 @@ namespace Editors
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//create layout
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::VSIZE_STRETCH);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
 		AddWidget(pLayout);
 
 		//create a container for the label

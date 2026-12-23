@@ -75,13 +75,13 @@ namespace Widgets
 	{
 		if (m_layout.m_widthStyle == FILL)
 			m_size.x = parentSize.x - m_locPos.x;
-		if (m_layout.m_heightStyle == VSIZE_STRETCH)
+		if (m_layout.m_heightStyle == FILL)
 			m_size.y = parentSize.y - m_locPos.y;
 
 		//crop the size to the parent if the style is default
 		//if ((m_layout.m_sizeStyle & HSIZE_DEFAULT) != 0 && m_defaultSize.x > parentSize.x - m_locPos.x)
 		//	m_size.x = parentSize.x - m_locPos.x;
-		//if ((m_layout.m_sizeStyle & VSIZE_STRETCH) != 0 && m_defaultSize.y > parentSize.y - m_locPos.y)
+		//if ((m_layout.m_sizeStyle & FILL) != 0 && m_defaultSize.y > parentSize.y - m_locPos.y)
 		//	m_size.y = parentSize.y - m_locPos.y;
 	}
 

@@ -21,10 +21,10 @@ namespace Widgets
 		, m_pHeaderLayout(nullptr)
 		, m_pContentContainer(nullptr)
 	{
-		SetSizeStyle(FILL, VSIZE_STRETCH);
+		SetSizeStyle(FILL, FILL);
 
 		m_pInternalLayout = new Layout(0, 0, 0, 0);
-		m_pInternalLayout->SetSizeStyle(FILL, VSIZE_STRETCH);
+		m_pInternalLayout->SetSizeStyle(FILL, FILL);
 
 		if(headerTop)
 			m_pInternalLayout->SetDirection(Layout::Direction::Vertical);
@@ -39,7 +39,7 @@ namespace Widgets
 		m_pHeaderLayout->SetSpace(Core::Int2(2, 0));
 
 		m_pContentContainer = new Widgets::Container(100, 100);
-		m_pContentContainer->SetSizeStyle(FILL, VSIZE_STRETCH);
+		m_pContentContainer->SetSizeStyle(FILL, FILL);
 
 		m_pInternalLayout->AddWidget(m_pHeaderLayout);
 		m_pInternalLayout->AddWidget(m_pContentContainer);

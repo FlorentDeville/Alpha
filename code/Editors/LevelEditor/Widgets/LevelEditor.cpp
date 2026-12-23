@@ -101,19 +101,19 @@ namespace Editors
 
 		//create the split between viewport and right panel
 		m_pSplit = new Widgets::SplitVertical();
-		m_pSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		m_pSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		m_pSplit->SetRightPanelWidth(400);
 		m_pSplit->SetResizePolicy(Widgets::SplitVertical::KeepRightSize);
 		m_pInternalLayout->AddWidget(m_pSplit);
 
 		m_pViewport = new LevelEditorViewportWidget(width, height);
-		m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		m_pViewport->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		m_pViewport->GetGizmoWidget()->SetEnable(false);
 		m_pViewport->OnMouseEnter([this](const Widgets::MouseEvent& ev) -> bool { m_pViewport->SetFocus(); return true; });
 
 		//create split between viewport and left panel
 		m_pLeftSplit = new Widgets::SplitVertical();
-		m_pLeftSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		m_pLeftSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		m_pLeftSplit->SetLeftPanelWidth(300);
 		m_pLeftSplit->SetResizePolicy(Widgets::SplitVertical::KeepLeftSize);
 		m_pLeftSplit->AddRightPanel(m_pViewport);
@@ -267,7 +267,7 @@ namespace Editors
 		pSplit->AddRightPanel(pFrame);
 
 		Widgets::Layout* pLayout = new Widgets::Layout(0, 0, 0, 0);
-		pLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pLayout->SetDirection(Widgets::Layout::Vertical);
 
 		pFrame->AddWidget(pLayout);
@@ -367,7 +367,7 @@ namespace Editors
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pWindow->AddWidget(pVLayout);
 
 		//text box for the name of the entity
@@ -386,7 +386,7 @@ namespace Editors
 		//button ok escape
 		Widgets::Layout* pHLayout = new Widgets::Layout();
 		pHLayout->SetDirection(Widgets::Layout::Horizontal);
-		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pVLayout->AddWidget(pHLayout);
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, 25, 0, 0);
@@ -394,7 +394,7 @@ namespace Editors
 		pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pOkLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
-		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 		pOkButton->OnClick([this, pNameTextBox, callback]() -> bool
 			{
 				const std::string& text = pNameTextBox->GetText();
@@ -409,7 +409,7 @@ namespace Editors
 		pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pCancelLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
-		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 		pCancelButton->OnClick([]() -> bool { Widgets::WidgetMgr::Get().CloseModalWindow(); return true; });
 		pHLayout->AddWidget(pCancelButton);
 
@@ -831,7 +831,7 @@ namespace Editors
 		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::CONTENT);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pVLayout->SetSpace(Core::Int2(0, 5));
 		pNewWindow->AddWidget(pVLayout);
 

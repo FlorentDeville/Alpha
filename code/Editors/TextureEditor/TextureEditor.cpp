@@ -164,7 +164,7 @@ namespace Editors
 		}
 
 		Widgets::SplitVertical* pVerticalSplit = new Widgets::SplitVertical();
-		pVerticalSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pVerticalSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pVerticalSplit->SetLeftPanelWidth(500);
 
 		m_pInternalLayout->AddWidget(pVerticalSplit);
@@ -182,7 +182,7 @@ namespace Editors
 			});
 
 		Widgets::SplitHorizontal* pHorizontalSplit = new Widgets::SplitHorizontal();
-		pHorizontalSplit->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pHorizontalSplit->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pHorizontalSplit->SetTopPanelHeight(800);
 		pVerticalSplit->AddRightPanel(pHorizontalSplit);
 

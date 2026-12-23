@@ -26,7 +26,7 @@ namespace Editors
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
 		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pVLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		AddWidget(pVLayout);
 
 		//input
@@ -41,7 +41,7 @@ namespace Editors
 		//ok cancel button
 		Widgets::Layout* pHLayout = new Widgets::Layout();
 		pHLayout->SetDirection(Widgets::Layout::Horizontal);
-		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_STRETCH);
+		pHLayout->SetSizeStyle(Widgets::FILL, Widgets::FILL);
 		pVLayout->AddWidget(pHLayout);
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
@@ -49,7 +49,7 @@ namespace Editors
 		pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
-		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 		pOkButton->OnClick([this]() { OnOk(); });
 
 		pHLayout->AddWidget(pOkButton);
@@ -59,7 +59,7 @@ namespace Editors
 		pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
-		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
+		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::FILL);
 		pCancelButton->OnClick([this]() { OnCancel(); });
 		pHLayout->AddWidget(pCancelButton);
 	}

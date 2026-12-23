@@ -38,7 +38,7 @@ namespace Widgets
 		, m_cellDefaultSize(75, 20)
 		, m_columnWidth()
 	{
-		SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::VSIZE_STRETCH);
+		SetSizeStyle(SIZE_STYLE::FILL, SIZE_STYLE::FILL);
 
 		m_pLayout = new Layout();
 		m_pLayout->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
@@ -157,7 +157,7 @@ namespace Widgets
 			if (jj != columnCount - 1)
 			{
 				Split* pSplit = new Split(true);
-				pSplit->SetSizeStyle(HSIZE_DEFAULT, VSIZE_STRETCH);
+				pSplit->SetSizeStyle(HSIZE_DEFAULT, FILL);
 				pSplit->SetWidth(4);
 				pSplit->SetBackgroundColor(Color(61, 61, 61));
 				pSplit->OnDrag([this, pLabel, jj](const Core::Int2& mousePosition) { HeaderSplit_OnDrag(mousePosition, pLabel, jj);	});
