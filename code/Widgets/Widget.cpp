@@ -108,7 +108,7 @@ namespace Widgets
 				m_size.x = maxSize;
 			}
 		}
-		if (m_layout.m_heightStyle & VSIZE_FIT)
+		if (m_layout.m_heightStyle & CONTENT)
 		{
 			if (m_children.empty())
 			{
@@ -403,8 +403,8 @@ namespace Widgets
 
 		if (style & SIZE_STYLE::VSIZE_DEFAULT)
 			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_DEFAULT;
-		else if (style & SIZE_STYLE::VSIZE_FIT)
-			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_FIT;
+		else if (style & SIZE_STYLE::CONTENT)
+			m_layout.m_heightStyle = SIZE_STYLE::CONTENT;
 		else if (style & SIZE_STYLE::VSIZE_STRETCH)
 			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_STRETCH;
 		else 

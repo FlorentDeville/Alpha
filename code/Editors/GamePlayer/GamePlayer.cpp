@@ -43,7 +43,7 @@ namespace Editors
 	{
 		CreateDefaultWidgets(param.m_pParent, "Game");
 	
-		Widgets::Layout* pMenu = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
+		Widgets::Layout* pMenu = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
 		m_pInternalLayout->AddWidget(pMenu);
 
 		Widgets::Button* pPlayButton = new Widgets::Button("Play");

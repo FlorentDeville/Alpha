@@ -231,7 +231,7 @@ namespace Widgets
 
 			m_size.x = maxSize;
 		}
-		if (m_layout.m_heightStyle & VSIZE_FIT)
+		if (m_layout.m_heightStyle & CONTENT)
 		{
 			int maxSize = 0;
 			for (const Widget* pChild : m_children)

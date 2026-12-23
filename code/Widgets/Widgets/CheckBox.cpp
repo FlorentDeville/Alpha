@@ -31,7 +31,7 @@ namespace Widgets
 		AddWidget(m_pContainer);
 
 		m_pLabel = new Label(text);
-		m_pLabel->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::VSIZE_FIT);
+		m_pLabel->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
 		m_pLabel->SetX(15);
 		m_pLabel->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
 		AddWidget(m_pLabel);

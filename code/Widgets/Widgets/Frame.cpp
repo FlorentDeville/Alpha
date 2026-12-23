@@ -26,7 +26,7 @@ namespace Widgets
 		Container::AddWidget(m_pInternalLayout);
 
 		m_pTitleLayout = new Layout();
-		m_pTitleLayout->SetSizeStyle(HSIZE_STRETCH, VSIZE_FIT);
+		m_pTitleLayout->SetSizeStyle(HSIZE_STRETCH, CONTENT);
 		m_pTitleLayout->SetDirection(Layout::Horizontal);
 		m_pInternalLayout->AddWidget(m_pTitleLayout);
 
@@ -38,7 +38,7 @@ namespace Widgets
 		m_pTitleLayout->AddWidget(new Container(5, 0));
 
 		m_pTitleLabel = new Label(title);
-		m_pTitleLabel->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::VSIZE_FIT);
+		m_pTitleLabel->SetSizeStyle(SIZE_STYLE::CONTENT, SIZE_STYLE::CONTENT);
 		m_pTitleLayout->AddWidget(m_pTitleLabel);
 
 		Layout* pIconLayout = new Layout();

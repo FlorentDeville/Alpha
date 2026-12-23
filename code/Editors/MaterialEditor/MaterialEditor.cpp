@@ -283,7 +283,7 @@ namespace Editors
 		
 		//horizontal layout for buttons
 		Widgets::Layout* pButtonLayout = new Widgets::Layout(0, 20, 0, 0);
-		pButtonLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
+		pButtonLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::CONTENT);
 		pButtonLayout->SetDirection(Widgets::Layout::Direction::Horizontal);
 		pRightPanelLayout->AddWidget(pButtonLayout);
 

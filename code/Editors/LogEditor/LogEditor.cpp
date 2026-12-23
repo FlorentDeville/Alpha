@@ -42,7 +42,7 @@ namespace Editors
 
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+		m_pInternalLayout->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pScrollContainer->AddWidget(m_pInternalLayout);
 
 		Core::LogModule& logModule = Core::LogModule::Get();

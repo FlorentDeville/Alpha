@@ -55,7 +55,7 @@ namespace Editors
 		if (m_enableAddElementButton)
 		{
 			Widgets::Label* pLabel = new Widgets::Label("+");
-			pLabel->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+			pLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 			pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 			Widgets::Button* pAddElementButton = new Widgets::Button(10, 20, 0, 0);

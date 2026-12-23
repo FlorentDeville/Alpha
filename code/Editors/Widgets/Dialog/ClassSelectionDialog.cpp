@@ -150,7 +150,7 @@ namespace Editors
 		AddWidget(pLayout);
 
 		//ok/cancel button
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, (Widgets::SIZE_STYLE)(Widgets::HSIZE_STRETCH | Widgets::VSIZE_FIT));
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, (Widgets::SIZE_STYLE)(Widgets::HSIZE_STRETCH | Widgets::CONTENT));
 		pLayout->AddWidget(pButtonLayout);
 
 		const int BUTTON_HEIGHT = 40;

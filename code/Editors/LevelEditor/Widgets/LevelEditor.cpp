@@ -391,7 +391,7 @@ namespace Editors
 
 		Widgets::Button* pOkButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, "OK");
-		pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+		pOkLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pOkLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
 		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
@@ -406,7 +406,7 @@ namespace Editors
 
 		Widgets::Button* pCancelButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "CANCEL");
-		pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+		pCancelLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pCancelLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
 		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
@@ -830,18 +830,18 @@ namespace Editors
 		pNewWindow->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
-		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
+		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
 		pVLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pVLayout->SetSpace(Core::Int2(0, 5));
 		pNewWindow->AddWidget(pVLayout);
 
-		Widgets::Layout* pViewportMenuLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
+		Widgets::Layout* pViewportMenuLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
 		pViewportMenuLayout->SetSpace(Core::Int2(3, 0));
 		pVLayout->AddWidget(pViewportMenuLayout);
 
 		const int SNAP_TEXTBOX_WIDTH = 40;
 		Widgets::Label* pSnapLabel = new Widgets::Label("Snap: T");
-		pSnapLabel->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+		pSnapLabel->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pViewportMenuLayout->AddWidget(pSnapLabel);
 
 		Widgets::TextBox* pSnapT = new Widgets::TextBox();
@@ -850,7 +850,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapT);
 
 		Widgets::Label* pSnapLabelR = new Widgets::Label("R");
-		pSnapLabelR->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+		pSnapLabelR->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pViewportMenuLayout->AddWidget(pSnapLabelR);
 		Widgets::TextBox* pSnapR = new Widgets::TextBox();
 		pSnapR->SetWidth(SNAP_TEXTBOX_WIDTH);
@@ -858,7 +858,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapR);
 
 		Widgets::Label* pSnapLabelS = new Widgets::Label("S");
-		pSnapLabelS->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_FIT);
+		pSnapLabelS->SetSizeStyle(Widgets::CONTENT, Widgets::CONTENT);
 		pViewportMenuLayout->AddWidget(pSnapLabelS);
 		Widgets::TextBox* pSnapS = new Widgets::TextBox();
 		pSnapS->SetWidth(SNAP_TEXTBOX_WIDTH);
@@ -904,7 +904,7 @@ namespace Editors
 				});
 		}
 
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::CONTENT);
 		pVLayout->AddWidget(pButtonLayout);
 
 		Widgets::Button* pOk = new Widgets::Button("Close", WINDOW_WIDTH - 2, OK_CANCEL_HEIGHT);

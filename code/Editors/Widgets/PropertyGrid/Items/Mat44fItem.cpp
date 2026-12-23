@@ -29,14 +29,14 @@ namespace Editors
 	{
 		Widgets::Layout* pLayout = new Widgets::Layout();
 		pLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		pLayout->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_FIT);
+		pLayout->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::CONTENT);
 		pLayout->GetDefaultStyle().SetBorderSize(1);
 		pLayout->GetDefaultStyle().SetBorderColor(Widgets::Color(255, 0, 0, 255));
 		pLayout->GetDefaultStyle().ShowBorder(true);
 
 		for (int row = 0; row < 4; ++row)
 		{
-			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::CONTENT, Widgets::VSIZE_FIT);
+			Widgets::Layout* pRowLayout = new Widgets::Layout(Widgets::Layout::Direction::Horizontal, Widgets::CONTENT, Widgets::CONTENT);
 			pLayout->AddWidget(pRowLayout);
 			for (int column = 0; column < 4; ++column)
 			{
