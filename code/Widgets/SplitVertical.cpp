@@ -20,7 +20,7 @@ namespace Widgets
 		, m_resizePolicy(KeepRatio)
 	{
 		m_pLayout = new Layout(0, 0, 0, 0);
-		m_pLayout->SetSizeStyle(HSIZE_STRETCH | VSIZE_STRETCH);
+		m_pLayout->SetSizeStyle(HSIZE_STRETCH, VSIZE_STRETCH);
 		m_pLayout->SetDirection(Layout::Direction::Horizontal);
 		Widget::AddWidget(m_pLayout);
 
@@ -35,7 +35,7 @@ namespace Widgets
 		m_pLayout->AddWidget(m_pSplit);
 
 		m_pRightContainer = new Container(200, 0);
-		m_pRightContainer->SetSizeStyle(VSIZE_STRETCH | HSIZE_STRETCH);
+		m_pRightContainer->SetSizeStyle(HSIZE_STRETCH, VSIZE_STRETCH);
 		m_pLayout->AddWidget(m_pRightContainer);
 	}
 
