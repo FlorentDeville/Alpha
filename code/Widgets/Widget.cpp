@@ -34,8 +34,8 @@ namespace Widgets
 		, m_visibleRect()
 		, m_isVisibleRectDirty(false)
 	{
-		m_layout.m_widthStyle = FIXED;
-		m_layout.m_heightStyle = FIXED;
+		m_layout.m_widthPolicy = FIXED;
+		m_layout.m_heightPolicy = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
 		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
 		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
@@ -73,9 +73,9 @@ namespace Widgets
 
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
 	{
-		if (m_layout.m_widthStyle == FILL)
+		if (m_layout.m_widthPolicy == FILL)
 			m_size.x = parentSize.x - m_locPos.x;
-		if (m_layout.m_heightStyle == FILL)
+		if (m_layout.m_heightPolicy == FILL)
 			m_size.y = parentSize.y - m_locPos.y;
 
 		//crop the size to the parent if the style is default
@@ -87,7 +87,7 @@ namespace Widgets
 
 	void Widget::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_widthStyle == CONTENT)
+		if (m_layout.m_widthPolicy == CONTENT)
 		{
 			if (m_children.empty())
 			{
@@ -108,7 +108,7 @@ namespace Widgets
 				m_size.x = maxSize;
 			}
 		}
-		if (m_layout.m_heightStyle == CONTENT)
+		if (m_layout.m_heightPolicy == CONTENT)
 		{
 			if (m_children.empty())
 			{
@@ -392,8 +392,13 @@ namespace Widgets
 
 	void Widget::SetSizePolicy(SizePolicy width, SizePolicy height)
 	{
-		m_layout.m_widthStyle = width;
-		m_layout.m_heightStyle = height;
+		m_layout.m_widthPolicy = width;
+		m_layout.m_heightPolicy = height;
+	}
+
+	void Widget::SetSizePolicy(SizePolicy policy)
+	{
+		SetSizePolicy(policy, policy);
 	}
 
 	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)

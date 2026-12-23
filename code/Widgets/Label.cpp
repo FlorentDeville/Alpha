@@ -96,8 +96,8 @@ namespace Widgets
 
 	void Label::ReComputeSize(const Core::UInt2& parentSize)
 	{
-		bool anyNotFit = ((m_layout.m_widthStyle & CONTENT) == 0) && ((m_layout.m_heightStyle & CONTENT) == 0);
-		bool anyFit = (m_layout.m_widthStyle & CONTENT) || (m_layout.m_heightStyle & CONTENT);
+		bool anyNotFit = ((m_layout.m_widthPolicy & CONTENT) == 0) && ((m_layout.m_heightPolicy & CONTENT) == 0);
+		bool anyFit = (m_layout.m_widthPolicy & CONTENT) || (m_layout.m_heightPolicy & CONTENT);
 
 		if (anyNotFit)
 		{
@@ -112,12 +112,12 @@ namespace Widgets
 			DirectX::XMUINT2 textSize;
 			pFont->ComputeRect(m_text, textSize);
 
-			if ((m_layout.m_widthStyle & CONTENT) != 0)
+			if ((m_layout.m_widthPolicy & CONTENT) != 0)
 			{
 				m_size.x = textSize.x;
 			}
 
-			if ((m_layout.m_heightStyle & CONTENT) != 0)
+			if ((m_layout.m_heightPolicy & CONTENT) != 0)
 			{
 				m_size.y = textSize.y;
 			}
