@@ -34,7 +34,8 @@ namespace Widgets
 		, m_visibleRect()
 		, m_isVisibleRectDirty(false)
 	{
-		m_layout.m_sizeStyle = HSIZE_DEFAULT | VSIZE_DEFAULT;
+		m_layout.m_widthStyle = HSIZE_DEFAULT;
+		m_layout.m_heightStyle = VSIZE_DEFAULT;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
 		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
 		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
@@ -72,9 +73,9 @@ namespace Widgets
 
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
 	{
-		if ((m_layout.m_sizeStyle & HSIZE_STRETCH) != 0)
+		if ((m_layout.m_widthStyle & HSIZE_STRETCH) != 0)
 			m_size.x = parentSize.x - m_locPos.x;
-		if ((m_layout.m_sizeStyle & VSIZE_STRETCH) != 0)
+		if ((m_layout.m_heightStyle & VSIZE_STRETCH) != 0)
 			m_size.y = parentSize.y - m_locPos.y;
 
 		//crop the size to the parent if the style is default
@@ -86,7 +87,7 @@ namespace Widgets
 
 	void Widget::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_sizeStyle & HSIZE_FIT)
+		if (m_layout.m_widthStyle & HSIZE_FIT)
 		{
 			if (m_children.empty())
 			{
@@ -107,7 +108,7 @@ namespace Widgets
 				m_size.x = maxSize;
 			}
 		}
-		if (m_layout.m_sizeStyle & VSIZE_FIT)
+		if (m_layout.m_heightStyle & VSIZE_FIT)
 		{
 			if (m_children.empty())
 			{
@@ -389,9 +390,25 @@ namespace Widgets
 		m_backgroundColor = color;
 	}
 
-	void Widget::SetSizeStyle(SIZE_STYLE sizeStyle)
+	void Widget::SetSizeStyle(SIZE_STYLE style)
 	{
-		m_layout.m_sizeStyle = sizeStyle;
+		if (style & SIZE_STYLE::HSIZE_DEFAULT)
+			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
+		else if (style & SIZE_STYLE::HSIZE_FIT)
+			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_FIT;
+		else if (style & SIZE_STYLE::HSIZE_STRETCH)
+			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_STRETCH;
+		else 
+			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
+
+		if (style & SIZE_STYLE::VSIZE_DEFAULT)
+			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_DEFAULT;
+		else if (style & SIZE_STYLE::VSIZE_FIT)
+			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_FIT;
+		else if (style & SIZE_STYLE::VSIZE_STRETCH)
+			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_STRETCH;
+		else 
+			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_DEFAULT;
 	}
 
 	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)

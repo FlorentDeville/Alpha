@@ -117,7 +117,7 @@ namespace Widgets
 		void SetFocus();
 
 		void SetBackgroundColor(const Color& color);
-		void SetSizeStyle(SIZE_STYLE sizeStyle);
+		void SetSizeStyle(SIZE_STYLE style);
 		void SetPositionStyle(HPOSITION_STYLE hStyle, VPOSITION_STYLE vStyle);
 
 		void SetName(const std::string& name);
@@ -174,7 +174,8 @@ namespace Widgets
 		class LayoutData
 		{
 		public:
-			SIZE_STYLE m_sizeStyle;
+			SIZE_STYLE m_widthStyle;
+			SIZE_STYLE m_heightStyle;
 			HPOSITION_STYLE m_hPositionStyle;
 			VPOSITION_STYLE m_vPositionStyle;
 			Core::UInt2 m_defaultSize; // size provided by the client and used when style is default

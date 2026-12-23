@@ -95,13 +95,13 @@ namespace Widgets
 
 	void MenuBar::ReComputeSize_PostChildren()
 	{
-		if (m_layout.m_sizeStyle & HSIZE_FIT)
+		if (m_layout.m_widthStyle & HSIZE_FIT)
 		{
 			int max = m_pLayout->GetWidth() + m_pLayout->GetX();
 			m_size.x = max;
 		}
 
-		if (m_layout.m_sizeStyle & VSIZE_FIT)
+		if (m_layout.m_heightStyle & VSIZE_FIT)
 		{
 			int max = m_pLayout->GetHeight() + m_pLayout->GetY();
 			m_size.y = max;
