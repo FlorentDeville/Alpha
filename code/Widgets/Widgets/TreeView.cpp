@@ -329,7 +329,7 @@ namespace Widgets
 			std::string data = "  " + m_pModel->GetHeaderData(jj);
 
 			Label* pLabel = new Label(data);
-			pLabel->SetSizeStyle(SIZE_STYLE::HSIZE_DEFAULT, SIZE_STYLE::VSIZE_DEFAULT);
+			pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::VSIZE_DEFAULT);
 
 			if (m_columnWidth.IsValidIndex(jj))
 				pLabel->SetSize(Core::UInt2(m_columnWidth[jj], m_cellDefaultSize.y));
@@ -341,7 +341,7 @@ namespace Widgets
 			if (jj != columnCount - 1)
 			{
 				Split* pSplit = new Split(true);
-				pSplit->SetSizeStyle(HSIZE_DEFAULT, FILL);
+				pSplit->SetSizeStyle(FIXED, FILL);
 				pSplit->SetWidth(4);
 				pSplit->SetBackgroundColor(Color(61, 61, 61));
 				pSplit->OnDrag([this, pLabel, jj](const Core::Int2& mousePosition) { HeaderSplit_OnDrag(mousePosition, pLabel, jj);	});
@@ -737,7 +737,7 @@ namespace Widgets
 				pContainer = pExpandLayout;
 			}
 
-			pContainer->SetSizeStyle(SIZE_STYLE::HSIZE_DEFAULT, SIZE_STYLE::VSIZE_DEFAULT);
+			pContainer->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::VSIZE_DEFAULT);
 			Core::UInt2 cellSize(m_columnWidth[jj], m_cellDefaultSize.y);
 			pContainer->SetSize(cellSize);
 			

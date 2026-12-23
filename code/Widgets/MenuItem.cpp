@@ -45,7 +45,7 @@ namespace Widgets
 
 		{
 			m_pLabel = new Label(name);
-			m_pLabel->SetSizeStyle(SIZE_STYLE::HSIZE_DEFAULT, SIZE_STYLE::VSIZE_DEFAULT);
+			m_pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::VSIZE_DEFAULT);
 			m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 			Core::UInt2 size = m_pLabel->GetSize();
 			size.x = LABEL_WIDTH;
@@ -59,7 +59,7 @@ namespace Widgets
 
 		{
 			m_pShortcutLabel = new Label();
-			m_pShortcutLabel->SetSizeStyle(SIZE_STYLE::HSIZE_DEFAULT, SIZE_STYLE::CONTENT);
+			m_pShortcutLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::CONTENT);
 			m_pShortcutLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 			Core::UInt2 size = m_pShortcutLabel->GetSize();
 			size.x = SHORTCUT_WIDTH;

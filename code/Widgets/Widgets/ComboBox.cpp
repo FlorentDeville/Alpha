@@ -46,7 +46,7 @@ namespace Widgets
 
 		m_pOptionsContainer = new Container();
 		m_pOptionsContainer->Disable();
-		m_pOptionsContainer->SetSizeStyle(HSIZE_DEFAULT, CONTENT);
+		m_pOptionsContainer->SetSizeStyle(FIXED, CONTENT);
 		m_pOptionsContainer->GetDefaultStyle().SetBorderSize(1);
 		m_pOptionsContainer->GetDefaultStyle().ShowBorder(true);
 		m_pOptionsContainer->GetDefaultStyle().SetBackgroundColor(Widgets::Color(46, 46, 46));

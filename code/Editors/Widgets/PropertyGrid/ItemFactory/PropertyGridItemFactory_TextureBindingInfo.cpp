@@ -54,7 +54,7 @@ namespace Editors
 		UpdateTextbox(pBindingInfo, pTextbox);
 
 		Widgets::Button* pButton = new Widgets::Button(30, 20, 0, 0);
-		pButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
+		pButton->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
 		pButton->AddWidget(pLabel);
 		pButton->OnClick([pBindingInfo, pTextbox]() { OpenDialogBox(pBindingInfo, pTextbox); });
 

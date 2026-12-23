@@ -34,7 +34,7 @@ namespace Widgets
 		, m_visibleRect()
 		, m_isVisibleRectDirty(false)
 	{
-		m_layout.m_widthStyle = HSIZE_DEFAULT;
+		m_layout.m_widthStyle = FIXED;
 		m_layout.m_heightStyle = VSIZE_DEFAULT;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
 		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
@@ -79,7 +79,7 @@ namespace Widgets
 			m_size.y = parentSize.y - m_locPos.y;
 
 		//crop the size to the parent if the style is default
-		//if ((m_layout.m_sizeStyle & HSIZE_DEFAULT) != 0 && m_defaultSize.x > parentSize.x - m_locPos.x)
+		//if ((m_layout.m_sizeStyle & FIXED) != 0 && m_defaultSize.x > parentSize.x - m_locPos.x)
 		//	m_size.x = parentSize.x - m_locPos.x;
 		//if ((m_layout.m_sizeStyle & FILL) != 0 && m_defaultSize.y > parentSize.y - m_locPos.y)
 		//	m_size.y = parentSize.y - m_locPos.y;

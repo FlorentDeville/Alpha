@@ -14,7 +14,7 @@ namespace Widgets
 	// FIT		: take the size of its content.
 	enum SIZE_STYLE
 	{
-		HSIZE_DEFAULT	= 1 << 0,
+		FIXED	= 1 << 0,
 		VSIZE_DEFAULT	= 1 << 1,
 
 		FILL	= 1 << 2,
