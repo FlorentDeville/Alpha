@@ -24,7 +24,7 @@ namespace Widgets
 		, m_readOnly(false)
 	{
 		SetSize(Core::UInt2(100, 22));
-		SetSizeStyle(HSIZE_STRETCH | VSIZE_DEFAULT);
+		SetSizeStyle(HSIZE_STRETCH, VSIZE_DEFAULT);
 		
 		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_STRETCH);
 		AddWidget(pLayout);
@@ -46,7 +46,7 @@ namespace Widgets
 
 		m_pOptionsContainer = new Container();
 		m_pOptionsContainer->Disable();
-		m_pOptionsContainer->SetSizeStyle(HSIZE_DEFAULT | VSIZE_FIT);
+		m_pOptionsContainer->SetSizeStyle(HSIZE_DEFAULT, VSIZE_FIT);
 		m_pOptionsContainer->GetDefaultStyle().SetBorderSize(1);
 		m_pOptionsContainer->GetDefaultStyle().ShowBorder(true);
 		m_pOptionsContainer->GetDefaultStyle().SetBackgroundColor(Widgets::Color(46, 46, 46));

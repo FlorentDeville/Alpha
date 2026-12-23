@@ -318,7 +318,7 @@ namespace Widgets
 	void TreeView::CreateHeader()
 	{
 		Layout* pHeaderLayout = new Layout();
-		pHeaderLayout->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH | SIZE_STYLE::VSIZE_FIT);
+		pHeaderLayout->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_FIT);
 		pHeaderLayout->SetDirection(Layout::Horizontal);
 		pHeaderLayout->GetDefaultStyle().SetBackgroundColor(m_headerBackgroundColor);
 		pHeaderLayout->GetHoverStyle().SetBackgroundColor(m_headerBackgroundColor);

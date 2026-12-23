@@ -137,7 +137,7 @@ namespace Widgets
 	void TableView::CreateHeader()
 	{
 		Layout* pHeaderLayout = new Layout();
-		pHeaderLayout->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH | SIZE_STYLE::VSIZE_FIT);
+		pHeaderLayout->SetSizeStyle(SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::VSIZE_FIT);
 		pHeaderLayout->SetDirection(Layout::Horizontal);
 		pHeaderLayout->GetDefaultStyle().SetBackgroundColor(m_headerBackgroundColor);
 		pHeaderLayout->GetHoverStyle().SetBackgroundColor(m_headerBackgroundColor);
@@ -330,7 +330,7 @@ namespace Widgets
 	{
 		Layout* pRowLayout = new Layout();
 		pRowLayout->SetSpace(Core::Int2(5, 0));
-		pRowLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT | SIZE_STYLE::VSIZE_FIT);
+		pRowLayout->SetSizeStyle(SIZE_STYLE::HSIZE_FIT, SIZE_STYLE::VSIZE_FIT);
 		pRowLayout->SetDirection(Layout::Horizontal);
 		pRowLayout->GetHoverStyle().SetBackgroundColor(m_hoverBackgroundColor);
 		pRowLayout->OnMouseDown([this, pRowLayout](const Widgets::MouseEvent& ev) { OnMouseDown_ItemLayout(ev, pRowLayout); });

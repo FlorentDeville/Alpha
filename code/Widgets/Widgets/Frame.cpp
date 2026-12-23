@@ -26,7 +26,7 @@ namespace Widgets
 		Container::AddWidget(m_pInternalLayout);
 
 		m_pTitleLayout = new Layout();
-		m_pTitleLayout->SetSizeStyle(HSIZE_STRETCH | VSIZE_FIT);
+		m_pTitleLayout->SetSizeStyle(HSIZE_STRETCH, VSIZE_FIT);
 		m_pTitleLayout->SetDirection(Layout::Horizontal);
 		m_pInternalLayout->AddWidget(m_pTitleLayout);
 
