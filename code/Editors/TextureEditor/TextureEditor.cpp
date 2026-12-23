@@ -164,7 +164,7 @@ namespace Editors
 		}
 
 		Widgets::SplitVertical* pVerticalSplit = new Widgets::SplitVertical();
-		pVerticalSplit->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_STRETCH);
+		pVerticalSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pVerticalSplit->SetLeftPanelWidth(500);
 
 		m_pInternalLayout->AddWidget(pVerticalSplit);

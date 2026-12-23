@@ -373,7 +373,7 @@ namespace Editors
 		//text box for the name of the entity
 		Widgets::TextBox* pNameTextBox = new Widgets::TextBox();
 		pNameTextBox->SetSize(Core::UInt2(0, 20));
-		pNameTextBox->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_DEFAULT);
+		pNameTextBox->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_DEFAULT);
 
 		pNameTextBox->OnValidate([this, callback](const std::string& value) -> bool
 			{
@@ -394,7 +394,7 @@ namespace Editors
 		pOkLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pOkLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
-		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT | Widgets::VSIZE_STRETCH);
+		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
 		pOkButton->OnClick([this, pNameTextBox, callback]() -> bool
 			{
 				const std::string& text = pNameTextBox->GetText();
@@ -409,7 +409,7 @@ namespace Editors
 		pCancelLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pCancelLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
-		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT | Widgets::VSIZE_STRETCH);
+		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
 		pCancelButton->OnClick([]() -> bool { Widgets::WidgetMgr::Get().CloseModalWindow(); return true; });
 		pHLayout->AddWidget(pCancelButton);
 

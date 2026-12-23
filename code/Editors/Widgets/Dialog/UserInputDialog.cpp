@@ -33,7 +33,7 @@ namespace Editors
 		m_pTextBox = new Widgets::TextBox();
 		m_pTextBox->SetText(defaultValue);
 		m_pTextBox->SetSize(Core::UInt2(0, 20));
-		m_pTextBox->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_DEFAULT);
+		m_pTextBox->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_DEFAULT);
 		m_pTextBox->OnValidate([this](const std::string& text) { OnOk(); });
 		m_pTextBox->OnEscape([this]() { OnCancel(); });
 		pVLayout->AddWidget(m_pTextBox);
@@ -49,7 +49,7 @@ namespace Editors
 		pOkLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
-		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT | Widgets::VSIZE_STRETCH);
+		pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
 		pOkButton->OnClick([this]() { OnOk(); });
 
 		pHLayout->AddWidget(pOkButton);
@@ -59,7 +59,7 @@ namespace Editors
 		pCancelLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 		pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
-		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT | Widgets::VSIZE_STRETCH);
+		pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_STRETCH);
 		pCancelButton->OnClick([this]() { OnCancel(); });
 		pHLayout->AddWidget(pCancelButton);
 	}

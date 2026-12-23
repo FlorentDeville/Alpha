@@ -60,7 +60,7 @@ namespace Editors
 
 			Widgets::Button* pAddElementButton = new Widgets::Button(10, 20, 0, 0);
 			pAddElementButton->AddWidget(pLabel);
-			pAddElementButton->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_DEFAULT);
+			pAddElementButton->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_DEFAULT);
 			pAddElementButton->OnClick([this]() { OnClick_AddArrayElement(); });
 
 			m_pEditingWidget = pAddElementButton;

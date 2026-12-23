@@ -38,7 +38,7 @@ namespace Editors
 		Widgets::Color currentColor(pValue->GetRed(), pValue->GetGreen(), pValue->GetBlue(), 1.f);
 
 		Widgets::Layout* pLayout = new Widgets::Layout();
-		pLayout->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_FIT);
+		pLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 		pLayout->SetDirection(Widgets::Layout::Horizontal);
 		pLayout->SetSpace(Core::Int2(SPACE, 0));
 		pLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0.f, 0.f, 0.f, 0.f));

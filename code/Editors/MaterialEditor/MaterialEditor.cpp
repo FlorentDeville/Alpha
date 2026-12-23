@@ -240,7 +240,7 @@ namespace Editors
 
 		//create the split
 		Widgets::SplitVertical* pSplit = new Widgets::SplitVertical();
-		pSplit->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_STRETCH);
+		pSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pSplit->SetLeftPanelWidth(500);
 
 		m_pInternalLayout->AddWidget(pSplit);
@@ -255,7 +255,7 @@ namespace Editors
 
 		//create the horizontal split between the viewport and the property grid
 		Widgets::SplitHorizontal* pHSplit = new Widgets::SplitHorizontal();
-		pHSplit->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_STRETCH);
+		pHSplit->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pHSplit->SetTopPanelHeight(500);
 		pSplit->AddRightPanel(pHSplit);
 
@@ -266,7 +266,7 @@ namespace Editors
 			m_aspectRatio = WIDTH / static_cast<float>(HEIGHT);
 
 			m_pViewport = new Widgets::Viewport(WIDTH, HEIGHT);
-			m_pViewport->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_STRETCH);
+			m_pViewport->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 			m_pViewport->OnRender([this]() { Viewport_OnRender(); });
 			m_pViewport->OnUpdate([this](uint64_t dt) { Viewport_OnUpdate(dt); });
 			pHSplit->AddTopPanel(m_pViewport);
@@ -277,13 +277,13 @@ namespace Editors
 
 		//right panel : add option layout
 		Widgets::Layout* pRightPanelLayout = new Widgets::Layout(0, 0, 0, 0);
-		pRightPanelLayout->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_STRETCH);
+		pRightPanelLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_STRETCH);
 		pRightPanelLayout->SetDirection(Widgets::Layout::Direction::Vertical);
 		pHSplit->AddBottomPanel(pRightPanelLayout);
 		
 		//horizontal layout for buttons
 		Widgets::Layout* pButtonLayout = new Widgets::Layout(0, 20, 0, 0);
-		pButtonLayout->SetSizeStyle(Widgets::HSIZE_STRETCH | Widgets::VSIZE_FIT);
+		pButtonLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 		pButtonLayout->SetDirection(Widgets::Layout::Direction::Horizontal);
 		pRightPanelLayout->AddWidget(pButtonLayout);
 
