@@ -329,7 +329,7 @@ namespace Widgets
 			std::string data = "  " + m_pModel->GetHeaderData(jj);
 
 			Label* pLabel = new Label(data);
-			pLabel->SetSizeStyle(DEFAULT);
+			pLabel->SetSizeStyle(SIZE_STYLE::HSIZE_DEFAULT, SIZE_STYLE::VSIZE_DEFAULT);
 
 			if (m_columnWidth.IsValidIndex(jj))
 				pLabel->SetSize(Core::UInt2(m_columnWidth[jj], m_cellDefaultSize.y));
@@ -737,7 +737,7 @@ namespace Widgets
 				pContainer = pExpandLayout;
 			}
 
-			pContainer->SetSizeStyle(DEFAULT);
+			pContainer->SetSizeStyle(SIZE_STYLE::HSIZE_DEFAULT, SIZE_STYLE::VSIZE_DEFAULT);
 			Core::UInt2 cellSize(m_columnWidth[jj], m_cellDefaultSize.y);
 			pContainer->SetSize(cellSize);
 			

@@ -28,7 +28,7 @@ namespace Editors
 		const int LABEL_WIDTH = WINDOW_WIDTH;
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		SetSizeStyle(Widgets::DEFAULT);
+		SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//create layout
@@ -41,7 +41,7 @@ namespace Editors
 
 		//create label
 		Widgets::Label* pLabel = new Widgets::Label(text);
-		pLabel->SetSizeStyle(Widgets::DEFAULT);
+		pLabel->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		pContainer->AddWidget(pLabel);
 

@@ -26,7 +26,7 @@ namespace Editors
 		int TABLE_HEIGHT = WINDOW_HEIGHT - OK_CANCEL_HEIGHT;
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		SetSizeStyle(Widgets::DEFAULT);
+		SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
@@ -48,7 +48,7 @@ namespace Editors
 			pOkLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 			pOkButton->AddWidget(pOkLabel);
-			pOkButton->SetSizeStyle(Widgets::DEFAULT);
+			pOkButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 			pOkButton->OnClick([this]() { OnOk(); });
 
 			pHLayout->AddWidget(pOkButton);
@@ -58,7 +58,7 @@ namespace Editors
 			pCancelLabel->SetSizeStyle(Widgets::HSIZE_FIT, Widgets::VSIZE_FIT);
 			pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
 			pCancelButton->AddWidget(pCancelLabel);
-			pCancelButton->SetSizeStyle(Widgets::DEFAULT);
+			pCancelButton->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 			pCancelButton->OnClick([this]() { OnCancel(); });
 			pHLayout->AddWidget(pCancelButton);
 		}

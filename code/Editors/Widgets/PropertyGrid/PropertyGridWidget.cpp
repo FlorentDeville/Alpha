@@ -67,7 +67,7 @@ namespace Editors
 				nameColumnWidth -= containerWidth;
 			}
 
-			pNameWidget->SetSizeStyle(Widgets::DEFAULT);
+			pNameWidget->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 			pNameWidget->SetSize(Core::UInt2(nameColumnWidth, m_rowHeight));
 
 			pPropertyLayout->AddWidget(pNameWidget);

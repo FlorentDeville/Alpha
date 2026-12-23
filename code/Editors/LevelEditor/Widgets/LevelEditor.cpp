@@ -361,7 +361,7 @@ namespace Editors
 		//show a modal window to enter the entity name
 		Widgets::ModalWindow* pWindow = new Widgets::ModalWindow("Entity Name");
 		pWindow->SetSize(Core::UInt2(500, 70));
-		pWindow->SetSizeStyle(Widgets::DEFAULT);
+		pWindow->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
@@ -827,7 +827,7 @@ namespace Editors
 		const int OK_CANCEL_HEIGHT = 30;
 
 		pNewWindow->SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		pNewWindow->SetSizeStyle(Widgets::DEFAULT);
+		pNewWindow->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
@@ -845,7 +845,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapLabel);
 
 		Widgets::TextBox* pSnapT = new Widgets::TextBox();
-		pSnapT->SetSizeStyle(Widgets::DEFAULT);
+		pSnapT->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pSnapT->SetWidth(SNAP_TEXTBOX_WIDTH);
 		pViewportMenuLayout->AddWidget(pSnapT);
 
@@ -854,7 +854,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapLabelR);
 		Widgets::TextBox* pSnapR = new Widgets::TextBox();
 		pSnapR->SetWidth(SNAP_TEXTBOX_WIDTH);
-		pSnapR->SetSizeStyle(Widgets::DEFAULT);
+		pSnapR->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pViewportMenuLayout->AddWidget(pSnapR);
 
 		Widgets::Label* pSnapLabelS = new Widgets::Label("S");
@@ -862,7 +862,7 @@ namespace Editors
 		pViewportMenuLayout->AddWidget(pSnapLabelS);
 		Widgets::TextBox* pSnapS = new Widgets::TextBox();
 		pSnapS->SetWidth(SNAP_TEXTBOX_WIDTH);
-		pSnapS->SetSizeStyle(Widgets::DEFAULT);
+		pSnapS->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 		pViewportMenuLayout->AddWidget(pSnapS);
 
 		{

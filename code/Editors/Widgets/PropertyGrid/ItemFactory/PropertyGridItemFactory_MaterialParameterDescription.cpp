@@ -92,7 +92,7 @@ namespace Editors
 
 			Widgets::Container* pColorWidget = new Widgets::Container(20, 20);
 			pColorWidget->GetDefaultStyle().SetBackgroundColor(currentColor);
-			pColorWidget->SetSizeStyle(Widgets::SIZE_STYLE::DEFAULT);
+			pColorWidget->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 			pLayout->AddWidget(pColorWidget);
 
 			pRedChannel->OnValidate([this, pField, pObj, index, pColorWidget, pFloat](const float value)
@@ -175,7 +175,7 @@ namespace Editors
 	{
 		Widgets::TextBox* pWidget = new Widgets::TextBox();
 		pWidget->SetSize(Core::UInt2(TEXT_BOX_WIDTH, 20));
-		pWidget->SetSizeStyle(Widgets::SIZE_STYLE::DEFAULT);
+		pWidget->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 
 		const int BUFFER_SIZE = 32;
 		char buffer[BUFFER_SIZE] = { '\0' };

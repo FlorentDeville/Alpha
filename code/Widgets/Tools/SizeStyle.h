@@ -21,9 +21,7 @@ namespace Widgets
 		VSIZE_STRETCH	= 1 << 3,
 
 		HSIZE_FIT		= 1 << 4,
-		VSIZE_FIT		= 1 << 5,
-
-		DEFAULT = HSIZE_DEFAULT | VSIZE_DEFAULT
+		VSIZE_FIT		= 1 << 5
 	};
 
 	inline SIZE_STYLE operator|(SIZE_STYLE a, SIZE_STYLE b)

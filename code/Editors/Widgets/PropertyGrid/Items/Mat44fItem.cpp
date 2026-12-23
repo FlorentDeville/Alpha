@@ -41,7 +41,7 @@ namespace Editors
 			for (int column = 0; column < 4; ++column)
 			{
 				m_pTextbox[row][column] = new Widgets::TextBox();
-				m_pTextbox[row][column]->SetSizeStyle(Widgets::DEFAULT);
+				m_pTextbox[row][column]->SetSizeStyle(Widgets::HSIZE_DEFAULT, Widgets::VSIZE_DEFAULT);
 				m_pTextbox[row][column]->SetReadOnly(m_pField->IsReadOnly());
 				m_pTextbox[row][column]->SetWidth(40);
 				m_pTextbox[row][column]->OnValidate([row, column, this](const std::string& value)
