@@ -25,11 +25,11 @@ namespace Widgets
 		Widget::AddWidget(m_pLayout);
 
 		m_pLeftContainer = new Container(200, 0);
-		m_pLeftContainer->SetSizeStyle(VSIZE_STRETCH);
+		m_pLeftContainer->SetSizeStyle(HSIZE_DEFAULT, VSIZE_STRETCH);
 		m_pLayout->AddWidget(m_pLeftContainer);
 
 		m_pSplit = new Split(true);
-		m_pSplit->SetSizeStyle(VSIZE_STRETCH);
+		m_pSplit->SetSizeStyle(HSIZE_DEFAULT, VSIZE_STRETCH);
 		m_pSplit->OnDrag([this](const Core::Int2& mousePosition) { Split_OnDrag(mousePosition); });
 
 		m_pLayout->AddWidget(m_pSplit);

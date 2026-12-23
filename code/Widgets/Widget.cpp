@@ -390,27 +390,6 @@ namespace Widgets
 		m_backgroundColor = color;
 	}
 
-	void Widget::SetSizeStyle(SIZE_STYLE style)
-	{
-		if (style & SIZE_STYLE::HSIZE_DEFAULT)
-			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
-		else if (style & SIZE_STYLE::CONTENT)
-			m_layout.m_widthStyle = SIZE_STYLE::CONTENT;
-		else if (style & SIZE_STYLE::FILL)
-			m_layout.m_widthStyle = SIZE_STYLE::FILL;
-		else 
-			m_layout.m_widthStyle = SIZE_STYLE::HSIZE_DEFAULT;
-
-		if (style & SIZE_STYLE::VSIZE_DEFAULT)
-			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_DEFAULT;
-		else if (style & SIZE_STYLE::CONTENT)
-			m_layout.m_heightStyle = SIZE_STYLE::CONTENT;
-		else if (style & SIZE_STYLE::VSIZE_STRETCH)
-			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_STRETCH;
-		else 
-			m_layout.m_heightStyle = SIZE_STYLE::VSIZE_DEFAULT;
-	}
-
 	void Widget::SetSizeStyle(SIZE_STYLE widthStyle, SIZE_STYLE heightStyle)
 	{
 		m_layout.m_widthStyle = widthStyle;
