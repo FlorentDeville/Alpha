@@ -27,7 +27,7 @@ namespace Widgets
 		Container::AddWidget(m_pInnerLayout);
 
 		Container* pLabelContainer = new Container(0, TITLE_HEIGHT);
-		pLabelContainer->SetSizeStyle(FILL, VSIZE_DEFAULT);
+		pLabelContainer->SetSizeStyle(FILL, FIXED);
 		pLabelContainer->GetDefaultStyle().SetBackgroundColor(Color(0.f, 0.f, 0.f, 1.f));
 		m_pInnerLayout->AddWidget(pLabelContainer);
 

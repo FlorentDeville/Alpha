@@ -57,7 +57,7 @@ namespace Widgets
 		OnFocusLost([this](const FocusEvent& ev) { OnLoseFocusCallback(); });
 
 		SetSize(Core::UInt2(100, 20));
-		SetSizeStyle(FILL, VSIZE_DEFAULT);
+		SetSizeStyle(FILL, FIXED);
 	}
 
 	TextBox::~TextBox()

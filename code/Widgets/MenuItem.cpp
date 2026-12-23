@@ -45,7 +45,7 @@ namespace Widgets
 
 		{
 			m_pLabel = new Label(name);
-			m_pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::VSIZE_DEFAULT);
+			m_pLabel->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::FIXED);
 			m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 			Core::UInt2 size = m_pLabel->GetSize();
 			size.x = LABEL_WIDTH;

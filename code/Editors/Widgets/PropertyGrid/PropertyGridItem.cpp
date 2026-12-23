@@ -127,7 +127,7 @@ namespace Editors
 		pNameLayout->AddWidget(m_pDeleteButton);
 
 		m_pFieldName = new Widgets::Label();
-		m_pFieldName->SetSizeStyle(Widgets::CONTENT, Widgets::VSIZE_DEFAULT);
+		m_pFieldName->SetSizeStyle(Widgets::CONTENT, Widgets::FIXED);
 		pNameLayout->AddWidget(m_pFieldName);
 
 		ArrayItemLabel_Init();

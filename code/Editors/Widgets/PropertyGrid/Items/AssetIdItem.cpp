@@ -38,7 +38,7 @@ namespace Editors
 		pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		Widgets::Button* pButton = new Widgets::Button(30, 20, 0, 0);
-		pButton->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+		pButton->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 		pButton->AddWidget(pLabel);
 		pButton->OnClick([this]()
 			{

@@ -59,7 +59,7 @@ namespace Widgets
 		{
 			const int CHECKMARK_SIZE = 10;
 			pCheckedIcon = new Icon(WidgetMgr::Get().GetIconTextureId(IconId::kIconCheckmarkWhite));
-			pCheckedIcon->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::VSIZE_DEFAULT);
+			pCheckedIcon->SetSizeStyle(SIZE_STYLE::FIXED, SIZE_STYLE::FIXED);
 			pCheckedIcon->SetWidth(CHECKMARK_SIZE);
 			pCheckedIcon->SetHeight(CHECKMARK_SIZE);
 			m_pContainer->AddWidget(pCheckedIcon);

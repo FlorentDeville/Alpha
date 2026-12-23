@@ -44,14 +44,14 @@ namespace Editors
 			pLayout->AddWidget(pRowLayout);
 
 			Widgets::Label* pLabel = new Widgets::Label("T ");
-			pLabel->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+			pLabel->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 			pLabel->SetWidth(30);
 			pRowLayout->AddWidget(pLabel);
 
 			for (int ii = 0; ii < 3; ++ii)
 			{
 				m_pTranslationTextbox[ii] = new Widgets::TextBox();
-				m_pTranslationTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+				m_pTranslationTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 				m_pTranslationTextbox[ii]->SetReadOnly(m_pField->IsReadOnly());
 				m_pTranslationTextbox[ii]->SetWidth(TEXTBOX_WIDTH);
 				m_pTranslationTextbox[ii]->OnValidate([this, ii](const std::string& value)
@@ -79,14 +79,14 @@ namespace Editors
 			pLayout->AddWidget(pRowLayout);
 
 			Widgets::Label* pLabel = new Widgets::Label("R ");
-			pLabel->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+			pLabel->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 			pLabel->SetWidth(30);
 			pRowLayout->AddWidget(pLabel);
 
 			for (int ii = 0; ii < 3; ++ii)
 			{
 				m_pRotationTextbox[ii] = new Widgets::TextBox();
-				m_pRotationTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+				m_pRotationTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 				m_pRotationTextbox[ii]->SetReadOnly(m_pField->IsReadOnly());
 				m_pRotationTextbox[ii]->SetWidth(TEXTBOX_WIDTH);
 				m_pRotationTextbox[ii]->OnValidate([this, ii](const std::string& value)
@@ -122,14 +122,14 @@ namespace Editors
 			pLayout->AddWidget(pRowLayout);
 
 			Widgets::Label* pLabel = new Widgets::Label("S ");
-			pLabel->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+			pLabel->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 			pLabel->SetWidth(30);
 			pRowLayout->AddWidget(pLabel);
 
 			for (int ii = 0; ii < 3; ++ii)
 			{
 				m_pScaleTextbox[ii] = new Widgets::TextBox();
-				m_pScaleTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+				m_pScaleTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 				m_pScaleTextbox[ii]->SetReadOnly(m_pField->IsReadOnly());
 				m_pScaleTextbox[ii]->SetWidth(TEXTBOX_WIDTH);
 				m_pScaleTextbox[ii]->OnValidate([this, ii](const std::string& value)

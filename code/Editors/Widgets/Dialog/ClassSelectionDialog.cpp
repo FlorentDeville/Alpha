@@ -174,7 +174,7 @@ namespace Editors
 		m_pClassView->SetColumnWidth(0, WIDTH - 2); // -2 for the border size
 
 		SetSize(Core::UInt2(WIDTH, HEIGHT));
-		SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+		SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 	}
 

@@ -20,7 +20,7 @@ namespace Editors
 		const int OK_CANCEL_HEIGHT = 50;
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
-		SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+		SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
@@ -33,7 +33,7 @@ namespace Editors
 		m_pTextBox = new Widgets::TextBox();
 		m_pTextBox->SetText(defaultValue);
 		m_pTextBox->SetSize(Core::UInt2(0, 20));
-		m_pTextBox->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_DEFAULT);
+		m_pTextBox->SetSizeStyle(Widgets::FILL, Widgets::FIXED);
 		m_pTextBox->OnValidate([this](const std::string& text) { OnOk(); });
 		m_pTextBox->OnEscape([this]() { OnCancel(); });
 		pVLayout->AddWidget(m_pTextBox);

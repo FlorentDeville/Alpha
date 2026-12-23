@@ -36,7 +36,7 @@ namespace Editors
 		for (int ii = 0; ii < 4; ++ii)
 		{
 			m_pTextbox[ii] = new Widgets::TextBox();
-			m_pTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+			m_pTextbox[ii]->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 			m_pTextbox[ii]->SetReadOnly(m_pField->IsReadOnly());
 			m_pTextbox[ii]->SetWidth(40);
 			m_pTextbox[ii]->OnValidate([ii, this](const std::string& value)

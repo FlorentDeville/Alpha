@@ -281,7 +281,7 @@ namespace Editors
 				//material widget
 				const int LINE_HEIGHT = 20;
 				Widgets::Button* pButton = new Widgets::Button(0, LINE_HEIGHT, 0, 0);
-				pButton->SetSizeStyle(Widgets::FILL, Widgets::VSIZE_DEFAULT);
+				pButton->SetSizeStyle(Widgets::FILL, Widgets::FIXED);
 				pButton->OnClick([this, materialIndex]() -> bool { return OnMaterialClicked(materialIndex); });
 				pMaterialLayout->AddWidget(pButton);
 

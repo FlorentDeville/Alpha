@@ -57,7 +57,7 @@ namespace Editors
 
 		m_pColorWidget = new Widgets::Container(20, 20);
 		m_pColorWidget->GetDefaultStyle().SetBackgroundColor(currentColor);
-		m_pColorWidget->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+		m_pColorWidget->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 		pLayout->AddWidget(m_pColorWidget);
 
 		m_pSliderRedChannel->OnValidate([this, pValue](const float value)

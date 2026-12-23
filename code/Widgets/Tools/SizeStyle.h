@@ -15,7 +15,6 @@ namespace Widgets
 	enum SIZE_STYLE
 	{
 		FIXED	= 1 << 0,
-		VSIZE_DEFAULT	= 1 << 1,
 
 		FILL	= 1 << 2,
 

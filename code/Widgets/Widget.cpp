@@ -35,7 +35,7 @@ namespace Widgets
 		, m_isVisibleRectDirty(false)
 	{
 		m_layout.m_widthStyle = FIXED;
-		m_layout.m_heightStyle = VSIZE_DEFAULT;
+		m_layout.m_heightStyle = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
 		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
 		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;

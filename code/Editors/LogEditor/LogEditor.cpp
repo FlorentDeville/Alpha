@@ -58,7 +58,7 @@ namespace Editors
 		//strip \r\n
 		
 		Widgets::Label* pNewLabel = new Widgets::Label(text);
-		pNewLabel->SetSizeStyle(Widgets::FIXED, Widgets::VSIZE_DEFAULT);
+		pNewLabel->SetSizeStyle(Widgets::FIXED, Widgets::FIXED);
 		m_pInternalLayout->AddWidget(pNewLabel);
 	}
 }

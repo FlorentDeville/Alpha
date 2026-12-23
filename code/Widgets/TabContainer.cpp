@@ -34,7 +34,7 @@ namespace Widgets
 		Widget::AddWidget(m_pInternalLayout);
 
 		m_pHeaderLayout = new Layout(0, 20, 0, 0);
-		m_pHeaderLayout->SetSizeStyle(FILL, VSIZE_DEFAULT);
+		m_pHeaderLayout->SetSizeStyle(FILL, FIXED);
 		m_pHeaderLayout->SetDirection(Layout::Direction::Horizontal);
 		m_pHeaderLayout->SetSpace(Core::Int2(2, 0));
 
@@ -71,9 +71,9 @@ namespace Widgets
 
 		//cheat padding
 		Label* pTitleLabel = new Label(" " + header + " ");
-		pTitleLabel->SetSizeStyle(CONTENT, VSIZE_DEFAULT);
+		pTitleLabel->SetSizeStyle(CONTENT, FIXED);
 		pTitleLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
-		pTitleContainer->SetSizeStyle(CONTENT, VSIZE_DEFAULT);
+		pTitleContainer->SetSizeStyle(CONTENT, FIXED);
 		pTitleContainer->AddWidget(pTitleLabel);
 		pTitleContainer->OnMouseDown([this, pTitleContainer](const MouseEvent& ev) { OnMouseDown_TitleContainer(ev, pTitleContainer); });
 
