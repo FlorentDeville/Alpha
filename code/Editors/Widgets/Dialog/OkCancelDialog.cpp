@@ -46,7 +46,7 @@ namespace Editors
 		pContainer->AddWidget(pLabel);
 
 		//create layout containing ok and cancel buttons
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSTRETCH_VFIT);
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 		pLayout->AddWidget(pButtonLayout);
 
 		//create ok button

@@ -830,12 +830,12 @@ namespace Editors
 		pNewWindow->SetSizeStyle(Widgets::DEFAULT);
 		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
-		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSTRETCH_VFIT);
+		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 		pVLayout->SetSizeStyle(Widgets::STRETCH);
 		pVLayout->SetSpace(Core::Int2(0, 5));
 		pNewWindow->AddWidget(pVLayout);
 
-		Widgets::Layout* pViewportMenuLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSTRETCH_VFIT);
+		Widgets::Layout* pViewportMenuLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 		pViewportMenuLayout->SetSpace(Core::Int2(3, 0));
 		pVLayout->AddWidget(pViewportMenuLayout);
 
@@ -904,7 +904,7 @@ namespace Editors
 				});
 		}
 
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSTRETCH_VFIT);
+		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 		pVLayout->AddWidget(pButtonLayout);
 
 		Widgets::Button* pOk = new Widgets::Button("Close", WINDOW_WIDTH - 2, OK_CANCEL_HEIGHT);

@@ -43,7 +43,7 @@ namespace Editors
 
 		Widgets::Layout* pRootLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::STRETCH);
 
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::HSTRETCH_VFIT);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
 		pLabel->SetSizeStyle(Widgets::FIT);

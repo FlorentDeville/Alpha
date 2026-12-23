@@ -174,7 +174,7 @@ namespace Editors
 			//button ok escape
 			Widgets::Layout* pHLayout = new Widgets::Layout();
 			pHLayout->SetDirection(Widgets::Layout::Horizontal);
-			pHLayout->SetSizeStyle(Widgets::HSTRETCH_VFIT);
+			pHLayout->SetSizeStyle(Widgets::HSIZE_STRETCH, Widgets::VSIZE_FIT);
 			pVLayout->AddWidget(pHLayout);
 
 			std::string okLabel = "Select";
