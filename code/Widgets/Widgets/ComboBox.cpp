@@ -54,7 +54,7 @@ namespace Widgets
 		m_pOptionsContainer->GetHoverStyle() = m_pOptionsContainer->GetDefaultStyle();
 		AddWidget(m_pOptionsContainer);
 
-		m_pOptionsLayout = new Layout(Layout::Vertical, SIZE_STYLE(HSIZE_STRETCH | CONTENT));
+		m_pOptionsLayout = new Layout(Layout::Vertical, SIZE_STYLE::HSIZE_STRETCH, SIZE_STYLE::CONTENT);
 		m_pOptionsLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsContainer->AddWidget(m_pOptionsLayout);
