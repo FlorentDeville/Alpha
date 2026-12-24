@@ -131,6 +131,9 @@ namespace Widgets
 		Core::Int2 GetPosition() const;
 		Core::UInt2 GetSize() const;
 
+		SizePolicy GetWidthSizePolicy() const;
+		SizePolicy GetHeightSizePolicy() const;
+
 		int32_t GetScreenX() const; //Get the x coordinate from the top left corner
 		int32_t GetScreenY() const; //Get the y coordinate from the top left corner
 

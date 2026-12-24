@@ -446,6 +446,16 @@ namespace Widgets
 		return m_size;
 	}
 
+	SizePolicy Widget::GetWidthSizePolicy() const
+	{
+		return m_layout.m_widthPolicy;
+	}
+
+	SizePolicy Widget::GetHeightSizePolicy() const
+	{
+		return m_layout.m_heightPolicy;
+	}
+
 	int32_t Widget::GetScreenX() const
 	{
 		return m_absPos.x;
