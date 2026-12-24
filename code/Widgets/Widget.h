@@ -159,8 +159,13 @@ namespace Widgets
 		// Measure the desired size of the widgets.
 		Core::UInt2 Measure(const Core::UInt2& parentSize);
 
+		// Calculate the final rectangle of the widget
+		void Arrange(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
+
 		// Customized measurement of content. availableSize is the available size of the widget to display its children.
 		virtual Core::UInt2 MeasureContent(const Core::UInt2& availableSize);
+
+		virtual void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
 
 		virtual void ReComputeSize(const Core::UInt2& parentSize);
 		virtual void ReComputeSize_PostChildren(); //recompute the size after the resize children for the FIT style.

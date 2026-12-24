@@ -78,17 +78,13 @@ namespace Widgets
 		Core::UInt2 availableSize = parentSize;
 
 		// calculate the available size based on the size policy.
-		// for CONTENT policy, leave the available size equal to the parent so MeasureContent can measure the children
+		// for CONTENT and FILL policy, leave the available size equal to the parent so MeasureContent can measure the children
 		// using as much space as possible.
 		if (m_layout.m_widthPolicy == FIXED)
 			availableSize.x = m_layout.m_defaultSize.x;
-		else if (m_layout.m_widthPolicy == FILL)
-			availableSize.x = parentSize.x;
 
 		if (m_layout.m_heightPolicy == FIXED)
 			availableSize.y = m_layout.m_defaultSize.y;
-		else if (m_layout.m_heightPolicy == FILL)
-			availableSize.y = parentSize.y;
 
 		//remove the border if any. The border take space even if it's not visible.
 		if (m_borderWidth > 0)
@@ -125,9 +121,83 @@ namespace Widgets
 		return desiredSize;
 	}
 
+	void Widget::Arrange(const Core::UInt2& parentSize, const Core::Int3& parentAbsPos)
+	{
+		//calculate the final size depending on the size policy
+		switch (m_layout.m_widthPolicy)
+		{
+		case FILL:
+			m_size.x = parentSize.x;
+			break;
+
+		case FIXED: //when FIXED, Measure already set desiredSize to defaultSize
+		case CONTENT:
+			m_size.x = m_desiredSize.x;
+		}
+
+		switch (m_layout.m_heightPolicy)
+		{
+		case FILL:
+			m_size.y = parentSize.y;
+			break;
+
+		case FIXED: //when FIXED, Measure already set desiredSize to defaultSize
+		case CONTENT:
+			m_size.y = m_desiredSize.y;
+		}
+	
+		//clamp to parentSize
+		if (parentSize.x < m_size.x) m_size.x = parentSize.x;
+		if (parentSize.y < m_size.y) m_size.y = parentSize.y;
+
+		//calculate the final size depending on the position style
+		switch (m_layout.m_hPositionStyle)
+		{
+		case HPOSITION_STYLE::NONE:
+			m_absPos.x = parentAbsPos.x + m_locPos.x;
+			break;
+
+		case HPOSITION_STYLE::LEFT:
+			m_absPos.x = parentAbsPos.x;
+			break;
+
+		case HPOSITION_STYLE::CENTER:
+			m_absPos.x = parentAbsPos.x + (parentSize.x / 2) - (m_size.x / 2);
+			break;
+
+		case HPOSITION_STYLE::RIGHT:
+			m_absPos.x = parentAbsPos.x + parentSize.x - m_size.x;
+			break;
+		}
+
+		switch (m_layout.m_vPositionStyle)
+		{
+		case VPOSITION_STYLE::NONE:
+			m_absPos.y = parentAbsPos.y + m_locPos.y;
+			break;
+
+		case VPOSITION_STYLE::TOP:
+			m_absPos.y = parentAbsPos.y;
+			break;
+
+		case VPOSITION_STYLE::MIDDLE:
+			m_absPos.y = parentAbsPos.y + (parentSize.y / 2) - (m_size.y / 2);
+			break;
+
+		case VPOSITION_STYLE::BOTTOM:
+			m_absPos.y = parentAbsPos.y + parentSize.y - m_size.y;
+			break;
+		}
+
+		m_absPos.z = parentAbsPos.z - 1;
+
+		//pass down to the children
+		ArrangeContent(m_size, m_absPos);
+	}
+
 	Core::UInt2 Widget::MeasureContent(const Core::UInt2& availableSize)
 	{
-		//by default reutrn the max size
+		//by default return the max size
 		Core::UInt2 maxSize(0, 0);
 
 		for (Widget* pChildren : m_children)
@@ -141,6 +211,17 @@ namespace Widgets
 		}
 
 		return maxSize;
+	}
+
+	void Widget::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
+	{
+		for (Widget* pChildren : m_children)
+		{
+			if (!pChildren->IsEnabled())
+				continue;
+
+			pChildren->Arrange(parentSize, parentPosition);
+		}
 	}
 
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
