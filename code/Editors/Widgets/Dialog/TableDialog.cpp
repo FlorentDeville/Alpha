@@ -30,9 +30,7 @@ namespace Editors
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
-		Widgets::Layout* pVLayout = new Widgets::Layout();
-		pVLayout->SetDirection(Widgets::Layout::Vertical);
-		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
+		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
 		AddWidget(pVLayout);
 
 		//list
