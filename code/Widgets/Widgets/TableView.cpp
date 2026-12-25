@@ -137,7 +137,8 @@ namespace Widgets
 	void TableView::CreateHeader()
 	{
 		Layout* pHeaderLayout = new Layout();
-		pHeaderLayout->SetSizePolicy(SizePolicy::FILL, SizePolicy::CONTENT);
+		pHeaderLayout->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::FIXED);
+		pHeaderLayout->SetHeight(20);
 		pHeaderLayout->SetDirection(Layout::Horizontal);
 		pHeaderLayout->GetDefaultStyle().SetBackgroundColor(m_headerBackgroundColor);
 		pHeaderLayout->GetHoverStyle().SetBackgroundColor(m_headerBackgroundColor);

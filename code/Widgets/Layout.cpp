@@ -332,7 +332,7 @@ namespace Widgets
 				if (!pChild->IsEnabled())
 					continue;
 
-				int max = pChild->GetWidth() + pChild->GetMargin().m_left + pChild->GetMargin().m_right;
+				int max = pChild->GetWidth() + pChild->GetScreenX() - GetScreenX();
 				if (max > maxSize) maxSize = max;
 			}
 
@@ -346,7 +346,7 @@ namespace Widgets
 				if (!pChild->IsEnabled())
 					continue;
 
-				int max = pChild->GetHeight() + pChild->GetMargin().m_top + pChild->GetMargin().m_bottom;
+				int max = pChild->GetHeight() + pChild->GetScreenY() - GetScreenY();
 				if (max > maxSize) maxSize = max;
 			}
 
