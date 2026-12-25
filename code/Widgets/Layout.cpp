@@ -116,30 +116,58 @@ namespace Widgets
 
 	Core::UInt2 Layout::MeasureContent(const Core::UInt2& availableSize)
 	{
-		Core::UInt2 desiredSize(0, 0);
-
-		Core::UInt2 leftOverSize = availableSize;
-
-		uint32_t start = 0;
-		uint32_t end = static_cast<uint32_t>(m_children.size());
-		uint32_t inc = 1;
-
-		if (m_dir == Horizontal_Reverse || m_dir == Vertical_Reverse)
+		//make a list of fill children
+		Core::Array<Widget*> fixedOrContentChildren;
+		Core::Array<Widget*> fillChildren;
 		{
-			start = end - 1;
-			end = 0;
-			inc = -1;
+			fixedOrContentChildren.Reserve(static_cast<uint32_t>(m_children.size()));
+			fillChildren.Reserve(static_cast<uint32_t>(m_children.size()));
+
+			for (Widget* pChild : m_children)
+			{
+				if (!pChild->IsEnabled())
+					continue;
+
+				if (m_dir == Horizontal)
+				{
+					if (pChild->GetWidthSizePolicy() == FIXED || pChild->GetWidthSizePolicy() == CONTENT)
+						fixedOrContentChildren.PushBack(pChild);
+					else
+						fillChildren.PushBack(pChild);
+				}
+				else // m_dir == Vertical
+				{
+					if (pChild->GetHeightSizePolicy() == FIXED || pChild->GetHeightSizePolicy() == CONTENT)
+						fixedOrContentChildren.PushBack(pChild);
+					else
+						fillChildren.PushBack(pChild);
+				}
+			}
 		}
 
-		for (uint32_t ii = start; ii != end; ii += inc)
+		Core::UInt2 desiredSize(0, 0);
+		Core::UInt2 leftOverSize = availableSize;
+		
+		//compute the available size for children
+		int32_t childrenCount = static_cast<int32_t>(fixedOrContentChildren.GetSize() + fillChildren.GetSize());
+		if (m_dir == Horizontal)
 		{
-			Widget* pChild = m_children[ii];
-			if (!pChild->IsEnabled())
-				continue;
-
+			int32_t space = m_space.x * (childrenCount - 1);
+			leftOverSize.x -= space;
+			desiredSize.x += space;
+		}
+		else
+		{
+			int32_t space = m_space.y * (childrenCount - 1);
+			leftOverSize.y -= space;
+			desiredSize.y += space;
+		}
+		//first calculate the size of content and fixed sized children
+		for (Widget* pChild : fixedOrContentChildren)
+		{
 			Core::UInt2 childDesiredSize = pChild->Measure(leftOverSize);
 
-			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+			if (m_dir == Horizontal)
 			{
 				desiredSize.x += childDesiredSize.x;
 				desiredSize.y = desiredSize.y > childDesiredSize.y ? desiredSize.y : childDesiredSize.y;
@@ -153,7 +181,42 @@ namespace Widgets
 			}
 		}
 
-		m_desiredSize = desiredSize;
+		//split the leftover size between fill children
+		
+		//first calculate the size of content and fixed sized children
+		for (Widget* pChild : fixedOrContentChildren)
+		{
+			Core::UInt2 childDesiredSize = pChild->Measure(leftOverSize);
+
+			if (m_dir == Horizontal)
+			{
+				desiredSize.x += childDesiredSize.x;
+				desiredSize.y = desiredSize.y > childDesiredSize.y ? desiredSize.y : childDesiredSize.y;
+				leftOverSize.x -= childDesiredSize.x;
+			}
+			else //Vertical || Vertical_Reverse
+			{
+				desiredSize.y += childDesiredSize.y;
+				desiredSize.x = desiredSize.x > childDesiredSize.x ? desiredSize.x : childDesiredSize.x;
+				leftOverSize.y -= childDesiredSize.y;
+			}
+		}
+
+		//compute the size of content children using the space left
+		if (fillChildren.GetSize() > 0)
+		{
+			Core::UInt2 leftSpace = leftOverSize;
+			if (m_dir == Horizontal)
+				leftSpace.x = leftOverSize.x / static_cast<int32_t>(fillChildren.GetSize());
+			else
+				leftSpace.y = leftOverSize.y / static_cast<int32_t>(fillChildren.GetSize());
+
+			for (Widget* pChild : fillChildren)
+			{
+				pChild->Measure(leftOverSize);
+			}
+		}
+
 		return desiredSize;
 	}
 
@@ -171,8 +234,6 @@ namespace Widgets
 			return;
 
 		//make the list of children
-		//Core::Array<Widget*> fixedOrContentChildren;
-		//Core::Array<Widget*> fillChildren;
 		std::vector<Widget*> fixedOrContentChildren;
 		std::vector<Widget*> fillChildren;
 		
@@ -231,21 +292,8 @@ namespace Widgets
 			else
 				leftSpace.y = contentSize.y / static_cast<int32_t>(fillChildren.size());
 		
-			for (Widget* pChild : m_children)
+			for (Widget* pChild : fillChildren)
 			{
-				if (!pChild->IsEnabled())
-					continue;
-		
-				bool fillPolicy = false;
-				if (m_dir == Horizontal && pChild->GetWidthSizePolicy() == FILL)
-					fillPolicy = true;
-		
-				if (m_dir == Vertical && pChild->GetHeightSizePolicy() == FILL)
-					fillPolicy = true;
-		
-				if (!fillPolicy)
-					continue;
-		
 				//if the layout is content, children size should be the default size
 				pChild->Resize(m_absPos, leftSpace);
 			}
