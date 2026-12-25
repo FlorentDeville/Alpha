@@ -43,7 +43,7 @@ namespace Editors
 
 		Widgets::Layout* pRootLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
 
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::FILL, Widgets::CONTENT);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
 		pLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
@@ -58,9 +58,8 @@ namespace Editors
 		pButton->AddWidget(pLabel);
 		pButton->OnClick([pBindingInfo, pTextbox]() { OpenDialogBox(pBindingInfo, pTextbox); });
 
-		pLayout->AddWidget(pButton);
-
 		pLayout->AddWidget(pTextbox);
+		pLayout->AddWidget(pButton);
 
 		pRootLayout->AddWidget(pLayout);
 

@@ -29,7 +29,7 @@ namespace Editors
 
 	void HardAssetRefItem::CreateWidgets()
 	{
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, Widgets::FILL, Widgets::CONTENT);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
 		pLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
@@ -58,11 +58,11 @@ namespace Editors
 					});
 			});
 
-		pLayout->AddWidget(pButton);
-
 		m_pTextbox = new Widgets::TextBox();
 		m_pTextbox->SetReadOnly(true);
 		pLayout->AddWidget(m_pTextbox);
+
+		pLayout->AddWidget(pButton);
 
 		UpdateValue();
 

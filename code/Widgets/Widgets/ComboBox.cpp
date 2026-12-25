@@ -26,7 +26,7 @@ namespace Widgets
 		SetSize(Core::UInt2(100, 22));
 		SetSizePolicy(FILL, FIXED);
 		
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal_Reverse, SizePolicy::FILL, SizePolicy::FILL);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Horizontal, SizePolicy::FILL, SizePolicy::FILL);
 		AddWidget(pLayout);
 
 		const Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::Get();
@@ -35,14 +35,14 @@ namespace Widgets
 		pIcon->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 		pIcon->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::MIDDLE);
 
+		m_pLabel = new Label();
+		m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
+		pLayout->AddWidget(m_pLabel);
+
 		pLayout->AddWidget(pIcon);
 		pLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pLayout->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
-
-		m_pLabel = new Label();
-		m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
-		pLayout->AddWidget(m_pLabel);
 
 		m_pOptionsContainer = new Container();
 		m_pOptionsContainer->Disable();
