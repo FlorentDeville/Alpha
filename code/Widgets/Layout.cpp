@@ -141,7 +141,7 @@ namespace Widgets
 			if (!pChild->IsEnabled())
 				continue;
 		
-			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+			if (m_dir == Horizontal)
 			{
 				if (pChild->GetWidthSizePolicy() == FIXED || pChild->GetWidthSizePolicy() == CONTENT)
 					fixedOrContentChildren.push_back(pChild);
@@ -161,7 +161,7 @@ namespace Widgets
 		//compute the available size for children
 		int32_t childrenCount = static_cast<int32_t>(fixedOrContentChildren.size() + fillChildren.size());
 		Core::UInt2 contentSize = m_size;
-		if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+		if (m_dir == Horizontal)
 			contentSize.x -= (m_space.x * (childrenCount - 1));
 		else
 			contentSize.y -= (m_space.y * (childrenCount - 1));
@@ -171,7 +171,7 @@ namespace Widgets
 		{
 			pChild->Resize(m_absPos, contentSize);
 		
-			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+			if (m_dir == Horizontal)
 				contentSize.x -= pChild->GetWidth();
 		
 			if (m_dir == Vertical || m_dir == Vertical_Reverse)
@@ -183,7 +183,7 @@ namespace Widgets
 		if (fillChildren.size() > 0)
 		{
 			Core::UInt2 leftSpace = contentSize;
-			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+			if (m_dir == Horizontal)
 				leftSpace.x = contentSize.x / static_cast<int32_t>(fillChildren.size());
 			else
 				leftSpace.y = contentSize.y / static_cast<int32_t>(fillChildren.size());
@@ -194,7 +194,7 @@ namespace Widgets
 					continue;
 		
 				bool fillPolicy = false;
-				if ((m_dir == Horizontal || m_dir == Horizontal_Reverse) && pChild->GetWidthSizePolicy() == FILL)
+				if (m_dir == Horizontal && pChild->GetWidthSizePolicy() == FILL)
 					fillPolicy = true;
 		
 				if ((m_dir == Vertical || m_dir == Vertical_Reverse) && pChild->GetHeightSizePolicy() == FILL)
@@ -213,7 +213,7 @@ namespace Widgets
 		int32_t end = static_cast<int32_t>(m_children.size());
 		int32_t inc = 1;
 		
-		if (m_dir == Horizontal_Reverse || m_dir == Vertical_Reverse)
+		if (m_dir == Vertical_Reverse)
 		{
 			start = static_cast<int32_t>(m_children.size()) - 1;
 			end = -1;
@@ -231,7 +231,7 @@ namespace Widgets
 			Core::UInt2 size = pChild->GetSize();
 			pChild->Resize(cursor, size);
 		
-			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
+			if (m_dir == Horizontal)
 				cursor.x += size.x + m_space.x;
 		
 			if (m_dir == Vertical || m_dir == Vertical_Reverse)

@@ -42,7 +42,7 @@ namespace Widgets
 		m_pTitleLayout->AddWidget(m_pTitleLabel);
 
 		Layout* pIconLayout = new Layout();
-		pIconLayout->SetDirection(Layout::Horizontal_Reverse);
+		pIconLayout->SetDirection(Layout::Horizontal);
 		pIconLayout->SetSizePolicy(SizePolicy::FILL, SizePolicy::FILL);
 		m_pTitleLayout->AddWidget(pIconLayout);
 
