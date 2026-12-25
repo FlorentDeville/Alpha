@@ -130,6 +130,7 @@ namespace Widgets
 
 		Core::Int2 GetPosition() const;
 		Core::UInt2 GetSize() const;
+		Core::UInt2 GetDesiredSize() const;
 
 		SizePolicy GetWidthSizePolicy() const;
 		SizePolicy GetHeightSizePolicy() const;
@@ -160,7 +161,7 @@ namespace Widgets
 		Core::UInt2 Measure(const Core::UInt2& parentSize);
 
 		// Calculate the final rectangle of the widget
-		void Arrange(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
+		void Arrange(const Core::UInt2& availableSize, const Core::Int3& parentPosition);
 
 		// Customized measurement of content. availableSize is the available size of the widget to display its children.
 		virtual Core::UInt2 MeasureContent(const Core::UInt2& availableSize);

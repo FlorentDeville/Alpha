@@ -121,13 +121,13 @@ namespace Widgets
 		return desiredSize;
 	}
 
-	void Widget::Arrange(const Core::UInt2& parentSize, const Core::Int3& parentAbsPos)
+	void Widget::Arrange(const Core::UInt2& availableSize, const Core::Int3& parentAbsPos)
 	{
 		//calculate the final size depending on the size policy
 		switch (m_layout.m_widthPolicy)
 		{
 		case FILL:
-			m_size.x = parentSize.x;
+			m_size.x = availableSize.x;
 			break;
 
 		case FIXED: //when FIXED, Measure already set desiredSize to defaultSize
@@ -138,7 +138,7 @@ namespace Widgets
 		switch (m_layout.m_heightPolicy)
 		{
 		case FILL:
-			m_size.y = parentSize.y;
+			m_size.y = availableSize.y;
 			break;
 
 		case FIXED: //when FIXED, Measure already set desiredSize to defaultSize
@@ -147,8 +147,8 @@ namespace Widgets
 		}
 	
 		//clamp to parentSize
-		if (parentSize.x < m_size.x) m_size.x = parentSize.x;
-		if (parentSize.y < m_size.y) m_size.y = parentSize.y;
+		if (availableSize.x < m_size.x) m_size.x = availableSize.x;
+		if (availableSize.y < m_size.y) m_size.y = availableSize.y;
 
 		//calculate the final size depending on the position style
 		switch (m_layout.m_hPositionStyle)
@@ -162,11 +162,11 @@ namespace Widgets
 			break;
 
 		case HPOSITION_STYLE::CENTER:
-			m_absPos.x = parentAbsPos.x + (parentSize.x / 2) - (m_size.x / 2);
+			m_absPos.x = parentAbsPos.x + (availableSize.x / 2) - (m_size.x / 2);
 			break;
 
 		case HPOSITION_STYLE::RIGHT:
-			m_absPos.x = parentAbsPos.x + parentSize.x - m_size.x;
+			m_absPos.x = parentAbsPos.x + availableSize.x - m_size.x;
 			break;
 		}
 
@@ -181,11 +181,11 @@ namespace Widgets
 			break;
 
 		case VPOSITION_STYLE::MIDDLE:
-			m_absPos.y = parentAbsPos.y + (parentSize.y / 2) - (m_size.y / 2);
+			m_absPos.y = parentAbsPos.y + (availableSize.y / 2) - (m_size.y / 2);
 			break;
 
 		case VPOSITION_STYLE::BOTTOM:
-			m_absPos.y = parentAbsPos.y + parentSize.y - m_size.y;
+			m_absPos.y = parentAbsPos.y + availableSize.y - m_size.y;
 			break;
 		}
 
@@ -597,6 +597,11 @@ namespace Widgets
 	Core::UInt2 Widget::GetSize() const
 	{
 		return m_size;
+	}
+
+	Core::UInt2 Widget::GetDesiredSize() const
+	{
+		return m_desiredSize;
 	}
 
 	SizePolicy Widget::GetWidthSizePolicy() const
