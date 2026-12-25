@@ -149,7 +149,7 @@ namespace Widgets
 					fillChildren.push_back(pChild);
 			} 
 			
-			if (m_dir == Vertical || m_dir == Vertical_Reverse)
+			if (m_dir == Vertical)
 			{
 				if (pChild->GetHeightSizePolicy() == FIXED || pChild->GetHeightSizePolicy() == CONTENT)
 					fixedOrContentChildren.push_back(pChild);
@@ -174,7 +174,7 @@ namespace Widgets
 			if (m_dir == Horizontal)
 				contentSize.x -= pChild->GetWidth();
 		
-			if (m_dir == Vertical || m_dir == Vertical_Reverse)
+			if (m_dir == Vertical)
 				contentSize.y -= pChild->GetHeight();
 		}
 		
@@ -197,7 +197,7 @@ namespace Widgets
 				if (m_dir == Horizontal && pChild->GetWidthSizePolicy() == FILL)
 					fillPolicy = true;
 		
-				if ((m_dir == Vertical || m_dir == Vertical_Reverse) && pChild->GetHeightSizePolicy() == FILL)
+				if (m_dir == Vertical && pChild->GetHeightSizePolicy() == FILL)
 					fillPolicy = true;
 		
 				if (!fillPolicy)
@@ -213,13 +213,6 @@ namespace Widgets
 		int32_t end = static_cast<int32_t>(m_children.size());
 		int32_t inc = 1;
 		
-		if (m_dir == Vertical_Reverse)
-		{
-			start = static_cast<int32_t>(m_children.size()) - 1;
-			end = -1;
-			inc = -1;
-		}
-		
 		Core::Int3 cursor = m_absPos;
 		
 		for(int ii = start; ii != end; ii += inc)
@@ -234,7 +227,7 @@ namespace Widgets
 			if (m_dir == Horizontal)
 				cursor.x += size.x + m_space.x;
 		
-			if (m_dir == Vertical || m_dir == Vertical_Reverse)
+			if (m_dir == Vertical)
 				cursor.y += size.y + m_space.y;
 		}
 		

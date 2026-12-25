@@ -146,23 +146,8 @@ namespace Editors
 		const int WIDTH = 500;
 		const int HEIGHT = 500;
 
-		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical_Reverse, Widgets::FILL, Widgets::FILL);
+		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
 		AddWidget(pLayout);
-
-		//ok/cancel button
-		Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
-		pLayout->AddWidget(pButtonLayout);
-
-		const int BUTTON_HEIGHT = 40;
-
-		Widgets::Button* pOkButton = new Widgets::Button("Ok", WIDTH / 2, BUTTON_HEIGHT);
-		pOkButton->OnClick([this]() { Internal_OnOk(); });
-		pButtonLayout->AddWidget(pOkButton);
-
-		//create cancel button
-		Widgets::Button* pCancelButton = new Widgets::Button("Cancel", WIDTH / 2, BUTTON_HEIGHT);
-		pCancelButton->OnClick([this]() { Internal_OnCancel(); });
-		pButtonLayout->AddWidget(pCancelButton);
 
 		// class table
 		m_pClassView = new Widgets::TableView();
@@ -172,6 +157,23 @@ namespace Editors
 		m_pClassModel = new ClassModel(baseClassSid);
 		m_pClassView->SetModel(m_pClassModel);
 		m_pClassView->SetColumnWidth(0, WIDTH - 2); // -2 for the border size
+
+		//ok/cancel button
+		{
+			Widgets::Layout* pButtonLayout = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
+			pLayout->AddWidget(pButtonLayout);
+
+			const int BUTTON_HEIGHT = 40;
+
+			Widgets::Button* pOkButton = new Widgets::Button("Ok", WIDTH / 2, BUTTON_HEIGHT);
+			pOkButton->OnClick([this]() { Internal_OnOk(); });
+			pButtonLayout->AddWidget(pOkButton);
+
+			//create cancel button
+			Widgets::Button* pCancelButton = new Widgets::Button("Cancel", WIDTH / 2, BUTTON_HEIGHT);
+			pCancelButton->OnClick([this]() { Internal_OnCancel(); });
+			pButtonLayout->AddWidget(pCancelButton);
+		}
 
 		SetSize(Core::UInt2(WIDTH, HEIGHT));
 		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
