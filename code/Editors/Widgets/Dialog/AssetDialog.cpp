@@ -166,9 +166,20 @@ namespace Editors
 
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
-		pVLayout->SetDirection(Widgets::Layout::Vertical_Reverse);
+		pVLayout->SetDirection(Widgets::Layout::Vertical);
 		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		AddWidget(pVLayout);
+
+		//list
+		m_pAssetView = new Widgets::TableView();
+		m_pAssetView->SetSizePolicy(Widgets::FILL, Widgets::FILL);
+		m_pAssetView->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
+
+		m_pAssetViewModel = new Editors::AssetListModel(assetType);
+		m_pAssetView->SetModel(m_pAssetViewModel);
+		m_pAssetView->SetColumnWidth(AssetListModel::Columns::Name, 318);
+
+		pVLayout->AddWidget(m_pAssetView);
 
 		{
 			//button ok escape
@@ -197,17 +208,6 @@ namespace Editors
 			pCancelButton->OnClick([this]() { OnCancel(); });
 			pHLayout->AddWidget(pCancelButton);
 		}
-
-		//list
-		m_pAssetView = new Widgets::TableView();
-		m_pAssetView->SetSizePolicy(Widgets::FILL, Widgets::FILL);
-		m_pAssetView->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
-
-		m_pAssetViewModel = new Editors::AssetListModel(assetType);
-		m_pAssetView->SetModel(m_pAssetViewModel);
-		m_pAssetView->SetColumnWidth(AssetListModel::Columns::Name, 318);
-
-		pVLayout->AddWidget(m_pAssetView);
 	}
 
 	AssetDialog::~AssetDialog()

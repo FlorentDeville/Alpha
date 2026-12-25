@@ -34,17 +34,17 @@ namespace Editors
 		}
 
 		Widgets::Layout* pOutsideLayout = new Widgets::Layout();
-		pOutsideLayout->SetDirection(Widgets::Layout::Vertical_Reverse);
+		pOutsideLayout->SetDirection(Widgets::Layout::Vertical);
 		pOutsideLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pViewportTab->AddWidget(pOutsideLayout);
-
-		m_pStatusBar = new StatusBar();
-		pOutsideLayout->AddWidget(m_pStatusBar);
 
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
 		m_pInternalLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pOutsideLayout->AddWidget(m_pInternalLayout);
+
+		m_pStatusBar = new StatusBar();
+		pOutsideLayout->AddWidget(m_pStatusBar);
 
 		m_pMenuBar = new Widgets::MenuBar();
 		m_pInternalLayout->AddWidget(m_pMenuBar);

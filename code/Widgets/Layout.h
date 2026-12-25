@@ -17,7 +17,6 @@ namespace Widgets
 		{
 			Horizontal,				//left to right
 			Vertical,				//top to bottom
-			Vertical_Reverse		//bottom to top
 		};
 
 		Layout();
