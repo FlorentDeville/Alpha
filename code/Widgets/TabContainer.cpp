@@ -25,11 +25,7 @@ namespace Widgets
 
 		m_pInternalLayout = new Layout(0, 0, 0, 0);
 		m_pInternalLayout->SetSizePolicy(FILL, FILL);
-
-		if(headerTop)
-			m_pInternalLayout->SetDirection(Layout::Direction::Vertical);
-		else
-			m_pInternalLayout->SetDirection(Layout::Direction::Vertical_Reverse);
+		m_pInternalLayout->SetDirection(Layout::Direction::Vertical);
 
 		Widget::AddWidget(m_pInternalLayout);
 
@@ -41,8 +37,16 @@ namespace Widgets
 		m_pContentContainer = new Widgets::Container(100, 100);
 		m_pContentContainer->SetSizePolicy(FILL, FILL);
 
-		m_pInternalLayout->AddWidget(m_pHeaderLayout);
-		m_pInternalLayout->AddWidget(m_pContentContainer);
+		if (headerTop)
+		{
+			m_pInternalLayout->AddWidget(m_pHeaderLayout);
+			m_pInternalLayout->AddWidget(m_pContentContainer);
+		}
+		else
+		{
+			m_pInternalLayout->AddWidget(m_pContentContainer);
+			m_pInternalLayout->AddWidget(m_pHeaderLayout);
+		}
 
 		m_selectedHeaderColor = Color(0.24f, 0.24f, 0.24f, 1.f);
 		m_defaultHeaderColor = Color(0.18f, 0.18f, 0.18f, 1.f);
