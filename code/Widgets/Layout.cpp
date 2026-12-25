@@ -182,27 +182,6 @@ namespace Widgets
 		}
 
 		//split the leftover size between fill children
-		
-		//first calculate the size of content and fixed sized children
-		for (Widget* pChild : fixedOrContentChildren)
-		{
-			Core::UInt2 childDesiredSize = pChild->Measure(leftOverSize);
-
-			if (m_dir == Horizontal)
-			{
-				desiredSize.x += childDesiredSize.x;
-				desiredSize.y = desiredSize.y > childDesiredSize.y ? desiredSize.y : childDesiredSize.y;
-				leftOverSize.x -= childDesiredSize.x;
-			}
-			else //Vertical || Vertical_Reverse
-			{
-				desiredSize.y += childDesiredSize.y;
-				desiredSize.x = desiredSize.x > childDesiredSize.x ? desiredSize.x : childDesiredSize.x;
-				leftOverSize.y -= childDesiredSize.y;
-			}
-		}
-
-		//compute the size of content children using the space left
 		if (fillChildren.GetSize() > 0)
 		{
 			Core::UInt2 leftSpace = leftOverSize;
@@ -218,6 +197,74 @@ namespace Widgets
 		}
 
 		return desiredSize;
+	}
+
+	void Layout::ArrangeContent(const Core::UInt2& availableSize, const Core::Int3& absPos)
+	{
+		int32_t fixedAndContentSize = 0;
+		int32_t enabledChildrenCount = 0;
+		int32_t fillChildrenCount = 0;
+
+		for (Widget* pChild : m_children)
+		{
+			if (!pChild->IsEnabled())
+				continue;
+
+			++enabledChildrenCount;
+
+			if (m_dir == Horizontal)
+			{
+				if (pChild->GetWidthSizePolicy() == FILL)
+					++fillChildrenCount;
+				else
+					fixedAndContentSize += pChild->GetDesiredSize().x;
+			}
+			else // m_dir == Vertical
+			{
+				if (pChild->GetHeightSizePolicy() == FILL)
+					++fillChildrenCount;
+				else
+					fixedAndContentSize += pChild->GetDesiredSize().y;
+			}
+		}
+
+		//add the space size
+		if (m_dir == Horizontal)
+			fixedAndContentSize += m_space.x * (enabledChildrenCount - 1);
+		else
+			fixedAndContentSize += m_space.y * (enabledChildrenCount - 1);
+
+		//now split the leftover space between the fill children
+		int32_t spacePerFillChild = 0;
+		if (fillChildrenCount != 0)
+		{
+			if (m_dir == Horizontal)
+				spacePerFillChild = (availableSize.x - fixedAndContentSize) / fillChildrenCount;
+			else
+				spacePerFillChild = (availableSize.y - fixedAndContentSize) / fillChildrenCount;
+		}
+
+		//now arrange the children
+		Core::Int3 cursor = absPos;
+		for (Widget* pChild : m_children)
+		{
+			if (!pChild->IsEnabled())
+				continue;
+
+			//create the available rectangle
+			Core::UInt2 childAvailableSize = availableSize;
+			if (m_dir == Horizontal)
+				childAvailableSize.x = pChild->GetWidthSizePolicy() == FILL ? spacePerFillChild : pChild->GetDesiredSize().x;
+			else
+				childAvailableSize.y = pChild->GetHeightSizePolicy() == FILL ? spacePerFillChild : pChild->GetDesiredSize().y;
+
+			pChild->Arrange(childAvailableSize, cursor);
+
+			if (m_dir == Horizontal)
+				cursor.x += childAvailableSize.x;
+			else
+				cursor.y += childAvailableSize.y;
+		}
 	}
 
 	void Layout::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
