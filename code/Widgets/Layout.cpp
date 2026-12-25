@@ -229,7 +229,7 @@ namespace Widgets
 				continue;
 		
 			Core::UInt2 size = pChild->GetSize();
-			pChild->ReComputePosition(cursor, size);
+			pChild->Resize(cursor, size);
 		
 			if (m_dir == Horizontal || m_dir == Horizontal_Reverse)
 				cursor.x += size.x + m_space.x;
