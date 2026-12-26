@@ -29,6 +29,7 @@ namespace Widgets
 		void Select();
 		void Unselect();
 
+		ButtonStyle& GetDefaultStyle();
 		ButtonStyle& GetHoverStyle();
 
 		bool IsSelected() const;
