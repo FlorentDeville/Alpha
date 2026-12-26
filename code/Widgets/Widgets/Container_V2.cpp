@@ -325,6 +325,63 @@ namespace Widgets
 			m_absPosOffset.y = max;
 	}
 
+	Size Container_V2::MeasureContent(const Size& availableSize)
+	{
+		Size contentAvailableSize(Size::Infinity, Size::Infinity);
+		Size contentDesiredSize = Widget::MeasureContent(contentAvailableSize);
+		return contentDesiredSize;
+	}
+
+	void Container_V2::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
+	{
+		//if the desired size is bigger than the available size then show the scroll bars
+		m_showHScrollBar = false;
+		m_showVScrollBar = false;
+		for (Widget* pChild : m_externalWidgets)
+		{
+			Core::UInt2 desiredSize = pChild->GetDesiredSize();
+
+			if (desiredSize.x > parentSize.x)
+				m_showHScrollBar = true;
+
+			if (desiredSize.y > parentSize.y)
+				m_showVScrollBar = true;
+
+			pChild->Arrange(parentSize, parentPosition);
+		}
+
+		//now place the scroll bar
+		if (m_showHScrollBar)
+		{
+			if (!m_showVScrollBar)
+				m_hScrollContainerSize = parentSize.x;
+			else
+				m_hScrollContainerSize = parentSize.x - SCROLL_CONTAINER_SIZE;
+
+			
+			Core::UInt2 scrollSize(m_hScrollContainerSize, SCROLL_CONTAINER_SIZE);
+			Core::Int3 scrollAbsPos = parentPosition;
+			scrollAbsPos.y += (parentSize.y - SCROLL_CONTAINER_SIZE);
+			
+			m_pHScrollContainer->Enable();
+			m_pHScrollContainer->SetSize(scrollSize); //the container is using fixed size so I need to change the default size
+			m_pHScrollContainer->Arrange(scrollSize, scrollAbsPos);
+
+
+			Core::UInt2 scrollBarSize(m_hScrollContainerSize / 2, SCROLLBAR_CONTAINER_SIZE);
+			Core::Int3 scrollBarAbsPos = parentPosition;
+			float ratio = 0;//-m_absPosOffset.x / static_cast<float>(m_scrollingDistance.x);
+			int32_t scrollBarXPos = static_cast<int32_t>((m_hScrollContainerSize / 2) * ratio);
+			scrollBarAbsPos.x += scrollBarXPos;
+			scrollBarAbsPos.y += (m_size.y - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
+			scrollBarAbsPos.z -= 2;
+
+			m_pHScrollBar->Enable();
+			m_pHScrollBar->SetSize(scrollBarSize); //the container is using fixed size so I need to change the default size
+			m_pHScrollBar->Arrange(scrollBarSize, scrollBarAbsPos);
+		}
+	}
+
 	void Container_V2::UpdateVScrollBarPositionFromOffset()
 	{
 		float ratio = -m_absPosOffset.y / static_cast<float>(m_scrollingDistance.y);
