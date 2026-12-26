@@ -261,9 +261,9 @@ namespace Widgets
 			pChild->Arrange(childAvailableSize, cursor);
 
 			if (m_dir == Horizontal)
-				cursor.x += childAvailableSize.x;
+				cursor.x += childAvailableSize.x + m_space.x;
 			else
-				cursor.y += childAvailableSize.y;
+				cursor.y += childAvailableSize.y + m_space.y;
 		}
 	}
 
