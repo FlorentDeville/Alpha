@@ -92,17 +92,11 @@ namespace Widgets
 
 	void SplitVertical::SetLeftPanelWidth(int width)
 	{
-		Core::UInt2 size = m_pLeftContainer->GetSize();
-		size.x = width;
-		m_pLeftContainer->SetSize(size);
 		m_fixedSize = width;
 	}
 
 	void SplitVertical::SetRightPanelWidth(int width)
 	{
-		Core::UInt2 size = m_pRightContainer->GetSize();
-		size.x = width;
-		m_pRightContainer->SetSize(size);
 		m_fixedSize = width;
 	}
 
