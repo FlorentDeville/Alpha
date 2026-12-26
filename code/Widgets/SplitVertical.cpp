@@ -92,11 +92,13 @@ namespace Widgets
 
 	void SplitVertical::SetLeftPanelWidth(int width)
 	{
+		assert(m_resizePolicy == KeepLeftSize && "You can't set the left panel width if the resize policy is not KeepLeftSize");
 		m_fixedSize = width;
 	}
 
 	void SplitVertical::SetRightPanelWidth(int width)
 	{
+		assert(m_resizePolicy == KeepRightSize && "You can't set the right panel width if the resize policy is not KeepRightSize");
 		m_fixedSize = width;
 	}
 
