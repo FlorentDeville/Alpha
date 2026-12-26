@@ -34,6 +34,9 @@ namespace Widgets
 		//Vertical scroll so the relative position inside the container is visible.
 		void ScrollToHeight(uint32_t height);
 
+		Size MeasureContent(const Size& availableSize) override;
+		void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition) override;
+
 	protected:
 		Core::Int2 m_absPosOffset;
 		Core::UInt2 m_virtualSize;		//size propagated to the children
