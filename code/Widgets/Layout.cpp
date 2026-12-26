@@ -114,7 +114,7 @@ namespace Widgets
 		return false;
 	}
 
-	Core::UInt2 Layout::MeasureContent(const Core::UInt2& availableSize)
+	Size Layout::MeasureContent(const Size& availableSize)
 	{
 		//make a list of fill children
 		Core::Array<Widget*> fixedOrContentChildren;
@@ -145,54 +145,54 @@ namespace Widgets
 			}
 		}
 
-		Core::UInt2 desiredSize(0, 0);
-		Core::UInt2 leftOverSize = availableSize;
+		Size desiredSize(0, 0);
+		Size leftOverSize = availableSize;
 		
 		//compute the available size for children
 		int32_t childrenCount = static_cast<int32_t>(fixedOrContentChildren.GetSize() + fillChildren.GetSize());
 		if (m_dir == Horizontal)
 		{
 			int32_t space = m_space.x * (childrenCount - 1);
-			leftOverSize.x -= space;
-			desiredSize.x += space;
+			leftOverSize.m_width -= space;
+			desiredSize.m_width += space;
 		}
 		else
 		{
 			int32_t space = m_space.y * (childrenCount - 1);
-			leftOverSize.y -= space;
-			desiredSize.y += space;
+			leftOverSize.m_height -= space;
+			desiredSize.m_height += space;
 		}
 		//first calculate the size of content and fixed sized children
 		for (Widget* pChild : fixedOrContentChildren)
 		{
-			Core::UInt2 childDesiredSize = pChild->Measure(leftOverSize);
+			Size childDesiredSize = pChild->Measure(leftOverSize);
 
 			if (m_dir == Horizontal)
 			{
-				desiredSize.x += childDesiredSize.x;
-				desiredSize.y = desiredSize.y > childDesiredSize.y ? desiredSize.y : childDesiredSize.y;
-				leftOverSize.x -= childDesiredSize.x;
+				desiredSize.m_width += childDesiredSize.m_width;
+				desiredSize.m_height = desiredSize.m_height > childDesiredSize.m_height ? desiredSize.m_height : childDesiredSize.m_height;
+				leftOverSize.m_width -= childDesiredSize.m_width;
 			}
 			else //Vertical || Vertical_Reverse
 			{
-				desiredSize.y += childDesiredSize.y;
-				desiredSize.x = desiredSize.x > childDesiredSize.x ? desiredSize.x : childDesiredSize.x;
-				leftOverSize.y -= childDesiredSize.y;
+				desiredSize.m_height += childDesiredSize.m_height;
+				desiredSize.m_width = desiredSize.m_width > childDesiredSize.m_width ? desiredSize.m_width : childDesiredSize.m_width;
+				leftOverSize.m_height -= childDesiredSize.m_height;
 			}
 		}
 
 		//split the leftover size between fill children
 		if (fillChildren.GetSize() > 0)
 		{
-			Core::UInt2 leftSpace = leftOverSize;
+			Size leftSpace = leftOverSize;
 			if (m_dir == Horizontal)
-				leftSpace.x = leftOverSize.x / static_cast<int32_t>(fillChildren.GetSize());
+				leftSpace.m_width = leftOverSize.m_width / static_cast<int32_t>(fillChildren.GetSize());
 			else
-				leftSpace.y = leftOverSize.y / static_cast<int32_t>(fillChildren.GetSize());
+				leftSpace.m_height = leftOverSize.m_height / static_cast<int32_t>(fillChildren.GetSize());
 
 			for (Widget* pChild : fillChildren)
 			{
-				pChild->Measure(leftOverSize);
+				pChild->Measure(leftSpace);
 			}
 		}
 

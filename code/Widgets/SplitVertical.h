@@ -37,7 +37,8 @@ namespace Widgets
 
 		void SetResizePolicy(ResizePolicy policy);
 
-		Core::UInt2 MeasureContent(const Core::UInt2& availableSize) override;
+		Size MeasureContent(const Size& availableSize) override;
+
 	private:
 		Layout* m_pLayout;
 		Container* m_pLeftContainer;

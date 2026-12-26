@@ -94,7 +94,7 @@ namespace Widgets
 		Rendering::RenderModule::Get().PrepareRenderText(m_text, WidgetMgr::Get().GetUIFontId(), uiPos, DirectX::XMFLOAT2(m_fontScale, m_fontScale), localScissor, Widget::NEAR_CAMERA_PLANE, Widget::FAR_CAMERA_PLANE);
 	}
 
-	Core::UInt2 Label::MeasureContent(const Core::UInt2& availableSize)
+	Size Label::MeasureContent(const Size& availableSize)
 	{
 		Rendering::FontId fid = WidgetMgr::Get().GetUIFontId();
 		const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(fid);
@@ -102,8 +102,8 @@ namespace Widgets
 		DirectX::XMUINT2 textSize;
 		pFont->ComputeRect(m_text, textSize);
 
-		Core::UInt2 desiredSize(textSize.x, textSize.y);
-		m_desiredSize = desiredSize;
+		Size desiredSize(textSize.x, textSize.y);
+		//m_desiredSize.x = desiredSize;
 		return desiredSize;
 	}
 

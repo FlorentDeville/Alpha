@@ -107,7 +107,7 @@ namespace Widgets
 		m_resizePolicy = policy;
 	}
 
-	Core::UInt2 SplitVertical::MeasureContent(const Core::UInt2& availableSize)
+	Size SplitVertical::MeasureContent(const Size& availableSize)
 	{
 		if (m_resizePolicy == KeepLeftSize)
 		{
@@ -115,7 +115,7 @@ namespace Widgets
 		}
 		else //KeepRightSize
 		{
-			int32_t leftSize = availableSize.x - m_fixedSize - m_pSplit->GetWidth();
+			int32_t leftSize = availableSize.m_width - m_fixedSize - m_pSplit->GetWidth();
 			m_pLeftContainer->SetWidth(leftSize);
 		}
 
