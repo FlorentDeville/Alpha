@@ -144,6 +144,11 @@ namespace Widgets
 		m_isSelected = false;
 	}
 
+	ButtonStyle& Button::GetDefaultStyle()
+	{
+		return m_defaultStyle;
+	}
+
 	ButtonStyle& Button::GetHoverStyle()
 	{
 		return m_hoverStyle;
