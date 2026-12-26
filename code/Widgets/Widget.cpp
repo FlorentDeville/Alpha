@@ -193,6 +193,8 @@ namespace Widgets
 
 		//pass down to the children
 		ArrangeContent(m_size, m_absPos);
+
+		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
 	}
 
 	Core::UInt2 Widget::MeasureContent(const Core::UInt2& availableSize)
