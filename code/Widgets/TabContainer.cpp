@@ -14,6 +14,8 @@
 
 namespace Widgets
 {
+	static const int HEADER_HEIGHT = 21;
+
 	TabContainer::TabContainer(bool headerTop)
 		: Widget()
 		, m_selectedTab(-1)
@@ -29,7 +31,7 @@ namespace Widgets
 
 		Widget::AddWidget(m_pInternalLayout);
 
-		m_pHeaderLayout = new Layout(0, 20, 0, 0);
+		m_pHeaderLayout = new Layout(0, HEADER_HEIGHT, 0, 0);
 		m_pHeaderLayout->SetSizePolicy(FILL, FIXED);
 		m_pHeaderLayout->SetDirection(Layout::Direction::Horizontal);
 		m_pHeaderLayout->SetSpace(Core::Int2(2, 0));
@@ -65,8 +67,7 @@ namespace Widgets
 		const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(WidgetMgr::Get().GetUIFontId());
 
 		const int DEFAULT_WIDTH = 50;
-		const int DEFAULT_HEIGHT = 17;
-		DirectX::XMUINT2 textRect(DEFAULT_WIDTH, DEFAULT_HEIGHT);
+		DirectX::XMUINT2 textRect(DEFAULT_WIDTH, HEADER_HEIGHT);
 
 		uint64_t tabIndex = m_tabHeaders.size();
 		m_tabIdToIndex[SID(header.c_str())] = tabIndex;
