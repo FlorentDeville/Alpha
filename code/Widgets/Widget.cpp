@@ -74,46 +74,69 @@ namespace Widgets
 		}
 	}
 
-	Size Widget::Measure(const Size& parentSize)
+	Size Widget::Measure(const Size& availableSize)
 	{
-		Size availableSize = parentSize;
+		Size availableContentSize = availableSize;
 
 		// calculate the available size based on the size policy.
 		// for CONTENT and FILL policy, leave the available size equal to the parent so MeasureContent can measure the children
 		// using as much space as possible.
 		if (m_layout.m_widthPolicy == FIXED)
-			availableSize.m_width = m_layout.m_defaultSize.x;
+			availableContentSize.m_width = m_layout.m_defaultSize.x;
 
 		if (m_layout.m_heightPolicy == FIXED)
-			availableSize.m_height = m_layout.m_defaultSize.y;
+			availableContentSize.m_height = m_layout.m_defaultSize.y;
 
-		//remove the border if any. The border take space even if it's not visible.
+		//remove the border if any. The border takes space even if it's not visible.
 		if (m_borderWidth > 0)
 		{
-			availableSize.m_width = max(0, availableSize.m_width - 2 * m_borderWidth);
-			availableSize.m_height = max(0, availableSize.m_height - 2 * m_borderWidth);
+			if(!availableContentSize.IsInfiniteWidth())
+				availableContentSize.m_width = max(0, availableContentSize.m_width - 2 * m_borderWidth);
+
+			if(!availableContentSize.IsInfiniteHeight())
+				availableContentSize.m_height = max(0, availableContentSize.m_height - 2 * m_borderWidth);
 		}
 
 		//if I had min and max size, it should be clamped here before passing to the children
 		
 		//measure the content or children
-		Size contentSize = MeasureContent(availableSize);
+		Size contentSize = MeasureContent(availableContentSize);
+		
+		assert(contentSize.IsFinite() && "MeasureContent must return a finite size.");
 
 		//base on policy pick the desired size
 		Core::UInt2 desiredSize(0, 0);
 		if (m_layout.m_widthPolicy == FIXED)
+		{
 			desiredSize.x = m_layout.m_defaultSize.x;
+		}
 		else if (m_layout.m_widthPolicy == FILL)
-			desiredSize.x = parentSize.m_width;
+		{
+			if (availableSize.IsInfiniteWidth())
+				desiredSize.x = m_layout.m_defaultSize.x;
+			else
+				desiredSize.x = availableSize.m_width;
+		}
 		else // CONTENT
+		{
 			desiredSize.x = contentSize.m_width + m_borderWidth * 2;
+		}
 
 		if (m_layout.m_heightPolicy == FIXED)
+		{
 			desiredSize.y = m_layout.m_defaultSize.y;
+		}
 		else if (m_layout.m_heightPolicy == FILL)
-			desiredSize.y = parentSize.m_height;
+		{
+			if (availableSize.IsInfiniteHeight())
+				desiredSize.y = m_layout.m_defaultSize.y;
+			else
+				desiredSize.y = availableSize.m_height;
+		}
 		else // CONTENT
+		{
 			desiredSize.y = contentSize.m_height + m_borderWidth * 2;
+		}
 
 		//if I had min and max, clamp it here
 		

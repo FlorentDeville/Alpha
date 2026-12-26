@@ -154,13 +154,14 @@ namespace Widgets
 		void CaptureMouse();	//Receive the mouse events events if the mouse is not on the widget
 		void ReleaseMouse();	//Stop receiving the mouse events
 
-		// Measure the desired size of the widgets.
-		Size Measure(const Size& parentSize);
+		// Measure the desired size of the widget. The return size must be finite.
+		Size Measure(const Size& availableSize);
 
 		// Calculate the final rectangle of the widget
 		void Arrange(const Core::UInt2& availableSize, const Core::Int3& parentPosition);
 
 		// Customized measurement of content. availableSize is the available size of the widget to display its children.
+		// The returned Size must not be infinite.
 		virtual Size MeasureContent(const Size& availableSize);
 
 		virtual void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
