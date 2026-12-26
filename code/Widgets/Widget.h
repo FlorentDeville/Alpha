@@ -15,6 +15,7 @@
 
 #include "Widgets/Events/PostedEventCallback.h"
 #include "Widgets/Tools/Color.h"
+#include "Widgets/Tools/Size.h"
 #include "Widgets/Tools/Margin.h"
 #include "Widgets/Tools/SizeStyle.h"
 
@@ -154,13 +155,13 @@ namespace Widgets
 		void ReleaseMouse();	//Stop receiving the mouse events
 
 		// Measure the desired size of the widgets.
-		Core::UInt2 Measure(const Core::UInt2& parentSize);
+		Size Measure(const Size& parentSize);
 
 		// Calculate the final rectangle of the widget
 		void Arrange(const Core::UInt2& availableSize, const Core::Int3& parentPosition);
 
 		// Customized measurement of content. availableSize is the available size of the widget to display its children.
-		virtual Core::UInt2 MeasureContent(const Core::UInt2& availableSize);
+		virtual Size MeasureContent(const Size& availableSize);
 
 		virtual void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
 

@@ -74,52 +74,52 @@ namespace Widgets
 		}
 	}
 
-	Core::UInt2 Widget::Measure(const Core::UInt2& parentSize)
+	Size Widget::Measure(const Size& parentSize)
 	{
-		Core::UInt2 availableSize = parentSize;
+		Size availableSize = parentSize;
 
 		// calculate the available size based on the size policy.
 		// for CONTENT and FILL policy, leave the available size equal to the parent so MeasureContent can measure the children
 		// using as much space as possible.
 		if (m_layout.m_widthPolicy == FIXED)
-			availableSize.x = m_layout.m_defaultSize.x;
+			availableSize.m_width = m_layout.m_defaultSize.x;
 
 		if (m_layout.m_heightPolicy == FIXED)
-			availableSize.y = m_layout.m_defaultSize.y;
+			availableSize.m_height = m_layout.m_defaultSize.y;
 
 		//remove the border if any. The border take space even if it's not visible.
 		if (m_borderWidth > 0)
 		{
-			availableSize.x = max(0, availableSize.x - 2 * m_borderWidth);
-			availableSize.y = max(0, availableSize.y - 2 * m_borderWidth);
+			availableSize.m_width = max(0, availableSize.m_width - 2 * m_borderWidth);
+			availableSize.m_height = max(0, availableSize.m_height - 2 * m_borderWidth);
 		}
 
 		//if I had min and max size, it should be clamped here before passing to the children
 		
 		//measure the content or children
-		Core::UInt2 contentSize = MeasureContent(availableSize);
+		Size contentSize = MeasureContent(availableSize);
 
 		//base on policy pick the desired size
 		Core::UInt2 desiredSize(0, 0);
 		if (m_layout.m_widthPolicy == FIXED)
 			desiredSize.x = m_layout.m_defaultSize.x;
 		else if (m_layout.m_widthPolicy == FILL)
-			desiredSize.x = parentSize.x;
+			desiredSize.x = parentSize.m_width;
 		else // CONTENT
-			desiredSize.x = contentSize.x + m_borderWidth * 2;
+			desiredSize.x = contentSize.m_width + m_borderWidth * 2;
 
 		if (m_layout.m_heightPolicy == FIXED)
 			desiredSize.y = m_layout.m_defaultSize.y;
 		else if (m_layout.m_heightPolicy == FILL)
-			desiredSize.y = parentSize.y;
+			desiredSize.y = parentSize.m_height;
 		else // CONTENT
-			desiredSize.y = contentSize.y + m_borderWidth * 2;
+			desiredSize.y = contentSize.m_height + m_borderWidth * 2;
 
 		//if I had min and max, clamp it here
 		
 		//return the desired size. Set it as the size.
 		m_desiredSize = desiredSize;
-		return desiredSize;
+		return Size(desiredSize.x, desiredSize.y);
 	}
 
 	void Widget::Arrange(const Core::UInt2& availableSize, const Core::Int3& parentAbsPos)
@@ -198,19 +198,19 @@ namespace Widgets
 		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
 	}
 
-	Core::UInt2 Widget::MeasureContent(const Core::UInt2& availableSize)
+	Size Widget::MeasureContent(const Size& availableSize)
 	{
 		//by default return the max size
-		Core::UInt2 maxSize(0, 0);
+		Size maxSize;
 
 		for (Widget* pChildren : m_children)
 		{
 			if (!pChildren->IsEnabled())
 				continue;
 
-			Core::UInt2 desiredSize = pChildren->Measure(availableSize);
-			maxSize.x = max(maxSize.x, desiredSize.x);
-			maxSize.y = max(maxSize.y, desiredSize.y);
+			Size desiredSize = pChildren->Measure(availableSize);
+			maxSize.m_width = max(maxSize.m_width, desiredSize.m_width);
+			maxSize.m_height = max(maxSize.m_height, desiredSize.m_height);
 		}
 
 		return maxSize;

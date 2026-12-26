@@ -32,6 +32,7 @@
     <ClInclude Include="Models\SelectionModel.h" />
     <ClInclude Include="Models\SelectionRow.h" />
     <ClInclude Include="Shortcuts\Shortcut.h" />
+    <ClInclude Include="Tools\Size.h" />
     <ClInclude Include="Tools\Margin.h" />
     <ClInclude Include="Tools\SizeStyle.h" />
     <ClInclude Include="Split.h" />
@@ -94,6 +95,7 @@
     <ClCompile Include="TextBox.cpp" />
     <ClCompile Include="Tools\Color.cpp" />
     <ClCompile Include="Tools\DefaultColors.cpp" />
+    <ClCompile Include="Tools\Size.cpp" />
     <ClCompile Include="Tools\Margin.cpp" />
     <ClCompile Include="Widgets\Viewport.cpp" />
     <ClCompile Include="Widget.cpp" />
