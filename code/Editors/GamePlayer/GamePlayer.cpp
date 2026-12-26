@@ -23,6 +23,7 @@
 
 #include "Widgets/Button.h"
 #include "Widgets/Layout.h"
+#include "Widgets/MenuBar.h"
 #include "Widgets/Widgets/Viewport.h"
 
 namespace Editors
@@ -32,6 +33,7 @@ namespace Editors
 		, m_pPso(nullptr)
 		, m_pRootSig(nullptr)
 		, m_pViewport(nullptr)
+		, m_pShowCollisionButton(nullptr)
 	{}
 
 	GamePlayer::~GamePlayer()
@@ -43,24 +45,17 @@ namespace Editors
 	{
 		CreateDefaultWidgets(param.m_pParent, "Game");
 	
-		Widgets::Layout* pMenu = new Widgets::Layout(Widgets::Layout::Horizontal, Widgets::FILL, Widgets::CONTENT);
-		m_pInternalLayout->AddWidget(pMenu);
-
-		Widgets::Button* pPlayButton = new Widgets::Button("Play");
+		Widgets::Button* pPlayButton = m_pMenuBar->AddButton("Play");
 		pPlayButton->OnClick([this]() { OnClick_Play(); });
-		pMenu->AddWidget(pPlayButton);
 
-		Widgets::Button* pPauseButton = new Widgets::Button("Pause");
+		Widgets::Button* pPauseButton = m_pMenuBar->AddButton("Pause");
 		pPauseButton->OnClick([this]() { OnClick_Pause(); });
-		pMenu->AddWidget(pPauseButton);
 
-		Widgets::Button* pStopButton = new Widgets::Button("Stop");
+		Widgets::Button* pStopButton = m_pMenuBar->AddButton("Stop");
 		pStopButton->OnClick([this]() { OnClick_Stop(); });
-		pMenu->AddWidget(pStopButton);
 
-		m_pShowCollisionButton = new Widgets::Button("Toggle Collision");
+		m_pShowCollisionButton = m_pMenuBar->AddButton("Toggle Collision");
 		m_pShowCollisionButton->OnClick([this]() {OnClick_ShowCollison(); });
-		pMenu->AddWidget(m_pShowCollisionButton);
 
 		const int WIDTH = 1920;
 		const int HEIGHT = 1080;
