@@ -27,7 +27,7 @@ namespace Widgets
 		, m_backgroundColor(Color(0.12f, 0.12f, 0.12f))
 		, m_borderColor(Color(1.f, 1.f, 1.f))
 		, m_showBorder(false)
-		, m_borderWidth(1)
+		, m_borderWidth(0)
 		, m_name()
 		, m_enabled(true)
 		, m_focusPolicy(FOCUS_POLICY::DEFAULT)
