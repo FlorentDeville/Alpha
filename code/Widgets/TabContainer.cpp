@@ -16,7 +16,7 @@ namespace Widgets
 {
 	TabContainer::TabContainer(bool headerTop)
 		: Widget()
-		, m_selectedTab(0)
+		, m_selectedTab(-1)
 		, m_pInternalLayout(nullptr)
 		, m_pHeaderLayout(nullptr)
 		, m_pContentContainer(nullptr)
