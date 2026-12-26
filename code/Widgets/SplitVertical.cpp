@@ -19,9 +19,7 @@ namespace Widgets
 		, m_pLayout(nullptr)
 		, m_resizePolicy(KeepLeftSize)
 	{
-		m_pLayout = new Layout(0, 0, 0, 0);
-		m_pLayout->SetSizePolicy(FILL, FILL);
-		m_pLayout->SetDirection(Layout::Direction::Horizontal);
+		m_pLayout = new Layout(Layout::Horizontal, FILL, FILL);
 		Widget::AddWidget(m_pLayout);
 
 		m_pLeftContainer = new Container(200, 0);

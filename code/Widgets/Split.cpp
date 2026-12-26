@@ -27,8 +27,8 @@ Split::Split(bool isVerticalSplit)
 	, m_isHovered(false)
 {
 	SetSizePolicy(FIXED, FILL);
-	m_size.x = 10;
-	m_size.y = 10;
+	m_layout.m_defaultSize.x = 10;
+	m_layout.m_defaultSize.y = 10;
 }
 
 Split::~Split()
