@@ -95,6 +95,7 @@ namespace Widgets
 		Core::UInt2 size = m_pLeftContainer->GetSize();
 		size.x = width;
 		m_pLeftContainer->SetSize(size);
+		m_fixedSize = width;
 	}
 
 	void SplitVertical::SetRightPanelWidth(int width)
@@ -102,11 +103,27 @@ namespace Widgets
 		Core::UInt2 size = m_pRightContainer->GetSize();
 		size.x = width;
 		m_pRightContainer->SetSize(size);
+		m_fixedSize = width;
 	}
 
 	void SplitVertical::SetResizePolicy(ResizePolicy policy)
 	{
 		m_resizePolicy = policy;
+	}
+
+	Core::UInt2 SplitVertical::MeasureContent(const Core::UInt2& availableSize)
+	{
+		if (m_resizePolicy == KeepLeftSize)
+		{
+			m_pLeftContainer->SetWidth(m_fixedSize);
+		}
+		else //KeepRightSize
+		{
+			int32_t leftSize = availableSize.x - m_fixedSize - m_pSplit->GetWidth();
+			m_pLeftContainer->SetWidth(leftSize);
+		}
+
+		return Widget::MeasureContent(availableSize);
 	}
 
 	void SplitVertical::Split_OnDrag(const Core::Int2& mousePosition)
@@ -125,8 +142,10 @@ namespace Widgets
 		if (newRightContainerWidth < MIN_SIZE)
 			return;
 
-		m_pLeftContainer->SetWidth(newLeftContainerWidth);
-		m_pRightContainer->SetWidth(newRightContainerWidth);
+		if (m_resizePolicy == KeepLeftSize)
+			m_fixedSize = newLeftContainerWidth;
+		else
+			m_fixedSize = newRightContainerWidth;
 
 		WidgetMgr::Get().RequestResize();
 	}
