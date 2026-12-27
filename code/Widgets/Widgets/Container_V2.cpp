@@ -341,7 +341,8 @@ namespace Widgets
 		}
 
 		//check if the scroll bar must be visible
-		if (maxContentDesiredSize.m_width > availableSize.m_width)
+		uint32_t innerWidth = m_showVScrollBar ? availableSize.m_width - SCROLL_CONTAINER_SIZE : availableSize.m_width;
+		if (maxContentDesiredSize.m_width > innerWidth)
 		{
 			m_pHScrollContainer->Enable();
 			m_pHScrollBar->Enable();
@@ -354,6 +355,7 @@ namespace Widgets
 			m_showHScrollBar = false;
 		}
 
+		uint32_t innerHeight = m_showHScrollBar ? availableSize.m_height - SCROLL_CONTAINER_SIZE : availableSize.m_height;
 		if (maxContentDesiredSize.m_height > availableSize.m_height)
 		{
 			m_pVScrollContainer->Enable();
@@ -421,12 +423,15 @@ namespace Widgets
 			childrenMax.y = max(childrenMax.y, pChild->GetScreenY() + pChild->GetHeight() - m_absPosOffset.y);
 		}
 
+		m_scrollingDistance.x = childrenMax.x > static_cast<uint32_t>(m_hScrollContainerSize) ? childrenMax.x - m_hScrollContainerSize : 0;
+		m_absPosOffset.x = saturate(m_absPosOffset.x, -static_cast<int32_t>(m_scrollingDistance.x), 0);
+
+		m_scrollingDistance.y = childrenMax.y > static_cast<uint32_t>(m_vScrollContainerSize) ? childrenMax.y - m_vScrollContainerSize : 0;
+		m_absPosOffset.y = saturate(m_absPosOffset.y, -static_cast<int32_t>(m_scrollingDistance.y), 0);
+
 		//now place the scroll bar
 		if (m_showHScrollBar)
 		{
-			m_scrollingDistance.x = childrenMax.x - m_hScrollContainerSize;
-			m_absPosOffset.x = saturate(m_absPosOffset.x, -static_cast<int32_t>(m_scrollingDistance.x), 0);
-
 			Core::Int3 scrollAbsPos = parentPosition;
 			scrollAbsPos.y += (parentSize.y - SCROLL_CONTAINER_SIZE);
 
@@ -444,9 +449,6 @@ namespace Widgets
 
 		if (m_showVScrollBar)
 		{
-			m_scrollingDistance.y = childrenMax.y - m_vScrollContainerSize;
-			m_absPosOffset.y = saturate(m_absPosOffset.y, -static_cast<int32_t>(m_scrollingDistance.y), 0);
-
 			Core::UInt2 scrollSize(SCROLL_CONTAINER_SIZE, m_vScrollContainerSize);
 			Core::Int3 scrollAbsPos = parentPosition;
 			scrollAbsPos.x += (parentSize.x - SCROLL_CONTAINER_SIZE);
