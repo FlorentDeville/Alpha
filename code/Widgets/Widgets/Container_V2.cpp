@@ -425,6 +425,7 @@ namespace Widgets
 		if (m_showHScrollBar)
 		{
 			m_scrollingDistance.x = childrenMax.x - m_hScrollContainerSize;
+			m_absPosOffset.x = saturate(m_absPosOffset.x, -static_cast<int32_t>(m_scrollingDistance.x), 0);
 
 			Core::Int3 scrollAbsPos = parentPosition;
 			scrollAbsPos.y += (parentSize.y - SCROLL_CONTAINER_SIZE);
@@ -444,6 +445,7 @@ namespace Widgets
 		if (m_showVScrollBar)
 		{
 			m_scrollingDistance.y = childrenMax.y - m_vScrollContainerSize;
+			m_absPosOffset.y = saturate(m_absPosOffset.y, -static_cast<int32_t>(m_scrollingDistance.y), 0);
 
 			Core::UInt2 scrollSize(SCROLL_CONTAINER_SIZE, m_vScrollContainerSize);
 			Core::Int3 scrollAbsPos = parentPosition;
