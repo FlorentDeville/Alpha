@@ -356,7 +356,7 @@ namespace Widgets
 		}
 
 		uint32_t innerHeight = m_showHScrollBar ? availableSize.m_height - SCROLL_CONTAINER_SIZE : availableSize.m_height;
-		if (maxContentDesiredSize.m_height > availableSize.m_height)
+		if (maxContentDesiredSize.m_height > innerHeight)
 		{
 			m_pVScrollContainer->Enable();
 			m_pVScrollBar->Enable();
@@ -419,8 +419,8 @@ namespace Widgets
 			childPosition.y += m_absPosOffset.y;
 			pChild->Arrange(childSize, childPosition);
 
-			childrenMax.x = max(childrenMax.x, pChild->GetScreenX() + pChild->GetWidth() - m_absPosOffset.x);
-			childrenMax.y = max(childrenMax.y, pChild->GetScreenY() + pChild->GetHeight() - m_absPosOffset.y);
+			childrenMax.x = max(childrenMax.x, pChild->GetWidth());
+			childrenMax.y = max(childrenMax.y, pChild->GetHeight());
 		}
 
 		m_scrollingDistance.x = childrenMax.x > static_cast<uint32_t>(m_hScrollContainerSize) ? childrenMax.x - m_hScrollContainerSize : 0;
