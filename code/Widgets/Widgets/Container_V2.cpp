@@ -355,7 +355,17 @@ namespace Widgets
 		}
 
 		if (maxContentDesiredSize.m_height > availableSize.m_height)
+		{
+			m_pVScrollContainer->Enable();
+			m_pVScrollBar->Enable();
 			m_showVScrollBar = true;
+		}
+		else
+		{
+			m_pVScrollContainer->Disable();
+			m_pVScrollBar->Disable();
+			m_showVScrollBar = false;
+		}
 
 		//set the size of the scroll bar because their size policy is fixed so it needs to bet set explicitly here
 		// so it can be used during the Arrange.
