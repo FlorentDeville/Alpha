@@ -30,6 +30,8 @@ namespace Widgets
 		, m_hScrollContainerSize(0)
 		, m_showHScrollBar(false)
 		, m_externalWidgets()
+		, m_enableHorizontalScroll(true)
+		, m_enableVerticalScroll(true)
 	{
 		m_virtualSize.x = 100000;
 		m_virtualSize.y = 100000;
@@ -327,7 +329,9 @@ namespace Widgets
 
 	Size Container_V2::MeasureContent(const Size& availableSize)
 	{
-		Size contentAvailableSize(Size::Infinity, Size::Infinity);
+		uint32_t width = m_enableHorizontalScroll ? Size::Infinity : availableSize.m_width;
+		uint32_t height = m_enableVerticalScroll ? Size::Infinity : availableSize.m_height;
+		Size contentAvailableSize(width, height);
 		Size maxContentDesiredSize;
 		for (Widget* pChild : m_externalWidgets)
 		{
@@ -342,7 +346,7 @@ namespace Widgets
 
 		//check if the scroll bar must be visible
 		uint32_t innerWidth = m_showVScrollBar ? availableSize.m_width - SCROLL_CONTAINER_SIZE : availableSize.m_width;
-		if (maxContentDesiredSize.m_width > innerWidth)
+		if (maxContentDesiredSize.m_width > innerWidth && m_enableHorizontalScroll)
 		{
 			m_pHScrollContainer->Enable();
 			m_pHScrollBar->Enable();
@@ -356,7 +360,7 @@ namespace Widgets
 		}
 
 		uint32_t innerHeight = m_showHScrollBar ? availableSize.m_height - SCROLL_CONTAINER_SIZE : availableSize.m_height;
-		if (maxContentDesiredSize.m_height > innerHeight)
+		if (maxContentDesiredSize.m_height > innerHeight && m_enableVerticalScroll)
 		{
 			m_pVScrollContainer->Enable();
 			m_pVScrollBar->Enable();
@@ -372,6 +376,7 @@ namespace Widgets
 		//set the size of the scroll bar because their size policy is fixed so it needs to bet set explicitly here
 		// so it can be used during the Arrange.
 		// Maybe a more elegant way would be to set the scroll container to fill and pass the size to measure.
+		if(m_showHScrollBar)
 		{
 			m_hScrollContainerSize = availableSize.m_width;
 			if (m_showVScrollBar)
@@ -385,6 +390,8 @@ namespace Widgets
 			m_pHScrollBar->SetSize(scrollBarSize);
 			m_pHScrollBar->Measure(Size(scrollBarSize.x, scrollBarSize.y));
 		}
+
+		if(m_showVScrollBar)
 		{
 			m_vScrollContainerSize = availableSize.m_height;
 			if (m_showHScrollBar)
@@ -464,6 +471,16 @@ namespace Widgets
 
 			m_pVScrollBar->Arrange(parentSize, scrollBarAbsPos);
 		}
+	}
+
+	void Container_V2::HorizontalScroll(bool enable)
+	{
+		m_enableHorizontalScroll = enable;
+	}
+
+	void Container_V2::VerticalScroll(bool enable)
+	{
+		m_enableVerticalScroll = enable;
 	}
 
 	void Container_V2::UpdateVScrollBarPositionFromOffset()
