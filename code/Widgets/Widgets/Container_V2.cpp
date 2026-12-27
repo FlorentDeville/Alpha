@@ -328,27 +328,75 @@ namespace Widgets
 	Size Container_V2::MeasureContent(const Size& availableSize)
 	{
 		Size contentAvailableSize(Size::Infinity, Size::Infinity);
-		Size contentDesiredSize = Widget::MeasureContent(contentAvailableSize);
-		return contentDesiredSize;
+		Size maxContentDesiredSize;
+		for (Widget* pChild : m_externalWidgets)
+		{
+			if (!pChild->IsEnabled())
+				continue;
+
+			Size contentDesiredSize = pChild->Measure(contentAvailableSize);
+
+			maxContentDesiredSize.m_width = max(maxContentDesiredSize.m_width, contentDesiredSize.m_width);
+			maxContentDesiredSize.m_height = max(maxContentDesiredSize.m_height, contentDesiredSize.m_height);
+		}
+
+		//check if the scroll bar must be visible
+		if (maxContentDesiredSize.m_width > availableSize.m_width)
+		{
+			m_pHScrollContainer->Enable();
+			m_pHScrollBar->Enable();
+			m_showHScrollBar = true;
+		}
+		else
+		{
+			m_pHScrollContainer->Disable();
+			m_pHScrollBar->Disable();
+			m_showHScrollBar = false;
+		}
+
+		if (maxContentDesiredSize.m_height > availableSize.m_height)
+			m_showVScrollBar = true;
+
+		//set the size of the scroll bar because their size policy is fixed so it needs to bet set explicitly here
+		// so it can be used during the Arrange.
+		// Maybe a more elegant way would be to set the scroll container to fill and pass the size to measure.
+		{
+			m_hScrollContainerSize = availableSize.m_width;
+			if (m_showVScrollBar)
+				m_hScrollContainerSize -= SCROLL_CONTAINER_SIZE;
+
+			Core::UInt2 hScrollSize(m_hScrollContainerSize, SCROLL_CONTAINER_SIZE);
+			m_pHScrollContainer->SetSize(hScrollSize);
+			m_pHScrollContainer->Measure(Size(hScrollSize.x, hScrollSize.y));
+
+			Core::UInt2 scrollBarSize(m_hScrollContainerSize / 2, SCROLLBAR_CONTAINER_SIZE);
+			m_pHScrollBar->SetSize(scrollBarSize);
+			m_pHScrollBar->Measure(Size(scrollBarSize.x, scrollBarSize.y));
+		}
+		{
+			m_vScrollContainerSize = availableSize.m_height;
+			if (m_showHScrollBar)
+				m_vScrollContainerSize -= SCROLL_CONTAINER_SIZE;
+
+			Core::UInt2 vScrollSize(SCROLL_CONTAINER_SIZE, m_vScrollContainerSize);
+			m_pVScrollContainer->SetSize(vScrollSize);
+			m_pVScrollContainer->Measure(Size(vScrollSize.x, vScrollSize.y));
+
+			Core::UInt2 scrollBarSize(SCROLLBAR_CONTAINER_SIZE, m_vScrollContainerSize / 2);
+			m_pVScrollBar->SetSize(scrollBarSize);
+			m_pVScrollBar->Measure(Size(scrollBarSize.x, scrollBarSize.y));
+		}
+
+		return maxContentDesiredSize;
 	}
 
 	void Container_V2::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
 	{
-		//if the desired size is bigger than the available size then show the scroll bars
-		m_showHScrollBar = false;
-		m_showVScrollBar = false;
-
 		Core::UInt2 childrenMax = Core::UInt2(0, 0);
 
 		for (Widget* pChild : m_externalWidgets)
 		{
 			Core::UInt2 desiredSize = pChild->GetDesiredSize();
-
-			if (desiredSize.x > parentSize.x)
-				m_showHScrollBar = true;
-
-			if (desiredSize.y > parentSize.y)
-				m_showVScrollBar = true;
 
 			Core::UInt2 childSize;
 			childSize.x = max(parentSize.x, desiredSize.x);
@@ -363,39 +411,16 @@ namespace Widgets
 			childrenMax.y = max(childrenMax.y, pChild->GetScreenY() + pChild->GetHeight() - m_absPosOffset.y);
 		}
 
-		{
-			const int BUFFER_LENGTH = 1024;
-			char buffer[BUFFER_LENGTH] = { '\0' };
-			snprintf(buffer, BUFFER_LENGTH, "absPosOffset %d %d\n", m_absPosOffset.x, m_absPosOffset.y);
-			OutputDebugString(buffer);
-		}
-
-		{
-			const int BUFFER_LENGTH = 1024;
-			char buffer[BUFFER_LENGTH] = { '\0' };
-			snprintf(buffer, BUFFER_LENGTH, "childrenMax %d %d\n", childrenMax.x, childrenMax.y);
-			OutputDebugString(buffer);
-		}
-
 		//now place the scroll bar
 		if (m_showHScrollBar)
 		{
-			if (!m_showVScrollBar)
-				m_hScrollContainerSize = parentSize.x;
-			else
-				m_hScrollContainerSize = parentSize.x - SCROLL_CONTAINER_SIZE;
-
 			m_scrollingDistance.x = childrenMax.x - m_hScrollContainerSize;
 
-			Core::UInt2 scrollSize(m_hScrollContainerSize, SCROLL_CONTAINER_SIZE);
 			Core::Int3 scrollAbsPos = parentPosition;
 			scrollAbsPos.y += (parentSize.y - SCROLL_CONTAINER_SIZE);
-			
-			m_pHScrollContainer->Enable();
-			m_pHScrollContainer->SetSize(scrollSize); //the container is using fixed size so I need to change the default size
-			m_pHScrollContainer->Arrange(scrollSize, scrollAbsPos);
 
-			Core::UInt2 scrollBarSize(m_hScrollContainerSize / 2, SCROLLBAR_CONTAINER_SIZE);
+			m_pHScrollContainer->Arrange(parentSize, scrollAbsPos);
+
 			Core::Int3 scrollBarAbsPos = parentPosition;
 			float ratio = -m_absPosOffset.x / static_cast<float>(m_scrollingDistance.x);
 			int32_t scrollBarXPos = static_cast<int32_t>((m_hScrollContainerSize / 2) * ratio);
@@ -403,9 +428,27 @@ namespace Widgets
 			scrollBarAbsPos.y += (m_size.y - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
 			scrollBarAbsPos.z -= 2;
 
-			m_pHScrollBar->Enable();
-			m_pHScrollBar->SetSize(scrollBarSize); //the container is using fixed size so I need to change the default size
-			m_pHScrollBar->Arrange(scrollBarSize, scrollBarAbsPos);
+			m_pHScrollBar->Arrange(parentSize, scrollBarAbsPos);
+		}
+
+		if (m_showVScrollBar)
+		{
+			m_scrollingDistance.y = childrenMax.y - m_vScrollContainerSize;
+
+			Core::UInt2 scrollSize(SCROLL_CONTAINER_SIZE, m_vScrollContainerSize);
+			Core::Int3 scrollAbsPos = parentPosition;
+			scrollAbsPos.x += (parentSize.x - SCROLL_CONTAINER_SIZE);
+
+			m_pVScrollContainer->Arrange(parentSize, scrollAbsPos);
+
+			Core::Int3 scrollBarAbsPos = parentPosition;
+			float ratio = -m_absPosOffset.y / static_cast<float>(m_scrollingDistance.y);
+			int32_t scrollBarYPos = static_cast<int32_t>((m_vScrollContainerSize / 2) * ratio);
+			scrollBarAbsPos.x += (m_size.x - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
+			scrollBarAbsPos.y += scrollBarYPos;
+			scrollBarAbsPos.z -= 2;
+
+			m_pVScrollBar->Arrange(parentSize, scrollBarAbsPos);
 		}
 	}
 
