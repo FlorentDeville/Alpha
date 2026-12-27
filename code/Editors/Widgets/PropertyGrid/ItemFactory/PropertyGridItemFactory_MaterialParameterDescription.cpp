@@ -10,6 +10,7 @@
 
 #include "Systems/Assets/AssetObjects/Material/MaterialParameterDescription.h"
 
+#include "Widgets/Container.h"
 #include "Widgets/Layout.h"
 #include "Widgets/TextBox.h"
 #include "Widgets/Widgets/SliderFloat.h"

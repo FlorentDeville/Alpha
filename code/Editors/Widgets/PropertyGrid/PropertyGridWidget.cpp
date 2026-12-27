@@ -14,13 +14,13 @@
 namespace Editors
 {
 	PropertyGridWidget::PropertyGridWidget()
-		: Widgets::Container()
+		: Parent()
 		, m_nameColumnWidth(200)
 		, m_rowHeight(20)
 	{
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
+		m_pInternalLayout->SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
 		AddWidget(m_pInternalLayout);
 
 		m_pClassName = new Widgets::Label();
