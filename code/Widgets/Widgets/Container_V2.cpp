@@ -337,6 +337,9 @@ namespace Widgets
 		//if the desired size is bigger than the available size then show the scroll bars
 		m_showHScrollBar = false;
 		m_showVScrollBar = false;
+
+		Core::UInt2 childrenMax = Core::UInt2(0, 0);
+
 		for (Widget* pChild : m_externalWidgets)
 		{
 			Core::UInt2 desiredSize = pChild->GetDesiredSize();
@@ -347,7 +350,31 @@ namespace Widgets
 			if (desiredSize.y > parentSize.y)
 				m_showVScrollBar = true;
 
-			pChild->Arrange(parentSize, parentPosition);
+			Core::UInt2 childSize;
+			childSize.x = max(parentSize.x, desiredSize.x);
+			childSize.y = max(parentSize.y, desiredSize.y);
+
+			Core::Int3 childPosition = parentPosition;
+			childPosition.x += m_absPosOffset.x;
+			childPosition.y += m_absPosOffset.y;
+			pChild->Arrange(childSize, childPosition);
+
+			childrenMax.x = max(childrenMax.x, pChild->GetScreenX() + pChild->GetWidth() - m_absPosOffset.x);
+			childrenMax.y = max(childrenMax.y, pChild->GetScreenY() + pChild->GetHeight() - m_absPosOffset.y);
+		}
+
+		{
+			const int BUFFER_LENGTH = 1024;
+			char buffer[BUFFER_LENGTH] = { '\0' };
+			snprintf(buffer, BUFFER_LENGTH, "absPosOffset %d %d\n", m_absPosOffset.x, m_absPosOffset.y);
+			OutputDebugString(buffer);
+		}
+
+		{
+			const int BUFFER_LENGTH = 1024;
+			char buffer[BUFFER_LENGTH] = { '\0' };
+			snprintf(buffer, BUFFER_LENGTH, "childrenMax %d %d\n", childrenMax.x, childrenMax.y);
+			OutputDebugString(buffer);
 		}
 
 		//now place the scroll bar
@@ -358,7 +385,8 @@ namespace Widgets
 			else
 				m_hScrollContainerSize = parentSize.x - SCROLL_CONTAINER_SIZE;
 
-			
+			m_scrollingDistance.x = childrenMax.x - m_hScrollContainerSize;
+
 			Core::UInt2 scrollSize(m_hScrollContainerSize, SCROLL_CONTAINER_SIZE);
 			Core::Int3 scrollAbsPos = parentPosition;
 			scrollAbsPos.y += (parentSize.y - SCROLL_CONTAINER_SIZE);
@@ -367,10 +395,9 @@ namespace Widgets
 			m_pHScrollContainer->SetSize(scrollSize); //the container is using fixed size so I need to change the default size
 			m_pHScrollContainer->Arrange(scrollSize, scrollAbsPos);
 
-
 			Core::UInt2 scrollBarSize(m_hScrollContainerSize / 2, SCROLLBAR_CONTAINER_SIZE);
 			Core::Int3 scrollBarAbsPos = parentPosition;
-			float ratio = 0;//-m_absPosOffset.x / static_cast<float>(m_scrollingDistance.x);
+			float ratio = -m_absPosOffset.x / static_cast<float>(m_scrollingDistance.x);
 			int32_t scrollBarXPos = static_cast<int32_t>((m_hScrollContainerSize / 2) * ratio);
 			scrollBarAbsPos.x += scrollBarXPos;
 			scrollBarAbsPos.y += (m_size.y - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
