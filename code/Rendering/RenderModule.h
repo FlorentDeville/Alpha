@@ -66,6 +66,8 @@ namespace Rendering
 		void BeginMainScene();
 		void EndMainScene();
 
+		void ClearMainSceneDepthBuffer();
+
 		void BindMaterial(const PipelineState& pso);
 		void BindMaterial(const PipelineState& pso, const RootSignature& rs);
 		void BindMaterial(const PipelineState& pso, const RootSignature& rs, const DirectX::XMMATRIX& wvp);
@@ -164,6 +166,7 @@ namespace Rendering
 
 			int m_bufferSize;		//the size of the vertex buffer
 			int m_characterCount;	//the number of character to render
+			int m_characterIndexStart; //Used to render text by batch. Start at m_characterIndexStart and count is m_characterCount - m_characterIndexStart
 			Rendering::PipelineStateId m_psoId;
 		};
 		std::map<Rendering::FontId, FontRenderInfo> m_fontVertexBuffers;	//one font info per font used

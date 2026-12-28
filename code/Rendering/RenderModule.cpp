@@ -239,6 +239,13 @@ namespace Rendering
 
 		// Set render targets
 		m_pRenderCommandList->OMSetRenderTargets(1, &m_mainRTV[m_currentBackBufferIndex], FALSE, &m_mainDSV);
+
+		for (std::pair<const Rendering::FontId, FontRenderInfo>& fontPair : m_fontVertexBuffers)
+		{
+			FontRenderInfo& info = fontPair.second;
+			info.m_characterCount = 0;
+			info.m_characterIndexStart = 0;
+		}
 	}
 
 	void RenderModule::EndMainScene()
@@ -249,6 +256,12 @@ namespace Rendering
 			CD3DX12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(pBackBuffer, D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
 			m_pRenderCommandList->ResourceBarrier(1, &barrier);
 		}
+	}
+
+	void RenderModule::ClearMainSceneDepthBuffer()
+	{
+		float depthValue = 1.f;
+		m_pRenderCommandList->ClearDepthStencilView(m_mainDSV, D3D12_CLEAR_FLAG_DEPTH, depthValue, 0, 0, nullptr);
 	}
 
 	void RenderModule::BindMaterial(const PipelineState& pso)
@@ -580,6 +593,9 @@ namespace Rendering
 			FontRenderInfo& info = fontPair.second;
 			const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(fontPair.first);
 
+			if (info.m_characterIndexStart == info.m_characterCount)
+				continue;
+
 			ID3D12GraphicsCommandList2* pCommandList = GetRenderCommandList();
 
 			// set the text pipeline state object
@@ -603,10 +619,10 @@ namespace Rendering
 			pCommandList->SetGraphicsRootDescriptorTable(0, pSrv->GetGPUDescriptorHandleForHeapStart());
 
 			// we are going to have 4 vertices per character (trianglestrip to make quad), and each instance is one character
-			pCommandList->DrawInstanced(4, info.m_characterCount, 0, 0);
+			pCommandList->DrawInstanced(4, info.m_characterCount - info.m_characterIndexStart, 0, info.m_characterIndexStart);
 
-			//reset the character count for next frame
-			info.m_characterCount = 0;
+			// prepare for the next batch
+			info.m_characterIndexStart = info.m_characterCount;
 		}
 	}
 
