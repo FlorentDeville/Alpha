@@ -325,182 +325,21 @@ namespace Widgets
 		else if (m_pOverlay)
 		{
 			widgetsSortedQueue = &m_sortedWidgetsModal;
-		}
-		switch (msg.m_id)
-		{
-		case Os::MouseMove:
-		{
-			bool hasExited = false;
-			bool hasMoved = false; //you can only move or enter in a single frame. So I use the same flag here.
 
-			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
+			//if mouse event, make sure it is inside the overlay root
+			if (msg.m_id == Os::MouseLDown)
 			{
-				Widget* pWidget = *it;
-				if (!pWidget->IsEnabled())
-					continue;
-
-				GlobalEvent ev;
-				ConvertMessageToEvent(pWidget, msg, ev);
-
-				switch (ev.m_id)
+				bool isInside = m_pOverlay->IsInsideVisibleRect(msg.m_low.m_uint32[0], msg.m_low.m_uint32[1]);
+				if (!isInside)
 				{
-				case EventType::kMouseEnter:
-				case EventType::kMouseMove:
-				{
-					if (hasMoved)
-					{
-						continue;
-					}
-					else
-					{
-						hasMoved = pWidget->Handle(ev);
-					}
-				}
-				break;
-
-				case EventType::kMouseExit:
-				{
-					if (hasExited)
-					{
-						continue;
-					}
-					else
-					{
-						hasExited = pWidget->Handle(ev);
-					}
-				}
-				break;
-				
-				case EventType::kUnknown:
-					break;
-
-				default:
-					assert(false);
-					break;
-				}
-				
-				if (hasExited && hasMoved)
-					break;
-			}
-			m_prevMouseX = msg.m_low.m_uint32[0];
-			m_prevMouseY = msg.m_low.m_uint32[1];
-		}
-		break;
-
-		case Os::MouseLDown:
-		case Os::MouseLUp:
-		case Os::MouseMDown:
-		case Os::MouseMUp:
-		case Os::MouseRDown:
-		case Os::MouseRUp:
-		case Os::MouseLDoubleClick:
-		case Os::MouseWheel:
-		{
-			bool setFocus = false;
-			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
-			{
-				Widget* pWidget = *it;
-				if (!pWidget->IsEnabled())
-					continue;
-
-				GlobalEvent ev;
-				ConvertMessageToEvent(pWidget, msg, ev);
-
-				if (ev.m_id != EventType::kUnknown)
-				{
-					if (!setFocus)
-					{
-						SetFocus(pWidget);
-						setFocus = true;
-					}
-
-					bool handled = false;
-					if(ev.m_id == Os::MouseWheel)
-						handled = pWidget->Handle(ev);
-					else
-						handled = pWidget->Handle(ev);
-
-					if (handled)
-						break;
+					//SetFocus(m_pRoot);
+					CloseOverlay();
+					return;
 				}
 			}
 		}
-		break;
-
-		case Os::VirtualKeyDown:
-		{
-			//First try to handle the inputs, then check if it's a shortcut.
-			//Shortcuts need to be checked after regular inputs. For example a TextBox wants to handle
-			//keyboard events first and not trigger a shortcut
-			bool handled = false;
-
-			if (m_pFocusedWidget)
-			{
-				GlobalEvent ev;
-				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
-				if (ev.m_id != EventType::kUnknown)
-				{
-					Widget* pWidget = m_pFocusedWidget;
-					
-					while (pWidget && !handled)
-					{
-						handled = pWidget->Handle(ev);
-						pWidget = pWidget->GetParent();
-					}
-				}
-			}
-
-			if (!handled)
-			{
-				for (Shortcut* pShortcut : m_shortcutsArray)
-				{
-					pShortcut->Evaluate();
-				}
-			}
-		}
-		break;
-
-		case Os::VirtualKeyUp:
-		{
-			if (m_pFocusedWidget)
-			{
-				GlobalEvent ev;
-				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
-				if (ev.m_id != EventType::kUnknown)
-				{
-					Widget* pWidget = m_pFocusedWidget;
-					bool handled = false;
-					while (pWidget && !handled)
-					{
-						handled = pWidget->Handle(ev);
-						pWidget = pWidget->GetParent();
-					}
-				}
-			}
-		}
-		break;
-
-		case Os::CharKeyDown:
-		{
-			//The first 32 characters of the ascii table are unprintable characters, so ignore them.
-			const int UNPRINTABLE_ASCII_CHARACTER = 32;
-			if (msg.m_high.m_uint64 < UNPRINTABLE_ASCII_CHARACTER)
-				break;
-
-			if (m_pFocusedWidget)
-			{
-				GlobalEvent ev;
-				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
-				if (ev.m_id != EventType::kUnknown)
-					m_pFocusedWidget->Handle(ev);
-			}
-		}
-			break;
-
-		default:
-			assert(false);
-			break;
-		}
+		
+		HandleMsg(msg, widgetsSortedQueue);
 	}
 
 	Rendering::FontId WidgetMgr::GetUIFontId() const
@@ -577,6 +416,27 @@ namespace Widgets
 		m_pOverlay = nullptr;
 
 		RequestResize();
+	}
+
+	void WidgetMgr::OpenOverlay(Widget* pOverlay)
+	{
+		if (m_pOverlay == pOverlay)
+			return;
+
+		m_pOverlay = pOverlay;
+		RegisterWidget(pOverlay);
+		Widgets::WidgetMgr::Get().RequestResize();
+		SetFocus(pOverlay);
+	}
+
+	void WidgetMgr::CloseOverlay()
+	{
+		if (!m_pOverlay)
+			return;
+
+		SetFocus(m_pRoot);
+		UnregisterWidget(m_pOverlay);
+		m_pOverlay = nullptr;
 	}
 
 	Rendering::TextureId WidgetMgr::GetIconTextureId(IconId iconId) const
@@ -824,5 +684,184 @@ namespace Widgets
 		pTexture->Init(pData, dataSize);
 
 		return textureId;
+	}
+
+	void WidgetMgr::HandleMsg(const Os::UIMessage& msg, std::deque<Widget*>* widgetsSortedQueue)
+	{
+		switch (msg.m_id)
+		{
+		case Os::MouseMove:
+		{
+			bool hasExited = false;
+			bool hasMoved = false; //you can only move or enter in a single frame. So I use the same flag here.
+
+			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
+			{
+				Widget* pWidget = *it;
+				if (!pWidget->IsEnabled())
+					continue;
+
+				GlobalEvent ev;
+				ConvertMessageToEvent(pWidget, msg, ev);
+
+				switch (ev.m_id)
+				{
+				case EventType::kMouseEnter:
+				case EventType::kMouseMove:
+				{
+					if (hasMoved)
+					{
+						continue;
+					}
+					else
+					{
+						hasMoved = pWidget->Handle(ev);
+					}
+				}
+				break;
+
+				case EventType::kMouseExit:
+				{
+					if (hasExited)
+					{
+						continue;
+					}
+					else
+					{
+						hasExited = pWidget->Handle(ev);
+					}
+				}
+				break;
+
+				case EventType::kUnknown:
+					break;
+
+				default:
+					assert(false);
+					break;
+				}
+
+				if (hasExited && hasMoved)
+					break;
+			}
+			m_prevMouseX = msg.m_low.m_uint32[0];
+			m_prevMouseY = msg.m_low.m_uint32[1];
+		}
+		break;
+
+		case Os::MouseLDown:
+		case Os::MouseLUp:
+		case Os::MouseMDown:
+		case Os::MouseMUp:
+		case Os::MouseRDown:
+		case Os::MouseRUp:
+		case Os::MouseLDoubleClick:
+		case Os::MouseWheel:
+		{
+			bool setFocus = false;
+			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
+			{
+				Widget* pWidget = *it;
+				if (!pWidget->IsEnabled())
+					continue;
+
+				GlobalEvent ev;
+				ConvertMessageToEvent(pWidget, msg, ev);
+
+				if (ev.m_id != EventType::kUnknown)
+				{
+					if (!setFocus)
+					{
+						SetFocus(pWidget);
+						setFocus = true;
+					}
+
+					bool handled = false;
+					if (ev.m_id == Os::MouseWheel)
+						handled = pWidget->Handle(ev);
+					else
+						handled = pWidget->Handle(ev);
+
+					if (handled)
+						break;
+				}
+			}
+		}
+		break;
+
+		case Os::VirtualKeyDown:
+		{
+			//First try to handle the inputs, then check if it's a shortcut.
+			//Shortcuts need to be checked after regular inputs. For example a TextBox wants to handle
+			//keyboard events first and not trigger a shortcut
+			bool handled = false;
+
+			if (m_pFocusedWidget)
+			{
+				GlobalEvent ev;
+				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
+				if (ev.m_id != EventType::kUnknown)
+				{
+					Widget* pWidget = m_pFocusedWidget;
+
+					while (pWidget && !handled)
+					{
+						handled = pWidget->Handle(ev);
+						pWidget = pWidget->GetParent();
+					}
+				}
+			}
+
+			if (!handled)
+			{
+				for (Shortcut* pShortcut : m_shortcutsArray)
+				{
+					pShortcut->Evaluate();
+				}
+			}
+		}
+		break;
+
+		case Os::VirtualKeyUp:
+		{
+			if (m_pFocusedWidget)
+			{
+				GlobalEvent ev;
+				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
+				if (ev.m_id != EventType::kUnknown)
+				{
+					Widget* pWidget = m_pFocusedWidget;
+					bool handled = false;
+					while (pWidget && !handled)
+					{
+						handled = pWidget->Handle(ev);
+						pWidget = pWidget->GetParent();
+					}
+				}
+			}
+		}
+		break;
+
+		case Os::CharKeyDown:
+		{
+			//The first 32 characters of the ascii table are unprintable characters, so ignore them.
+			const int UNPRINTABLE_ASCII_CHARACTER = 32;
+			if (msg.m_high.m_uint64 < UNPRINTABLE_ASCII_CHARACTER)
+				break;
+
+			if (m_pFocusedWidget)
+			{
+				GlobalEvent ev;
+				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
+				if (ev.m_id != EventType::kUnknown)
+					m_pFocusedWidget->Handle(ev);
+			}
+		}
+		break;
+
+		default:
+			assert(false);
+			break;
+		}
 	}
 }

@@ -115,6 +115,9 @@ namespace Widgets
 		void OpenModalWindow(Widget* pModalWindow);
 		void CloseModalWindow();
 
+		void OpenOverlay(Widget* pOverlay);
+		void CloseOverlay();
+
 		Rendering::TextureId GetIconTextureId(IconId iconId) const;
 
 		Rendering::PipelineStateId GetBaseWidgetPsoId() const;
@@ -171,5 +174,7 @@ namespace Widgets
 		void ConvertMessageToEvent(const Widget* pWidget, const Os::UIMessage& msg, GlobalEvent& event) const;
 
 		Rendering::TextureId LoadApplicationResourceImage(AppResources::AppResourceId id) const;
+
+		void HandleMsg(const Os::UIMessage& msg, std::deque<Widget*>* widgetsSortedQueue);
 	};
 }
