@@ -517,12 +517,9 @@ namespace Widgets
 
 	void WidgetMgr::SetFocus(Widget* pWidget)
 	{
-		if (pWidget)
-		{
-			while (pWidget->GetFocusPolicy() == Widget::FOCUS_POLICY::NO_FOCUS)
-				pWidget = pWidget->GetParent();
-		}
-
+		while (pWidget && pWidget->GetFocusPolicy() == Widget::FOCUS_POLICY::NO_FOCUS)
+			pWidget = pWidget->GetParent();
+		
 		if (pWidget == m_pFocusedWidget)
 			return;
 
