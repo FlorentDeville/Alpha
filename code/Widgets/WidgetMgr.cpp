@@ -236,7 +236,15 @@ namespace Widgets
 				continue;
 
 			if (Widget* pParent = pWidget->GetParent())
+			{
 				pParent->DeleteChild(pWidget);
+			}
+			else //an overlay has no parent
+			{
+				UnregisterWidget(pWidget);
+				pWidget->DeleteAllChildren();
+				delete pWidget;
+			}
 		}
 		
 		m_deleteRequestArray.clear();
@@ -267,30 +275,38 @@ namespace Widgets
 
 	void WidgetMgr::Draw()
 	{
+		Core::Float2 windowSize;
+		windowSize.x = static_cast<float>(m_pRoot->GetSize().x);
+		windowSize.y = static_cast<float>(m_pRoot->GetSize().y);
+
+		Core::Rect scissor;
+		scissor.m_left = 0;
+		scissor.m_right = static_cast<int32_t>(windowSize.x);
+		scissor.m_top = 0;
+		scissor.m_bottom = static_cast<int32_t>(windowSize.y);
+
 		if (m_pRoot && m_pRoot->IsEnabled())
 		{
-			Core::Float2 windowSize;
-			windowSize.x = static_cast<float>(m_pRoot->GetSize().x);
-			windowSize.y = static_cast<float>(m_pRoot->GetSize().y);
-
-			Core::Rect scissor;
-			scissor.m_left = 0;
-			scissor.m_right = static_cast<int32_t>(windowSize.x);
-			scissor.m_top = 0;
-			scissor.m_bottom = static_cast<int32_t>(windowSize.y);
-
 			m_pRoot->Draw(windowSize, scissor);
 		}
+
+		if (m_pOverlay)
+		{
+			m_pOverlay->Draw(windowSize, scissor);
+		}
+
+		Rendering::RenderModule::Get().RenderAllText();
 	}
 
 	void WidgetMgr::Resize()
 	{
-		if (!m_pRoot)
-			return;
-
 		Core::Int3 absPos(0, 0, 100);
 		Core::UInt2 size(m_pMainSysWindow->GetWidth(), m_pMainSysWindow->GetHeight());
-		m_pRoot->Resize(absPos, size);
+		if (m_pRoot)
+			m_pRoot->Resize(absPos, size);
+
+		if (m_pOverlay)
+			m_pOverlay->Resize(absPos, size);
 
 		ComputeSortedWidgetQueue();
 	}
@@ -549,7 +565,7 @@ namespace Widgets
 	{
 		m_pOverlay = pModalWindow;
 
-		m_pRoot->AddWidget(m_pOverlay);
+		RegisterWidget(pModalWindow);
 		Widgets::WidgetMgr::Get().RequestResize();
 		SetFocus(m_pOverlay);
 	}
