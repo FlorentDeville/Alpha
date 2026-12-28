@@ -58,6 +58,7 @@ namespace Widgets
 		, m_iconWidgetPsoId()
 		, m_cursorId(Os::CursorId::Arrow)
 		, m_postedEvents()
+		, m_isOverlayModal(false)
 	{}
 
 	WidgetMgr::~WidgetMgr()
@@ -332,8 +333,10 @@ namespace Widgets
 				bool isInside = m_pOverlay->IsInsideVisibleRect(msg.m_low.m_uint32[0], msg.m_low.m_uint32[1]);
 				if (!isInside)
 				{
-					//SetFocus(m_pRoot);
-					CloseOverlay();
+					if(!m_isOverlayModal)
+						CloseOverlay();
+
+					//for a modal window, keep the window open an ignore the input.
 					return;
 				}
 			}
@@ -402,6 +405,7 @@ namespace Widgets
 	{
 		m_pOverlay = pModalWindow;
 
+		m_isOverlayModal = true;
 		RegisterWidget(pModalWindow);
 		Widgets::WidgetMgr::Get().RequestResize();
 		SetFocus(m_pOverlay);
@@ -423,6 +427,7 @@ namespace Widgets
 		if (m_pOverlay == pOverlay)
 			return;
 
+		m_isOverlayModal = false;
 		m_pOverlay = pOverlay;
 		RegisterWidget(pOverlay);
 		Widgets::WidgetMgr::Get().RequestResize();

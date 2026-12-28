@@ -141,6 +141,8 @@ namespace Widgets
 		Widget* m_pRoot;			//Main window
 		Widget* m_pOverlay;			//Overlay always displayed on top of the main window. It can be a menu or a modal window
 
+		bool m_isOverlayModal;		//True when the overlay is a modal window. A modal window can't be closed when cloicked outside.
+
 		int32_t m_prevMouseX;
 		int32_t m_prevMouseY;
 
