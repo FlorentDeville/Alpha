@@ -288,14 +288,15 @@ namespace Widgets
 		if (m_pRoot && m_pRoot->IsEnabled())
 		{
 			m_pRoot->Draw(windowSize, scissor);
+			Rendering::RenderModule::Get().RenderAllText();
 		}
 
 		if (m_pOverlay)
 		{
+			Rendering::RenderModule::Get().ClearMainSceneDepthBuffer();
 			m_pOverlay->Draw(windowSize, scissor);
+			Rendering::RenderModule::Get().RenderAllText();
 		}
-
-		Rendering::RenderModule::Get().RenderAllText();
 	}
 
 	void WidgetMgr::Resize()
