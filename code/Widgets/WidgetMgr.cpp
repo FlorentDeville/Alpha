@@ -51,7 +51,7 @@ namespace Widgets
 		, m_segoeUIFontId()
 		, m_resizeRequest(false)
 		, m_pMainSysWindow(nullptr)
-		, m_pModalWindow(nullptr)
+		, m_pOverlay(nullptr)
 		, m_shortcutsArray()
 		, m_iconTextureIdArray()
 		, m_baseWidgetPsoId()
@@ -305,7 +305,7 @@ namespace Widgets
 			capturedQueue.push_back(m_pCapturedWidget);
 			widgetsSortedQueue = &capturedQueue;
 		}
-		else if (m_pModalWindow)
+		else if (m_pOverlay)
 		{
 			widgetsSortedQueue = &m_sortedWidgetsModal;
 		}
@@ -547,11 +547,11 @@ namespace Widgets
 
 	void WidgetMgr::OpenModalWindow(Widget* pModalWindow)
 	{
-		m_pModalWindow = pModalWindow;
+		m_pOverlay = pModalWindow;
 
-		m_pRoot->AddWidget(m_pModalWindow);
+		m_pRoot->AddWidget(m_pOverlay);
 		Widgets::WidgetMgr::Get().RequestResize();
-		SetFocus(m_pModalWindow);
+		SetFocus(m_pOverlay);
 	}
 
 	void WidgetMgr::CloseModalWindow()
@@ -559,8 +559,8 @@ namespace Widgets
 		SetFocus(m_pRoot);
 
 		//Don't delete the modal window here. Some event might still be running, so delay it for the next iteration
-		RequestWidgetDeletion(m_pModalWindow);
-		m_pModalWindow = nullptr;
+		RequestWidgetDeletion(m_pOverlay);
+		m_pOverlay = nullptr;
 
 		RequestResize();
 	}
@@ -610,10 +610,10 @@ namespace Widgets
 
 		std::sort(m_sortedWidgets.begin(), m_sortedWidgets.end(), [](Widget* pA, Widget* pB) { return pA->m_absPos.z > pB->m_absPos.z; });
 
-		if (m_pModalWindow)
+		if (m_pOverlay)
 		{
 			m_sortedWidgetsModal.clear();
-			CreateRecursiveWidgetsDeque(m_pModalWindow, m_sortedWidgetsModal);
+			CreateRecursiveWidgetsDeque(m_pOverlay, m_sortedWidgetsModal);
 			
 			std::sort(m_sortedWidgetsModal.begin(), m_sortedWidgetsModal.end(), [](Widget* pA, Widget* pB) { return pA->m_absPos.z > pB->m_absPos.z; });
 		}

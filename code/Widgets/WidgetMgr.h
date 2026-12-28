@@ -135,8 +135,8 @@ namespace Widgets
 		Widget* m_pFocusedWidget;	//Widget currently getting the focus. It will receive the keyboard event
 		Widget* m_pCapturedWidget;	//Widget current requesting to capture the mouse event.
 
-		Widget* m_pRoot;
-		Widget* m_pModalWindow;
+		Widget* m_pRoot;			//Main window
+		Widget* m_pOverlay;			//Overlay always displayed on top of the main window. It can be a menu or a modal window
 
 		int32_t m_prevMouseX;
 		int32_t m_prevMouseY;
