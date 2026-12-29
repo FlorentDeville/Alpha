@@ -27,12 +27,12 @@ namespace Widgets
 		const int BOX_SIZE = 12;
 		m_pContainer = new Container(BOX_SIZE, BOX_SIZE);
 		m_pContainer->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
-		m_pContainer->SetY(4);
+		m_pContainer->GetMargin().m_top = 4;
 		AddWidget(m_pContainer);
 
 		m_pLabel = new Label(text);
 		m_pLabel->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
-		m_pLabel->SetX(15);
+		m_pLabel->GetMargin().m_left = 15;
 		m_pLabel->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
 		AddWidget(m_pLabel);
 
@@ -93,12 +93,12 @@ namespace Widgets
 	{
 		if (m_showLabel)
 		{
-			m_size.x = m_pLabel->GetPosition().x + m_pLabel->GetSize().x + 1; //+1 is a margin to make sure the text is inside
+			m_size.x = m_pLabel->GetMargin().m_left + m_pLabel->GetSize().x + 1; //+1 is a margin to make sure the text is inside
 			m_size.y = m_layout.m_defaultSize.y;
 		}
 		else
 		{
-			m_size.x = m_pContainer->GetPosition().x + m_pContainer->GetSize().x + 2; //+2 is a margin so the entire container is inside.
+			m_size.x = m_pContainer->GetMargin().m_left + m_pContainer->GetSize().x + 2; //+2 is a margin so the entire container is inside.
 			m_size.y = m_layout.m_defaultSize.y;
 		}
 	}

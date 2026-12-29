@@ -58,8 +58,9 @@ namespace Widgets
 		pNewMenu->OnFocusLost([this, pNewButton, pNewMenu](const FocusEvent& ev) { OnLoseFocus_Menu(ev, pNewButton, pNewMenu); });
 		pNewMenu->OnOpen([this, pNewButton, pNewMenu]()
 			{
-				pNewMenu->SetX(pNewButton->GetScreenX());
-				pNewMenu->SetY(pNewButton->GetScreenY() + pNewButton->GetHeight());
+				Margin& margin = pNewMenu->GetMargin();
+				margin.m_left = pNewButton->GetScreenX();
+				margin.m_top = pNewButton->GetScreenY() + pNewButton->GetHeight();
 				OnOpen_Menu(pNewButton);
 			});
 		pNewMenu->OnClose([this, pNewButton]() { OnClose_Menu(pNewButton); });
@@ -110,13 +111,13 @@ namespace Widgets
 	{
 		if (m_layout.m_widthPolicy == CONTENT)
 		{
-			int max = m_pLayout->GetWidth() + m_pLayout->GetX();
+			int max = m_pLayout->GetWidth() + m_pLayout->GetMargin().m_left + m_pLayout->GetMargin().m_right;
 			m_size.x = max;
 		}
 
 		if (m_layout.m_heightPolicy == CONTENT)
 		{
-			int max = m_pLayout->GetHeight() + m_pLayout->GetY();
+			int max = m_pLayout->GetHeight() + m_pLayout->GetMargin().m_top + m_pLayout->GetMargin().m_bottom;
 			m_size.y = max;
 		}
 	}

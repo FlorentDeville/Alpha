@@ -494,8 +494,8 @@ void CreateMainWindow(const std::string& shaderPath)
 		Widgets::TableView* pTableView = new Widgets::TableView();
 		pTableView->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
 		pTableView->SetSize(Core::UInt2(500, 200));
-		pTableView->SetX(20);
-		pTableView->SetY(30);
+		pTableView->GetMargin().m_left = 20;
+		pTableView->GetMargin().m_top = 30;
 		pTab->AddWidget(pTableView);
 
 		//pTableView->SetSize(Core::UInt2(300, 700));

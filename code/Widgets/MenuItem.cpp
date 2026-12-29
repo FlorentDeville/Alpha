@@ -37,8 +37,8 @@ namespace Widgets
 		{
 			m_pCheckmarkIcon = new Icon(WidgetMgr::Get().GetIconTextureId(IconId::kIconCheckmark));
 			m_pCheckmarkIcon->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
-			m_pCheckmarkIcon->SetX(CHECK_BOX_X);
-			m_pCheckmarkIcon->SetY((HEIGHT - CHECKBOX_WIDTH) / 2);
+			m_pCheckmarkIcon->GetMargin().m_left = CHECK_BOX_X;
+			m_pCheckmarkIcon->GetMargin().m_top = (HEIGHT - CHECKBOX_WIDTH) / 2;
 			m_pCheckmarkIcon->Disable();
 			AddWidget(m_pCheckmarkIcon);
 		}
@@ -52,8 +52,8 @@ namespace Widgets
 			size.y = HEIGHT;
 			m_pLabel->SetSize(size);
 
-			m_pLabel->SetX(25);
-			m_pLabel->SetY(1);
+			m_pLabel->GetMargin().m_left = 25;
+			m_pLabel->GetMargin().m_top = 1;
 			AddWidget(m_pLabel);
 		}
 
@@ -66,8 +66,8 @@ namespace Widgets
 			size.y = HEIGHT;
 			m_pShortcutLabel->SetSize(size);
 
-			m_pShortcutLabel->SetX(SHORTCUT_X);
-			m_pShortcutLabel->SetY(1);
+			m_pShortcutLabel->GetMargin().m_left = SHORTCUT_X;
+			m_pShortcutLabel->GetMargin().m_top = 1;
 
 			AddWidget(m_pShortcutLabel);
 		}

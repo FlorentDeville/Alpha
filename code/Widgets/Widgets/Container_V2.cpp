@@ -200,14 +200,14 @@ namespace Widgets
 				m_vScrollContainerSize = m_size.y - SCROLL_CONTAINER_SIZE;
 
 			m_pVScrollContainer->Enable();
-			m_pVScrollContainer->SetX(m_size.x - SCROLL_CONTAINER_SIZE);
-			m_pVScrollContainer->SetY(0);
+			m_pVScrollContainer->GetMargin().m_left = m_size.x - SCROLL_CONTAINER_SIZE;
+			m_pVScrollContainer->GetMargin().m_top = 0;
 			m_pVScrollContainer->SetWidth(SCROLL_CONTAINER_SIZE);
 			m_pVScrollContainer->SetHeight(m_vScrollContainerSize);
 			m_pVScrollContainer->ReComputePosition(m_absPos, m_size);
 
 			m_pVScrollBar->Enable();
-			m_pVScrollBar->SetX(m_size.x - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
+			m_pVScrollBar->GetMargin().m_left = m_size.x - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2);
 			UpdateVScrollBarPositionFromOffset();
 
 			m_pVScrollBar->SetWidth(SCROLLBAR_CONTAINER_SIZE);
@@ -225,8 +225,8 @@ namespace Widgets
 				m_hScrollContainerSize = m_size.x - SCROLL_CONTAINER_SIZE;
 
 			m_pHScrollContainer->Enable();
-			m_pHScrollContainer->SetX(0);
-			m_pHScrollContainer->SetY(m_size.y - SCROLL_CONTAINER_SIZE);
+			m_pHScrollContainer->GetMargin().m_left = 0;
+			m_pHScrollContainer->GetMargin().m_top = m_size.y - SCROLL_CONTAINER_SIZE;
 			m_pHScrollContainer->SetWidth(m_hScrollContainerSize);
 			m_pHScrollContainer->SetHeight(SCROLL_CONTAINER_SIZE);
 			m_pHScrollContainer->ReComputePosition(m_absPos, m_size);
@@ -235,10 +235,10 @@ namespace Widgets
 			{
 				float ratio = -m_absPosOffset.x / static_cast<float>(m_scrollingDistance.x);
 				int32_t scrollBarXPos = static_cast<int32_t>((m_hScrollContainerSize / 2) * ratio);
-				m_pHScrollBar->SetX(scrollBarXPos);
+				m_pHScrollBar->GetMargin().m_left = scrollBarXPos;
 			}
 
-			m_pHScrollBar->SetY(m_size.y - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
+			m_pHScrollBar->GetMargin().m_top = (m_size.y - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
 			m_pHScrollBar->SetWidth(m_hScrollContainerSize / 2);
 			m_pHScrollBar->SetHeight(SCROLLBAR_CONTAINER_SIZE);
 			Core::Int3 absPos = m_absPos;
@@ -258,8 +258,8 @@ namespace Widgets
 			absPos.y += m_absPosOffset.y;
 
 			pChild->Resize(absPos, m_virtualSize);
-			childrenMax.x = max(childrenMax.x, pChild->GetX() + pChild->GetWidth());
-			childrenMax.y = max(childrenMax.y, pChild->GetY() + pChild->GetHeight());
+			childrenMax.x = max(childrenMax.x, pChild->GetMargin().m_left + pChild->GetMargin().m_right + pChild->GetWidth());
+			childrenMax.y = max(childrenMax.y, pChild->GetMargin().m_top + pChild->GetMargin().m_bottom + pChild->GetHeight());
 		}
 
 		Core::UInt2 innerSize = m_size;
@@ -329,7 +329,7 @@ namespace Widgets
 	{
 		float ratio = -m_absPosOffset.y / static_cast<float>(m_scrollingDistance.y);
 		int32_t scrollBarYPos = static_cast<int32_t>((m_vScrollContainerSize / 2) * ratio);
-		m_pVScrollBar->SetY(scrollBarYPos);
+		m_pVScrollBar->GetMargin().m_top = scrollBarYPos;
 	}
 
 	void Container_V2::VScrollBar_OnMouseDown(const Widgets::MouseEvent& ev)

@@ -35,8 +35,9 @@ namespace Widgets
 		const int HMARGIN = 10;
 		const int VMARGIN = 3;
 		Label* pLabel = new Label(textLabel);
-		pLabel->SetX(HMARGIN);
-		pLabel->SetY(VMARGIN);
+
+		Margin& margin = pLabel->GetMargin();
+		margin = Margin(HMARGIN, HMARGIN, VMARGIN, VMARGIN);
 
 		Core::UInt2 size = pLabel->GetSize();
 		size.x += (2 * HMARGIN);
@@ -55,8 +56,7 @@ namespace Widgets
 		int labelX = static_cast<int>((width - labelSize.x) * 0.5f);
 		int labelY = static_cast<int>((height - labelSize.y) * 0.5f);
 		
-		pLabel->SetX(labelX);
-		pLabel->SetY(labelY);
+		pLabel->GetMargin() = Margin(labelX, labelX, labelY, labelY);
 
 		AddWidget(pLabel);
 	}

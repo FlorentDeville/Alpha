@@ -19,7 +19,7 @@ namespace Widgets
 	Widget::Widget()
 		: m_children()
 		, m_size(0, 0)
-		, m_locPos(0, 0, 0)
+		, m_margin()
 		, m_absPos(0, 0, 0)
 		, m_hover(false)
 		, m_backgroundColor(Color(0.12f, 0.12f, 0.12f))
@@ -47,7 +47,8 @@ namespace Widgets
 		m_size.x = w;
 		m_size.y = h;
 		m_layout.m_defaultSize = m_size;
-		m_locPos = Core::Int3(x, y, 0);
+		m_margin.m_left = x;
+		m_margin.m_top = y;
 	}
 
 	Widget::~Widget()
@@ -74,9 +75,9 @@ namespace Widgets
 	void Widget::ReComputeSize(const Core::UInt2& parentSize)
 	{
 		if (m_layout.m_widthPolicy == FILL)
-			m_size.x = parentSize.x - m_locPos.x;
+			m_size.x = parentSize.x - m_margin.m_left - m_margin.m_right;
 		if (m_layout.m_heightPolicy == FILL)
-			m_size.y = parentSize.y - m_locPos.y;
+			m_size.y = parentSize.y - m_margin.m_top - m_margin.m_bottom;
 
 		//crop the size to the parent if the style is default
 		//if ((m_layout.m_sizeStyle & FIXED) != 0 && m_defaultSize.x > parentSize.x - m_locPos.x)
@@ -101,7 +102,7 @@ namespace Widgets
 					if (!pChild->IsEnabled())
 						continue;
 
-					int max = pChild->GetWidth() + pChild->GetX();
+					int max = pChild->GetWidth() + pChild->GetMargin().m_left + pChild->GetMargin().m_right;
 					if (max > maxSize) maxSize = max;
 				}
 
@@ -122,7 +123,7 @@ namespace Widgets
 					if (!pChild->IsEnabled())
 						continue;
 
-					int max = pChild->GetHeight() + pChild->GetY();
+					int max = pChild->GetHeight() + pChild->GetMargin().m_top + pChild->GetMargin().m_bottom;
 					if (max > maxSize) maxSize = max;
 				}
 
@@ -136,7 +137,7 @@ namespace Widgets
 		switch (m_layout.m_hPositionStyle)
 		{
 		case HPOSITION_STYLE::NONE:
-			m_absPos.x = parentAbsPos.x + m_locPos.x;
+			m_absPos.x = parentAbsPos.x + m_margin.m_left;
 			break;
 
 		case HPOSITION_STYLE::LEFT:
@@ -155,7 +156,7 @@ namespace Widgets
 		switch (m_layout.m_vPositionStyle)
 		{
 		case VPOSITION_STYLE::NONE:
-			m_absPos.y = parentAbsPos.y + m_locPos.y;
+			m_absPos.y = parentAbsPos.y + m_margin.m_top;
 			break;
 
 		case VPOSITION_STYLE::TOP:
@@ -351,14 +352,14 @@ namespace Widgets
 		}
 	}
 
-	void Widget::SetX(int32_t x)
+	Margin& Widget::GetMargin()
 	{
-		m_locPos.x = x;
+		return m_margin;
 	}
 
-	void Widget::SetY(int32_t y)
+	const Margin& Widget::GetMargin() const
 	{
-		m_locPos.y = y;
+		return m_margin;
 	}
 
 	void Widget::SetSize(const Core::UInt2& size)
@@ -421,24 +422,6 @@ namespace Widgets
 			for (Widget* pChild : m_children)
 				pChild->SetFocusPolicy(policy, recursive);
 		}
-	}
-
-	int32_t Widget::GetX() const
-	{
-		return m_locPos.x;
-	}
-
-	int32_t Widget::GetY() const
-	{
-		return m_locPos.y;
-	}
-
-	Core::Int2 Widget::GetPosition() const
-	{
-		Core::Int2 pos;
-		pos.x = m_locPos.x;
-		pos.y = m_locPos.y;
-		return pos;
 	}
 
 	Core::UInt2 Widget::GetSize() const
