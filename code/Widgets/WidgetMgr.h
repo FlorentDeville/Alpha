@@ -111,6 +111,7 @@ namespace Widgets
 
 		void RequestResize();
 		void RequestWidgetDeletion(Widget* pWidget);
+		void RequestWidgetUnregistration(Widget* pWidget);
 
 		void OpenModalWindow(Widget* pModalWindow);
 		void CloseModalWindow();
@@ -160,6 +161,7 @@ namespace Widgets
 
 		bool m_resizeRequest;
 		std::vector<Widget*> m_deleteRequestArray;
+		std::vector<Widget*> m_unregisterRequestArray;
 
 		Os::SysWindow* m_pMainSysWindow;
 

@@ -250,6 +250,12 @@ namespace Widgets
 		
 		m_deleteRequestArray.clear();
 
+		for (Widget* pWidget : m_unregisterRequestArray)
+		{
+			UnregisterWidget(pWidget);
+		}
+		m_unregisterRequestArray.clear();
+
 		if (m_resizeRequest)
 		{
 			Resize();
@@ -399,6 +405,11 @@ namespace Widgets
 	void WidgetMgr::RequestWidgetDeletion(Widget* pWidget)
 	{
 		m_deleteRequestArray.push_back(pWidget);
+	}
+
+	void WidgetMgr::RequestWidgetUnregistration(Widget* pWidget)
+	{
+		m_unregisterRequestArray.push_back(pWidget);
 	}
 
 	void WidgetMgr::OpenModalWindow(Widget* pModalWindow)
