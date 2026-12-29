@@ -36,6 +36,8 @@ namespace Widgets
 		std::vector<Button*> m_buttonsArray;
 		std::vector<Menu*> m_menusArray;
 
+		bool m_ignoreClick;
+
 		bool OnClick_MenuButton(Button* pButton, Menu* pMenu);
 		void OnLoseFocus_Menu(const FocusEvent& ev, Button* pButton, Menu* pMenu);
 		void OnOpen_Menu(Button* pButton);

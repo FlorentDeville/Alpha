@@ -337,14 +337,10 @@ namespace Widgets
 			if (msg.m_id == Os::MouseLDown)
 			{
 				bool isInside = m_pOverlay->IsInsideVisibleRect(msg.m_low.m_uint32[0], msg.m_low.m_uint32[1]);
-				if (!isInside)
-				{
-					if(!m_isOverlayModal)
-						CloseOverlay();
-
-					//for a modal window, keep the window open an ignore the input.
+				if (!isInside && m_isOverlayModal) //for a modal window, ignore outside inputs.
 					return;
-				}
+				else if(!isInside)
+					widgetsSortedQueue = &m_sortedWidgets;
 			}
 		}
 		
@@ -450,9 +446,11 @@ namespace Widgets
 		if (!m_pOverlay)
 			return;
 
+		Widget* pCacheOverlay = m_pOverlay;
+		m_pOverlay = nullptr; //set the ptr to null right away to avoid infinite recursion
+
 		SetFocus(m_pRoot);
-		UnregisterWidget(m_pOverlay);
-		m_pOverlay = nullptr;
+		RequestWidgetUnregistration(pCacheOverlay);
 	}
 
 	Rendering::TextureId WidgetMgr::GetIconTextureId(IconId iconId) const

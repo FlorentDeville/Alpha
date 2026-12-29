@@ -25,16 +25,12 @@ namespace Widgets
 		m_pLayout->GetHoverStyle().SetBorderColor(Color(0.44f, 0.44f, 0.44f, 1.f));
 		m_pLayout->GetHoverStyle().SetBackgroundColor(Color(0.24f, 0.24f, 0.24f, 1.f));
 		m_pLayout->SetDirection(Layout::Direction::Vertical);
-		//m_pLayout->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
-		//AddWidget(m_pLayout);
+		m_pLayout->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
+		AddWidget(m_pLayout);
 	}
 
 	Menu::~Menu()
-	{
-		m_pLayout->DeleteAllChildren();
-		delete m_pLayout;
-		m_pLayout = nullptr;
-	}
+	{}
 
 	bool Menu::Handle(const GlobalEvent& ev)
 	{
@@ -67,18 +63,15 @@ namespace Widgets
 
 	void Menu::OpenMenu()
 	{
-		//Enable();
-		//SetFocus();
-		m_pLayout->SetX(GetScreenX());
-		m_pLayout->SetY(GetScreenY());
-		WidgetMgr::Get().OpenOverlay(m_pLayout);
+		Enable();
+		WidgetMgr::Get().OpenOverlay(this);
 		if (m_onOpen)
 			m_onOpen();
 	}
 
 	void Menu::CloseMenu()
 	{
-		//Disable();
+		Disable();
 		WidgetMgr::Get().CloseOverlay();
 		if (m_onClose)
 			m_onClose();
