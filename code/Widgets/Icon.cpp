@@ -29,8 +29,8 @@ namespace Widgets
 		uint32_t w = static_cast<uint32_t>(m_pTexture->GetWidth());
 		uint32_t h = static_cast<uint32_t>(m_pTexture->GetHeight());
 		SetSize(Core::UInt2(w, h));
-		SetX(0);
-		SetY(0);
+		GetMargin().m_left = 0;
+		GetMargin().m_top = 0;
 	}
 
 	Icon::Icon(const std::string& path)
@@ -45,8 +45,8 @@ namespace Widgets
 		uint32_t w = static_cast<uint32_t>(m_pTexture->GetWidth());
 		uint32_t h = static_cast<uint32_t>(m_pTexture->GetHeight());
 		SetSize(Core::UInt2(w, h));
-		SetX(0);
-		SetY(0);
+		GetMargin().m_left = 0;
+		GetMargin().m_top = 0;
 	}
 
 	Icon::~Icon()

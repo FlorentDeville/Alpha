@@ -1084,7 +1084,7 @@ namespace Widgets
 		if (!pLayout)
 			return;
 
-		int32_t minPos = pLayout->GetY();
+		int32_t minPos = pLayout->GetMargin().m_top;
 		int32_t maxPos = minPos + pLayout->GetHeight();
 
 		int32_t visibleHeight = m_size.y;

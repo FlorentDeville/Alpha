@@ -116,9 +116,9 @@ namespace Widgets
 
 	void Layout::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
 	{
-		m_absPos.x = parentAbsPos.x + m_locPos.x;
-		m_absPos.y = parentAbsPos.y + m_locPos.y;
-		m_absPos.z = parentAbsPos.z + m_locPos.z - 1;
+		m_absPos.x = parentAbsPos.x + m_margin.m_left;
+		m_absPos.y = parentAbsPos.y + m_margin.m_top;
+		m_absPos.z = parentAbsPos.z - 1;
 
 		ReComputeSize(parentSize);
 		ReComputePosition(parentAbsPos, parentSize);
@@ -139,23 +139,23 @@ namespace Widgets
 			case Horizontal:
 			case Horizontal_Reverse:
 				//compute first the new position
-				pWidget->SetX(pos);
-				pWidget->SetY(0);
+				pWidget->GetMargin().m_left = pos;
+				pWidget->GetMargin().m_top = 0;
 
 				//now compute the size
 				pWidget->Resize(m_absPos, contentSize);
 
 				//move the position for the next widgets
-				pos = pWidget->GetX() + pWidget->GetWidth() + m_space.x;
+				pos = pWidget->GetMargin().m_left + pWidget->GetWidth() + m_space.x;
 				break;
 
 			case Vertical:
 			case Vertical_Reverse:
-				pWidget->SetY(pos);
-				pWidget->SetX(0);
+				pWidget->GetMargin().m_top = pos;
+				pWidget->GetMargin().m_left = 0;
 
 				pWidget->Resize(m_absPos, contentSize);
-				pos = pWidget->GetY() + pWidget->GetHeight() + m_space.y;
+				pos = pWidget->GetMargin().m_top + pWidget->GetHeight() + m_space.y;
 				break;
 
 			default:
@@ -176,7 +176,7 @@ namespace Widgets
 					continue;
 
 				pos -= pWidget->GetWidth() - m_space.x;
-				pWidget->SetX(pos);
+				pWidget->GetMargin().m_left = pos;
 
 				// Do not call Resize because it will change the size. 
 				// I only need ReComputePosition to compute the absolute position and ResizeChildren to recursively recompute the absolute position of children.
@@ -194,7 +194,7 @@ namespace Widgets
 					continue;
 
 				pos -= pWidget->GetHeight() - m_space.y;
-				pWidget->SetY(pos);
+				pWidget->GetMargin().m_top = pos;
 
 				// Do not call Resize because it will change the size. 
 				// I only need ReComputePosition to compute the absolute position and ResizeChildren to recursively recompute the absolute position of children.
@@ -218,7 +218,7 @@ namespace Widgets
 				if (!pChild->IsEnabled())
 					continue;
 
-				int max = pChild->GetWidth() + pChild->GetX();
+				int max = pChild->GetWidth() + pChild->GetMargin().m_left + pChild->GetMargin().m_right;
 				if (max > maxSize) maxSize = max;
 			}
 
@@ -232,7 +232,7 @@ namespace Widgets
 				if (!pChild->IsEnabled())
 					continue;
 
-				int max = pChild->GetHeight() + pChild->GetY();
+				int max = pChild->GetHeight() + pChild->GetMargin().m_top + pChild->GetMargin().m_bottom;
 				if (max > maxSize) maxSize = max;
 			}
 

@@ -47,8 +47,8 @@ namespace Widgets
 		m_editStyle = m_hoverStyle;
 
 		m_pCursorIcon = new Icon(WidgetMgr::Get().GetIconTextureId(IconId::kIconCursor));
-		m_pCursorIcon->SetX(4);
-		m_pCursorIcon->SetY(2);
+		m_pCursorIcon->GetMargin().m_left = 4;
+		m_pCursorIcon->GetMargin().m_top = 2;
 		m_pCursorIcon->SetSize(Core::UInt2(2, 16));
 		m_pCursorIcon->Disable();
 		AddWidget(m_pCursorIcon);
@@ -326,7 +326,7 @@ namespace Widgets
 
 		int xPosition = cursorOffset.x + m_textLocalPos.x + textSize.x;
 
-		m_pCursorIcon->SetX(xPosition);
+		m_pCursorIcon->GetMargin().m_left = xPosition;
 		m_pCursorIcon->Resize(m_absPos, m_size);
 	}
 

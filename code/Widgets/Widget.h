@@ -15,6 +15,7 @@
 
 #include "Widgets/Events/PostedEventCallback.h"
 #include "Widgets/Tools/Color.h"
+#include "Widgets/Tools/Margin.h"
 #include "Widgets/Tools/SizeStyle.h"
 
 struct Message;
@@ -28,7 +29,7 @@ namespace Core
 /* Base class for Widget											*/		
 /* Every widget local frame of reference is its top left corner.	*/
 /* X goes right, Y goes down.										*/	
-/* Every position is relative to the parent widget.					*/
+/*																	*/
 /* Z is the depth of the widget, the closer to 0, the more on top	*/
 /* the widget is.													*/	
 /*																	*/
@@ -104,11 +105,8 @@ namespace Widgets
 		virtual void Enable(bool recursive = true);
 		virtual void Disable(bool recursive = true);
 
-		// Set local x coordinate from the top left corner of the parent widget
-		void SetX(int32_t x);
-
-		// Set local y coordinate from the top left corner of the parent widget
-		void SetY(int32_t y);
+		Margin& GetMargin();
+		const Margin& GetMargin() const;
 
 		void SetSize(const Core::UInt2& size);
 		void SetWidth(uint32_t width);
@@ -125,10 +123,6 @@ namespace Widgets
 
 		void SetFocusPolicy(FOCUS_POLICY policy, bool recursive = false);
 
-		int32_t GetX() const; //Get the local x coordinate from the top left corner
-		int32_t GetY() const; //Get the local y coordinate from the top left corner
-
-		Core::Int2 GetPosition() const;
 		Core::UInt2 GetSize() const;
 
 		int32_t GetScreenX() const; //Get the x coordinate from the top left corner
@@ -184,8 +178,9 @@ namespace Widgets
 
 		Core::UInt2 m_size; //current size in pixels
 		
-		Core::Int3 m_locPos; //local position of the top left corner in pixel
 		Core::Int3 m_absPos; //absolute position (from the top left corner)
+
+		Margin m_margin; //Space outside the widget.
 
 		char m_padding[8];
 		Color m_backgroundColor;

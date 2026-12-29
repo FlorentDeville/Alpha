@@ -48,7 +48,7 @@ namespace Widgets
 		m_pSlider->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::MIDDLE);
 		m_pSlider->GetDefaultStyle().SetBackgroundColor(m_defaultStyle.m_sliderColor);
 		m_pSlider->GetHoverStyle().SetBackgroundColor(m_hoverSliderStyle.m_sliderColor);
-		m_pSlider->SetX(CalculateSliderLocalX());
+		m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
 
 		m_pSlider->OnMouseDown([this](const Widgets::MouseEvent& ev) { Slider_OnMouseDown(ev); });
 		m_pSlider->OnMouseUp([this](const Widgets::MouseEvent& ev) { Slider_OnMouseUp(); });
@@ -98,7 +98,7 @@ namespace Widgets
 
 		if (m_currentValue != oldCurrentValue)
 		{
-			m_pSlider->SetX(CalculateSliderLocalX());
+			m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
 			m_pSlider->ReComputePosition(m_absPos, m_size);
 
 			m_mouseDragPreviousX = currentMousePosition.x;
@@ -152,7 +152,7 @@ namespace Widgets
 
 	void SliderFloat::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
 	{
-		m_pSlider->SetX(CalculateSliderLocalX());
+		m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
 		m_pTextbox->SetSize(m_size);
 		Widget::Resize(parentAbsPos, parentSize);
 	}
@@ -245,7 +245,7 @@ namespace Widgets
 		if (valueChanged)
 		{
 			RefreshStringCurrentValue();
-			m_pSlider->SetX(CalculateSliderLocalX());
+			m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
 			m_pSlider->ReComputePosition(m_absPos, m_size);
 			m_onValidate(m_currentValue);
 		}

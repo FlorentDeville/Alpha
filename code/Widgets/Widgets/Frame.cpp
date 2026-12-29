@@ -55,7 +55,7 @@ namespace Widgets
 		
 		m_pCloseButton = new Container(m_pCloseIcon->GetWidth(), m_pCloseIcon->GetHeight());
 		m_pCloseButton->AddWidget(m_pCloseIcon);
-		m_pCloseButton->SetY(5);
+		m_pCloseButton->GetMargin().m_top = 5;
 
 		m_pCloseButton->OnMouseEnter([this](const MouseEvent& ev) { OnMouseEnter_CloseButton(); });
 		m_pCloseButton->OnMouseExit([this](const MouseEvent& ev) { OnMouseExit_CloseButton(); });
