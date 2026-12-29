@@ -13,6 +13,13 @@ namespace Widgets
 		, m_right(0)
 	{ }
 
+	Margin::Margin(int32_t left, int32_t right, int32_t top, int32_t bottom)
+		: m_top(top)
+		, m_bottom(bottom)
+		, m_left(left)
+		, m_right(right)
+	{ }
+
 	Margin::~Margin()
 	{ }
 }

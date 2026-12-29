@@ -12,6 +12,7 @@ namespace Widgets
 	{
 	public:
 		Margin();
+		Margin(int32_t left, int32_t right, int32_t top, int32_t bottom);
 		~Margin();
 
 		int32_t m_top;
