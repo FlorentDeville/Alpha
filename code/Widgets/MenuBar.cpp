@@ -18,6 +18,7 @@ namespace Widgets
 {
 	MenuBar::MenuBar()
 		:Widget()
+		, m_ignoreClick(false)
 	{
 		SetSizePolicy(FILL, CONTENT);
 
@@ -28,7 +29,15 @@ namespace Widgets
 	}
 
 	MenuBar::~MenuBar()
-	{}
+	{
+		for (Widget* pMenu : m_menusArray)
+		{
+			pMenu->DeleteAllChildren();
+			delete pMenu;
+		}
+
+		m_menusArray.clear();
+	}
 
 	Menu* MenuBar::AddMenu(const std::string& name)
 	{
@@ -44,11 +53,15 @@ namespace Widgets
 		Menu* pNewMenu = new Menu();
 		pNewMenu->Disable();
 		m_menusArray.push_back(pNewMenu);
-		AddWidget(pNewMenu);
 
 		pNewButton->OnClick([this, pNewButton, pNewMenu]() -> bool { return OnClick_MenuButton(pNewButton, pNewMenu); });
 		pNewMenu->OnFocusLost([this, pNewButton, pNewMenu](const FocusEvent& ev) { OnLoseFocus_Menu(ev, pNewButton, pNewMenu); });
-		pNewMenu->OnOpen([this, pNewButton]() { OnOpen_Menu(pNewButton); });
+		pNewMenu->OnOpen([this, pNewButton, pNewMenu]()
+			{
+				pNewMenu->SetX(pNewButton->GetScreenX());
+				pNewMenu->SetY(pNewButton->GetScreenY() + pNewButton->GetHeight());
+				OnOpen_Menu(pNewButton);
+			});
 		pNewMenu->OnClose([this, pNewButton]() { OnClose_Menu(pNewButton); });
 		return pNewMenu;
 	}
@@ -117,34 +130,25 @@ namespace Widgets
 	void MenuBar::Disable(bool recursive)
 	{
 		Widget::Disable(false);
-		for (Menu* pMenu : m_menusArray)
-			pMenu->Disable();
-
 		m_pLayout->Disable(recursive);
-
 	}
 
 	void MenuBar::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
-		//Widget::Draw(windowSize);
 		m_pLayout->Draw(windowSize, scissor);
-
-		for (Menu* pMenu : m_menusArray)
-		{
-			if (!pMenu->IsEnabled())
-				continue;
-
-			pMenu->Draw(windowSize, scissor);
-		}
 	}
 
 	bool MenuBar::OnClick_MenuButton(Button* pButton, Menu* pMenu)
 	{
+		if (m_ignoreClick)
+		{
+			m_ignoreClick = false;
+			return true;
+		}
+
 		if (!pMenu->IsEnabled())
 		{
-			Widgets::WidgetMgr::Get().RequestResize();
 			pMenu->OpenMenu();
-			pButton->Select();
 		}
 		else
 		{
@@ -156,8 +160,10 @@ namespace Widgets
 
 	void MenuBar::OnLoseFocus_Menu(const FocusEvent& ev, Button* pButton, Menu* pMenu)
 	{
+		//the menu is open and I clicked on the button. It should close it. But in the same frame, the focus will be lost
+		//(the menu will close) and the button will receive the click event (the menu will reopen). But what I want is to close the menu. 
 		if (ev.m_pFocusGained == pButton)
-			return;
+			m_ignoreClick = true;
 
 		pMenu->CloseMenu();
 	}

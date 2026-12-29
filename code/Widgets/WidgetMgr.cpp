@@ -51,13 +51,14 @@ namespace Widgets
 		, m_segoeUIFontId()
 		, m_resizeRequest(false)
 		, m_pMainSysWindow(nullptr)
-		, m_pModalWindow(nullptr)
+		, m_pOverlay(nullptr)
 		, m_shortcutsArray()
 		, m_iconTextureIdArray()
 		, m_baseWidgetPsoId()
 		, m_iconWidgetPsoId()
 		, m_cursorId(Os::CursorId::Arrow)
 		, m_postedEvents()
+		, m_isOverlayModal(false)
 	{}
 
 	WidgetMgr::~WidgetMgr()
@@ -236,10 +237,24 @@ namespace Widgets
 				continue;
 
 			if (Widget* pParent = pWidget->GetParent())
+			{
 				pParent->DeleteChild(pWidget);
+			}
+			else //an overlay has no parent
+			{
+				UnregisterWidget(pWidget);
+				pWidget->DeleteAllChildren();
+				delete pWidget;
+			}
 		}
 		
 		m_deleteRequestArray.clear();
+
+		for (Widget* pWidget : m_unregisterRequestArray)
+		{
+			UnregisterWidget(pWidget);
+		}
+		m_unregisterRequestArray.clear();
 
 		if (m_resizeRequest)
 		{
@@ -267,30 +282,39 @@ namespace Widgets
 
 	void WidgetMgr::Draw()
 	{
+		Core::Float2 windowSize;
+		windowSize.x = static_cast<float>(m_pRoot->GetSize().x);
+		windowSize.y = static_cast<float>(m_pRoot->GetSize().y);
+
+		Core::Rect scissor;
+		scissor.m_left = 0;
+		scissor.m_right = static_cast<int32_t>(windowSize.x);
+		scissor.m_top = 0;
+		scissor.m_bottom = static_cast<int32_t>(windowSize.y);
+
 		if (m_pRoot && m_pRoot->IsEnabled())
 		{
-			Core::Float2 windowSize;
-			windowSize.x = static_cast<float>(m_pRoot->GetSize().x);
-			windowSize.y = static_cast<float>(m_pRoot->GetSize().y);
-
-			Core::Rect scissor;
-			scissor.m_left = 0;
-			scissor.m_right = static_cast<int32_t>(windowSize.x);
-			scissor.m_top = 0;
-			scissor.m_bottom = static_cast<int32_t>(windowSize.y);
-
 			m_pRoot->Draw(windowSize, scissor);
+			Rendering::RenderModule::Get().RenderAllText();
+		}
+
+		if (m_pOverlay)
+		{
+			Rendering::RenderModule::Get().ClearMainSceneDepthBuffer();
+			m_pOverlay->Draw(windowSize, scissor);
+			Rendering::RenderModule::Get().RenderAllText();
 		}
 	}
 
 	void WidgetMgr::Resize()
 	{
-		if (!m_pRoot)
-			return;
-
 		Core::Int3 absPos(0, 0, 100);
 		Core::UInt2 size(m_pMainSysWindow->GetWidth(), m_pMainSysWindow->GetHeight());
-		m_pRoot->Resize(absPos, size);
+		if (m_pRoot)
+			m_pRoot->Resize(absPos, size);
+
+		if (m_pOverlay)
+			m_pOverlay->Resize(absPos, size);
 
 		ComputeSortedWidgetQueue();
 	}
@@ -305,185 +329,22 @@ namespace Widgets
 			capturedQueue.push_back(m_pCapturedWidget);
 			widgetsSortedQueue = &capturedQueue;
 		}
-		else if (m_pModalWindow)
+		else if (m_pOverlay)
 		{
 			widgetsSortedQueue = &m_sortedWidgetsModal;
-		}
-		switch (msg.m_id)
-		{
-		case Os::MouseMove:
-		{
-			bool hasExited = false;
-			bool hasMoved = false; //you can only move or enter in a single frame. So I use the same flag here.
 
-			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
+			//if mouse event, make sure it is inside the overlay root
+			if (msg.m_id == Os::MouseLDown)
 			{
-				Widget* pWidget = *it;
-				if (!pWidget->IsEnabled())
-					continue;
-
-				GlobalEvent ev;
-				ConvertMessageToEvent(pWidget, msg, ev);
-
-				switch (ev.m_id)
-				{
-				case EventType::kMouseEnter:
-				case EventType::kMouseMove:
-				{
-					if (hasMoved)
-					{
-						continue;
-					}
-					else
-					{
-						hasMoved = pWidget->Handle(ev);
-					}
-				}
-				break;
-
-				case EventType::kMouseExit:
-				{
-					if (hasExited)
-					{
-						continue;
-					}
-					else
-					{
-						hasExited = pWidget->Handle(ev);
-					}
-				}
-				break;
-				
-				case EventType::kUnknown:
-					break;
-
-				default:
-					assert(false);
-					break;
-				}
-				
-				if (hasExited && hasMoved)
-					break;
-			}
-			m_prevMouseX = msg.m_low.m_uint32[0];
-			m_prevMouseY = msg.m_low.m_uint32[1];
-		}
-		break;
-
-		case Os::MouseLDown:
-		case Os::MouseLUp:
-		case Os::MouseMDown:
-		case Os::MouseMUp:
-		case Os::MouseRDown:
-		case Os::MouseRUp:
-		case Os::MouseLDoubleClick:
-		case Os::MouseWheel:
-		{
-			bool setFocus = false;
-			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
-			{
-				Widget* pWidget = *it;
-				if (!pWidget->IsEnabled())
-					continue;
-
-				GlobalEvent ev;
-				ConvertMessageToEvent(pWidget, msg, ev);
-
-				if (ev.m_id != EventType::kUnknown)
-				{
-					if (!setFocus)
-					{
-						SetFocus(pWidget);
-						setFocus = true;
-					}
-
-					bool handled = false;
-					if(ev.m_id == Os::MouseWheel)
-						handled = pWidget->Handle(ev);
-					else
-						handled = pWidget->Handle(ev);
-
-					if (handled)
-						break;
-				}
+				bool isInside = m_pOverlay->IsInsideVisibleRect(msg.m_low.m_uint32[0], msg.m_low.m_uint32[1]);
+				if (!isInside && m_isOverlayModal) //for a modal window, ignore outside inputs.
+					return;
+				else if(!isInside)
+					widgetsSortedQueue = &m_sortedWidgets;
 			}
 		}
-		break;
-
-		case Os::VirtualKeyDown:
-		{
-			//First try to handle the inputs, then check if it's a shortcut.
-			//Shortcuts need to be checked after regular inputs. For example a TextBox wants to handle
-			//keyboard events first and not trigger a shortcut
-			bool handled = false;
-
-			if (m_pFocusedWidget)
-			{
-				GlobalEvent ev;
-				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
-				if (ev.m_id != EventType::kUnknown)
-				{
-					Widget* pWidget = m_pFocusedWidget;
-					
-					while (pWidget && !handled)
-					{
-						handled = pWidget->Handle(ev);
-						pWidget = pWidget->GetParent();
-					}
-				}
-			}
-
-			if (!handled)
-			{
-				for (Shortcut* pShortcut : m_shortcutsArray)
-				{
-					pShortcut->Evaluate();
-				}
-			}
-		}
-		break;
-
-		case Os::VirtualKeyUp:
-		{
-			if (m_pFocusedWidget)
-			{
-				GlobalEvent ev;
-				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
-				if (ev.m_id != EventType::kUnknown)
-				{
-					Widget* pWidget = m_pFocusedWidget;
-					bool handled = false;
-					while (pWidget && !handled)
-					{
-						handled = pWidget->Handle(ev);
-						pWidget = pWidget->GetParent();
-					}
-				}
-			}
-		}
-		break;
-
-		case Os::CharKeyDown:
-		{
-			//The first 32 characters of the ascii table are unprintable characters, so ignore them.
-			const int UNPRINTABLE_ASCII_CHARACTER = 32;
-			if (msg.m_high.m_uint64 < UNPRINTABLE_ASCII_CHARACTER)
-				break;
-
-			if (m_pFocusedWidget)
-			{
-				GlobalEvent ev;
-				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
-				if (ev.m_id != EventType::kUnknown)
-					m_pFocusedWidget->Handle(ev);
-			}
-		}
-			break;
-
-		default:
-			assert(false);
-			break;
-		}
+		
+		HandleMsg(msg, widgetsSortedQueue);
 	}
 
 	Rendering::FontId WidgetMgr::GetUIFontId() const
@@ -501,12 +362,9 @@ namespace Widgets
 
 	void WidgetMgr::SetFocus(Widget* pWidget)
 	{
-		if (pWidget)
-		{
-			while (pWidget->GetFocusPolicy() == Widget::FOCUS_POLICY::NO_FOCUS)
-				pWidget = pWidget->GetParent();
-		}
-
+		while (pWidget && pWidget->GetFocusPolicy() == Widget::FOCUS_POLICY::NO_FOCUS)
+			pWidget = pWidget->GetParent();
+		
 		if (pWidget == m_pFocusedWidget)
 			return;
 
@@ -545,13 +403,19 @@ namespace Widgets
 		m_deleteRequestArray.push_back(pWidget);
 	}
 
+	void WidgetMgr::RequestWidgetUnregistration(Widget* pWidget)
+	{
+		m_unregisterRequestArray.push_back(pWidget);
+	}
+
 	void WidgetMgr::OpenModalWindow(Widget* pModalWindow)
 	{
-		m_pModalWindow = pModalWindow;
+		m_pOverlay = pModalWindow;
 
-		m_pRoot->AddWidget(m_pModalWindow);
+		m_isOverlayModal = true;
+		RegisterWidget(pModalWindow);
 		Widgets::WidgetMgr::Get().RequestResize();
-		SetFocus(m_pModalWindow);
+		SetFocus(m_pOverlay);
 	}
 
 	void WidgetMgr::CloseModalWindow()
@@ -559,10 +423,34 @@ namespace Widgets
 		SetFocus(m_pRoot);
 
 		//Don't delete the modal window here. Some event might still be running, so delay it for the next iteration
-		RequestWidgetDeletion(m_pModalWindow);
-		m_pModalWindow = nullptr;
+		RequestWidgetDeletion(m_pOverlay);
+		m_pOverlay = nullptr;
 
 		RequestResize();
+	}
+
+	void WidgetMgr::OpenOverlay(Widget* pOverlay)
+	{
+		if (m_pOverlay == pOverlay)
+			return;
+
+		m_isOverlayModal = false;
+		m_pOverlay = pOverlay;
+		RegisterWidget(pOverlay);
+		Widgets::WidgetMgr::Get().RequestResize();
+		SetFocus(pOverlay);
+	}
+
+	void WidgetMgr::CloseOverlay()
+	{
+		if (!m_pOverlay)
+			return;
+
+		Widget* pCacheOverlay = m_pOverlay;
+		m_pOverlay = nullptr; //set the ptr to null right away to avoid infinite recursion
+
+		SetFocus(m_pRoot);
+		RequestWidgetUnregistration(pCacheOverlay);
 	}
 
 	Rendering::TextureId WidgetMgr::GetIconTextureId(IconId iconId) const
@@ -610,10 +498,10 @@ namespace Widgets
 
 		std::sort(m_sortedWidgets.begin(), m_sortedWidgets.end(), [](Widget* pA, Widget* pB) { return pA->m_absPos.z > pB->m_absPos.z; });
 
-		if (m_pModalWindow)
+		if (m_pOverlay)
 		{
 			m_sortedWidgetsModal.clear();
-			CreateRecursiveWidgetsDeque(m_pModalWindow, m_sortedWidgetsModal);
+			CreateRecursiveWidgetsDeque(m_pOverlay, m_sortedWidgetsModal);
 			
 			std::sort(m_sortedWidgetsModal.begin(), m_sortedWidgetsModal.end(), [](Widget* pA, Widget* pB) { return pA->m_absPos.z > pB->m_absPos.z; });
 		}
@@ -810,5 +698,184 @@ namespace Widgets
 		pTexture->Init(pData, dataSize);
 
 		return textureId;
+	}
+
+	void WidgetMgr::HandleMsg(const Os::UIMessage& msg, std::deque<Widget*>* widgetsSortedQueue)
+	{
+		switch (msg.m_id)
+		{
+		case Os::MouseMove:
+		{
+			bool hasExited = false;
+			bool hasMoved = false; //you can only move or enter in a single frame. So I use the same flag here.
+
+			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
+			{
+				Widget* pWidget = *it;
+				if (!pWidget->IsEnabled())
+					continue;
+
+				GlobalEvent ev;
+				ConvertMessageToEvent(pWidget, msg, ev);
+
+				switch (ev.m_id)
+				{
+				case EventType::kMouseEnter:
+				case EventType::kMouseMove:
+				{
+					if (hasMoved)
+					{
+						continue;
+					}
+					else
+					{
+						hasMoved = pWidget->Handle(ev);
+					}
+				}
+				break;
+
+				case EventType::kMouseExit:
+				{
+					if (hasExited)
+					{
+						continue;
+					}
+					else
+					{
+						hasExited = pWidget->Handle(ev);
+					}
+				}
+				break;
+
+				case EventType::kUnknown:
+					break;
+
+				default:
+					assert(false);
+					break;
+				}
+
+				if (hasExited && hasMoved)
+					break;
+			}
+			m_prevMouseX = msg.m_low.m_uint32[0];
+			m_prevMouseY = msg.m_low.m_uint32[1];
+		}
+		break;
+
+		case Os::MouseLDown:
+		case Os::MouseLUp:
+		case Os::MouseMDown:
+		case Os::MouseMUp:
+		case Os::MouseRDown:
+		case Os::MouseRUp:
+		case Os::MouseLDoubleClick:
+		case Os::MouseWheel:
+		{
+			bool setFocus = false;
+			for (std::deque<Widget*>::reverse_iterator it = widgetsSortedQueue->rbegin(); it != widgetsSortedQueue->rend(); ++it)
+			{
+				Widget* pWidget = *it;
+				if (!pWidget->IsEnabled())
+					continue;
+
+				GlobalEvent ev;
+				ConvertMessageToEvent(pWidget, msg, ev);
+
+				if (ev.m_id != EventType::kUnknown)
+				{
+					if (!setFocus)
+					{
+						SetFocus(pWidget);
+						setFocus = true;
+					}
+
+					bool handled = false;
+					if (ev.m_id == Os::MouseWheel)
+						handled = pWidget->Handle(ev);
+					else
+						handled = pWidget->Handle(ev);
+
+					if (handled)
+						break;
+				}
+			}
+		}
+		break;
+
+		case Os::VirtualKeyDown:
+		{
+			//First try to handle the inputs, then check if it's a shortcut.
+			//Shortcuts need to be checked after regular inputs. For example a TextBox wants to handle
+			//keyboard events first and not trigger a shortcut
+			bool handled = false;
+
+			if (m_pFocusedWidget)
+			{
+				GlobalEvent ev;
+				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
+				if (ev.m_id != EventType::kUnknown)
+				{
+					Widget* pWidget = m_pFocusedWidget;
+
+					while (pWidget && !handled)
+					{
+						handled = pWidget->Handle(ev);
+						pWidget = pWidget->GetParent();
+					}
+				}
+			}
+
+			if (!handled)
+			{
+				for (Shortcut* pShortcut : m_shortcutsArray)
+				{
+					pShortcut->Evaluate();
+				}
+			}
+		}
+		break;
+
+		case Os::VirtualKeyUp:
+		{
+			if (m_pFocusedWidget)
+			{
+				GlobalEvent ev;
+				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
+				if (ev.m_id != EventType::kUnknown)
+				{
+					Widget* pWidget = m_pFocusedWidget;
+					bool handled = false;
+					while (pWidget && !handled)
+					{
+						handled = pWidget->Handle(ev);
+						pWidget = pWidget->GetParent();
+					}
+				}
+			}
+		}
+		break;
+
+		case Os::CharKeyDown:
+		{
+			//The first 32 characters of the ascii table are unprintable characters, so ignore them.
+			const int UNPRINTABLE_ASCII_CHARACTER = 32;
+			if (msg.m_high.m_uint64 < UNPRINTABLE_ASCII_CHARACTER)
+				break;
+
+			if (m_pFocusedWidget)
+			{
+				GlobalEvent ev;
+				ConvertMessageToEvent(m_pFocusedWidget, msg, ev);
+				if (ev.m_id != EventType::kUnknown)
+					m_pFocusedWidget->Handle(ev);
+			}
+		}
+		break;
+
+		default:
+			assert(false);
+			break;
+		}
 	}
 }

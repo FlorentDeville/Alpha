@@ -439,7 +439,6 @@ void Render()
 	// Render the widgets
 	widgetsModule.Draw();
 
-	renderModule.RenderAllText();
 	renderModule.EndMainScene();
 	
 	renderModule.PostRender();

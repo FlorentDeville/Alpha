@@ -111,9 +111,13 @@ namespace Widgets
 
 		void RequestResize();
 		void RequestWidgetDeletion(Widget* pWidget);
+		void RequestWidgetUnregistration(Widget* pWidget);
 
 		void OpenModalWindow(Widget* pModalWindow);
 		void CloseModalWindow();
+
+		void OpenOverlay(Widget* pOverlay);
+		void CloseOverlay();
 
 		Rendering::TextureId GetIconTextureId(IconId iconId) const;
 
@@ -135,8 +139,10 @@ namespace Widgets
 		Widget* m_pFocusedWidget;	//Widget currently getting the focus. It will receive the keyboard event
 		Widget* m_pCapturedWidget;	//Widget current requesting to capture the mouse event.
 
-		Widget* m_pRoot;
-		Widget* m_pModalWindow;
+		Widget* m_pRoot;			//Main window
+		Widget* m_pOverlay;			//Overlay always displayed on top of the main window. It can be a menu or a modal window
+
+		bool m_isOverlayModal;		//True when the overlay is a modal window. A modal window can't be closed when cloicked outside.
 
 		int32_t m_prevMouseX;
 		int32_t m_prevMouseY;
@@ -155,6 +161,7 @@ namespace Widgets
 
 		bool m_resizeRequest;
 		std::vector<Widget*> m_deleteRequestArray;
+		std::vector<Widget*> m_unregisterRequestArray;
 
 		Os::SysWindow* m_pMainSysWindow;
 
@@ -171,5 +178,7 @@ namespace Widgets
 		void ConvertMessageToEvent(const Widget* pWidget, const Os::UIMessage& msg, GlobalEvent& event) const;
 
 		Rendering::TextureId LoadApplicationResourceImage(AppResources::AppResourceId id) const;
+
+		void HandleMsg(const Os::UIMessage& msg, std::deque<Widget*>* widgetsSortedQueue);
 	};
 }

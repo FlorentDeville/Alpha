@@ -1,12 +1,13 @@
-/********************************************************************/
-/* © 2023 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
-/********************************************************************/
+/********************************************************************************/
+/* Copyright (C) 2023 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
+/********************************************************************************/
 
 #include "Widgets/Menu.h"
 
 #include "Widgets/Button.h"
 #include "Widgets/Layout.h"
 #include "Widgets/MenuItem.h"
+#include "Widgets/WidgetMgr.h"
 
 namespace Widgets
 {
@@ -63,7 +64,7 @@ namespace Widgets
 	void Menu::OpenMenu()
 	{
 		Enable();
-		SetFocus();
+		WidgetMgr::Get().OpenOverlay(this);
 		if (m_onOpen)
 			m_onOpen();
 	}
@@ -71,6 +72,7 @@ namespace Widgets
 	void Menu::CloseMenu()
 	{
 		Disable();
+		WidgetMgr::Get().CloseOverlay();
 		if (m_onClose)
 			m_onClose();
 	}
