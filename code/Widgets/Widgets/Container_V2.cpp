@@ -11,6 +11,7 @@
 namespace Widgets
 {
 	static uint32_t max(uint32_t a, uint32_t b) { return a > b ? a : b; }
+	static uint32_t min(uint32_t a, uint32_t b) { return a < b ? a : b; }
 
 	static int32_t saturate(int32_t value, int32_t min, int32_t max)
 	{
@@ -329,6 +330,7 @@ namespace Widgets
 
 	Size Container_V2::MeasureContent(const Size& availableSize)
 	{
+		//first measure pass as if there is no scroll bar displayed
 		uint32_t width = m_enableHorizontalScroll ? Size::Infinity : availableSize.m_width;
 		uint32_t height = m_enableVerticalScroll ? Size::Infinity : availableSize.m_height;
 		Size contentAvailableSize(width, height);
@@ -406,11 +408,38 @@ namespace Widgets
 			m_pVScrollBar->Measure(Size(scrollBarSize.x, scrollBarSize.y));
 		}
 
+		//now if a scroll bar appears, measure again but this time taking into account the space used by the scroll bars
+		bool measureAgain = false;
+		if (!m_enableHorizontalScroll && m_showVScrollBar)
+		{
+			contentAvailableSize.m_width -= SCROLL_CONTAINER_SIZE;
+			measureAgain = true;
+		}
+		if (!m_enableVerticalScroll && m_showHScrollBar)
+		{
+			contentAvailableSize.m_height -= SCROLL_CONTAINER_SIZE;
+			measureAgain = true;
+		}
+
+		if (measureAgain)
+		{
+			for (Widget* pChild : m_externalWidgets)
+			{
+				if (!pChild->IsEnabled())
+					continue;
+
+				pChild->Measure(contentAvailableSize);
+			}
+		}
 		return maxContentDesiredSize;
 	}
 
 	void Container_V2::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
 	{
+		Core::UInt2 innerSize = parentSize;
+		if (m_showHScrollBar) innerSize.y -= SCROLL_CONTAINER_SIZE;
+		if (m_showVScrollBar) innerSize.x -= SCROLL_CONTAINER_SIZE;
+
 		Core::UInt2 childrenMax = Core::UInt2(0, 0);
 
 		for (Widget* pChild : m_externalWidgets)
@@ -418,8 +447,8 @@ namespace Widgets
 			Core::UInt2 desiredSize = pChild->GetDesiredSize();
 
 			Core::UInt2 childSize;
-			childSize.x = max(parentSize.x, desiredSize.x);
-			childSize.y = max(parentSize.y, desiredSize.y);
+			childSize.x = max(innerSize.x, desiredSize.x);
+			childSize.y = max(innerSize.y, desiredSize.y);
 
 			Core::Int3 childPosition = parentPosition;
 			childPosition.x += m_absPosOffset.x;
