@@ -379,8 +379,15 @@ namespace Widgets
 		DirectX::XMFLOAT3 uiPos((float)m_absPos.x + m_textLocalPos.x, (float)m_absPos.y + m_textLocalPos.y, (float)m_absPos.z - 1);
 		DirectX::XMUINT4 localScissor(m_absPos.x, m_absPos.y, m_size.x, m_size.y);
 
+		//don't render the text if it's vertically out of the scissor
 		int32_t bottom = localScissor.y + localScissor.w;
-		if (bottom <= scissor.m_bottom)
-			Rendering::RenderModule::Get().PrepareRenderText(m_text, WidgetMgr::Get().GetUIFontId(), uiPos, DirectX::XMFLOAT2(fontScale, fontScale), localScissor, Widget::NEAR_CAMERA_PLANE, Widget::FAR_CAMERA_PLANE);
+		if (bottom > scissor.m_bottom || localScissor.y < static_cast<uint32_t>(scissor.m_top))
+			return;
+
+		//clamp the local scissor to the left and right
+		if (localScissor.x < static_cast<uint32_t>(scissor.m_left)) localScissor.x = scissor.m_left;
+		if (localScissor.x + localScissor.z > static_cast<uint32_t>(scissor.m_right)) localScissor.z = scissor.m_right - localScissor.x;
+
+		Rendering::RenderModule::Get().PrepareRenderText(m_text, WidgetMgr::Get().GetUIFontId(), uiPos, DirectX::XMFLOAT2(fontScale, fontScale), localScissor, Widget::NEAR_CAMERA_PLANE, Widget::FAR_CAMERA_PLANE);
 	}
 }
