@@ -48,6 +48,9 @@ namespace Widgets
 		Core::Rect parentRect(scissor.m_left, scissor.m_right, scissor.m_top, scissor.m_bottom);
 		m_visibleRect.Intersect(parentRect);
 
+		if (scissor.IsEmpty())
+			return;
+
 		LayoutStyle* pCurrentStyle = &m_defaultStyle;
 		if (m_hover)
 			pCurrentStyle = &m_hoverStyle;
