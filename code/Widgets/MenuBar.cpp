@@ -64,6 +64,7 @@ namespace Widgets
 				OnOpen_Menu(pNewButton);
 			});
 		pNewMenu->OnClose([this, pNewButton]() { OnClose_Menu(pNewButton); });
+		pNewMenu->SetParent(this);
 		return pNewMenu;
 	}
 

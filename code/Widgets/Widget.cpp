@@ -362,6 +362,11 @@ namespace Widgets
 		return m_margin;
 	}
 
+	void Widget::SetParent(Widget* pParent)
+	{
+		m_pParent = pParent;
+	}
+
 	void Widget::SetSize(const Core::UInt2& size)
 	{
 		m_layout.m_defaultSize = size;
