@@ -315,8 +315,8 @@ namespace Widgets
 			return;
 
 		//compute the min and max offset value so height is visible
-		int32_t min = -static_cast<int32_t>(height);
-		int32_t max = min + m_size.y;
+		int32_t min = -static_cast<int32_t>(height);	//scroll value so the height is at the top
+		int32_t max = min + m_size.y;					//scroll value so the hight is at the bottom
 		if (m_showHScrollBar) max -= SCROLL_CONTAINER_SIZE;
 
 		min = saturate(min, -static_cast<int32_t>(m_scrollingDistance.y), 0);
