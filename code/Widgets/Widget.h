@@ -161,7 +161,7 @@ namespace Widgets
 		void Arrange(const Core::UInt2& availableSize, const Core::Int3& parentPosition);
 
 		// Customized measurement of content. availableSize is the available size of the widget to display its children.
-		// The returned Size must not be infinite.
+		// The returned Size must not be infinite. It can be different from the child desired size because of the margin.
 		virtual Size MeasureContent(const Size& availableSize);
 
 		virtual void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition);

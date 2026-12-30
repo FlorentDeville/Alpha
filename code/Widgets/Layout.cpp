@@ -162,10 +162,13 @@ namespace Widgets
 			leftOverSize.m_height -= space;
 			desiredSize.m_height += space;
 		}
+
 		//first calculate the size of content and fixed sized children
 		for (Widget* pChild : fixedOrContentChildren)
 		{
 			Size childDesiredSize = pChild->Measure(leftOverSize);
+			childDesiredSize.m_width += pChild->GetMargin().m_left + pChild->GetMargin().m_top;
+			childDesiredSize.m_height += pChild->GetMargin().m_top + pChild->GetMargin().m_bottom;
 
 			if (m_dir == Horizontal)
 			{
@@ -173,7 +176,7 @@ namespace Widgets
 				desiredSize.m_height = desiredSize.m_height > childDesiredSize.m_height ? desiredSize.m_height : childDesiredSize.m_height;
 				leftOverSize.m_width -= childDesiredSize.m_width;
 			}
-			else //Vertical || Vertical_Reverse
+			else //Vertical
 			{
 				desiredSize.m_height += childDesiredSize.m_height;
 				desiredSize.m_width = desiredSize.m_width > childDesiredSize.m_width ? desiredSize.m_width : childDesiredSize.m_width;
@@ -261,9 +264,9 @@ namespace Widgets
 			pChild->Arrange(childAvailableSize, cursor);
 
 			if (m_dir == Horizontal)
-				cursor.x += childAvailableSize.x + m_space.x;
+				cursor.x += childAvailableSize.x + m_space.x + pChild->GetMargin().m_left + pChild->GetMargin().m_right;
 			else
-				cursor.y += childAvailableSize.y + m_space.y;
+				cursor.y += childAvailableSize.y + m_space.y + pChild->GetMargin().m_top + pChild->GetMargin().m_bottom;
 		}
 	}
 

@@ -232,6 +232,9 @@ namespace Widgets
 				continue;
 
 			Size desiredSize = pChildren->Measure(availableSize);
+			desiredSize.m_width += pChildren->GetMargin().m_left + pChildren->GetMargin().m_right;
+			desiredSize.m_height += pChildren->GetMargin().m_top + pChildren->GetMargin().m_bottom;
+
 			maxSize.m_width = max(maxSize.m_width, desiredSize.m_width);
 			maxSize.m_height = max(maxSize.m_height, desiredSize.m_height);
 		}
