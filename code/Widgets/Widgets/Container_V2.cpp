@@ -162,7 +162,7 @@ namespace Widgets
 		{
 		case EventType::kMouseWheel:
 		{
-			if (m_scrollingDistance.y == 0)
+			if (m_scrollingDistance.y == 0 || !m_showVScrollBar)
 				return true;
 
 			const int INCREMENT = 20;
