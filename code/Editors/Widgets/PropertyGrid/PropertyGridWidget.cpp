@@ -18,6 +18,8 @@ namespace Editors
 		, m_nameColumnWidth(200)
 		, m_rowHeight(20)
 	{
+		SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
+
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
 		m_pInternalLayout->SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
