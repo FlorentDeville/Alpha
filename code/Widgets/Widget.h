@@ -108,6 +108,8 @@ namespace Widgets
 		Margin& GetMargin();
 		const Margin& GetMargin() const;
 
+		void SetParent(Widget* pParent);
+
 		void SetSize(const Core::UInt2& size);
 		void SetWidth(uint32_t width);
 		void SetHeight(uint32_t height);
