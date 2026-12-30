@@ -178,7 +178,7 @@ namespace Widgets
 		switch (m_layout.m_hPositionStyle)
 		{
 		case HPOSITION_STYLE::NONE:
-			m_absPos.x = parentAbsPos.x + m_locPos.x;
+			m_absPos.x = parentAbsPos.x + m_margin.m_left;
 			break;
 
 		case HPOSITION_STYLE::LEFT:
@@ -197,7 +197,7 @@ namespace Widgets
 		switch (m_layout.m_vPositionStyle)
 		{
 		case VPOSITION_STYLE::NONE:
-			m_absPos.y = parentAbsPos.y + m_locPos.y;
+			m_absPos.y = parentAbsPos.y + m_margin.m_top;
 			break;
 
 		case VPOSITION_STYLE::TOP:
