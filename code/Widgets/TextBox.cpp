@@ -84,6 +84,11 @@ namespace Widgets
 
 	void TextBox::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
+		Core::Rect innerRect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
+		innerRect.Intersect(scissor);
+		if (innerRect.IsEmpty())
+			return;
+
 		TextBoxStyle* pCurrentStyle = &m_defaultStyle;
 		if (m_currentState == HOVER)
 			pCurrentStyle = &m_hoverStyle;
