@@ -84,7 +84,6 @@ namespace Widgets
 		};
 
 		Widget();
-		Widget(uint32_t w, uint32_t h, int32_t x, int32_t y);
 		virtual ~Widget();
 
 		virtual void Update(uint64_t dt); //Real time update called every frame.

@@ -43,16 +43,6 @@ namespace Widgets
 		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
 	}
 
-	Widget::Widget(uint32_t w, uint32_t h, int32_t x, int32_t y)
-		: Widget()
-	{
-		m_size.x = w;
-		m_size.y = h;
-		m_layout.m_defaultSize = m_size;
-		m_margin.m_left = x;
-		m_margin.m_top = y;
-	}
-
 	Widget::~Widget()
 	{
 		for (const Widget* pWidget : m_children)
