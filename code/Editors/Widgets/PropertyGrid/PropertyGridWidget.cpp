@@ -62,7 +62,8 @@ namespace Editors
 			{
 				const int OFFSET_DEPTH = 10;
 				uint32_t containerWidth = OFFSET_DEPTH * depth;
-				Widgets::Widget* pSpacer = new Widgets::Widget(containerWidth, 0, 0, 0);
+				Widgets::Widget* pSpacer = new Widgets::Widget();
+				pSpacer->SetSize(containerWidth, 0);
 				pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 				pPropertyLayout->AddWidget(pSpacer);
 
@@ -76,14 +77,16 @@ namespace Editors
 		}
 		else
 		{
-			Widgets::Widget* pSpacer = new Widgets::Widget(m_nameColumnWidth, 0, 0, 0);
+			Widgets::Widget* pSpacer = new Widgets::Widget();
+			pSpacer->SetSize(m_nameColumnWidth, 0);
 			pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 			pPropertyLayout->AddWidget(pSpacer);
 		}
 
 		if (pNewProperty->GetEditingWidget())
 		{
-			Widgets::Widget* pSpacer = new Widgets::Widget(10, 0, 0, 0);
+			Widgets::Widget* pSpacer = new Widgets::Widget();
+			pSpacer->SetSize(10, 0);
 			pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 
 			pPropertyLayout->AddWidget(pSpacer);
