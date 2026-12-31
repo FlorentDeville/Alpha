@@ -10,7 +10,7 @@
 #include "Widgets/Layout.h"
 #include "Widgets/Tab.h"
 #include "Widgets/TabContainer.h"
-#include "Widgets/Widgets/Container_V2.h"
+#include "Widgets/Widgets/ScrollContainer.h"
 
 namespace Editors
 {
@@ -36,7 +36,7 @@ namespace Editors
 			parameter.m_pParent->AddWidget(pViewportTab);
 		}
 
-		Widgets::Container_V2* pScrollContainer = new Widgets::Container_V2();
+		Widgets::ScrollContainer* pScrollContainer = new Widgets::ScrollContainer();
 		pScrollContainer->SetSizePolicy(Widgets::FILL, Widgets::FILL);
 		pViewportTab->AddWidget(pScrollContainer);
 

@@ -12,13 +12,13 @@ namespace Widgets
 {
 	class Container;
 
-	class Container_V2 : public Widget
+	class ScrollContainer : public Widget
 	{
 	public:
 		using Parent = Widget;
 
-		Container_V2();
-		~Container_V2();
+		ScrollContainer();
+		~ScrollContainer();
 
 		void AddWidget(Widget* pWidget) override;
 		void InsertWidget(Widget* pWidget, int position) override;

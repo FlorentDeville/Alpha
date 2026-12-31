@@ -10,7 +10,7 @@
 
 #include "Widgets/Models/ModelIndex.h"
 #include "Widgets/Tools/Color.h"
-#include "Widgets/Widgets/Container_V2.h"
+#include "Widgets/Widgets/ScrollContainer.h"
 
 namespace Widgets
 {
@@ -22,10 +22,10 @@ namespace Widgets
 	class SelectionRow;
 	class Split;
 
-	class TreeView : public Container_V2
+	class TreeView : public ScrollContainer
 	{
 	public:
-		using Parent = Container_V2;
+		using Parent = ScrollContainer;
 
 		TreeView();
 		~TreeView();

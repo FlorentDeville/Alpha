@@ -6,7 +6,7 @@
 
 #include "Core/Collections/Array.h"
 
-#include "Widgets/Widgets/Container_V2.h"
+#include "Widgets/Widgets/ScrollContainer.h"
 
 namespace Widgets
 {
@@ -18,10 +18,10 @@ namespace Editors
 {
 	class PropertyGridItem;
 
-	class PropertyGridWidget : public Widgets::Container_V2
+	class PropertyGridWidget : public Widgets::ScrollContainer
 	{
 	public:
-		using Parent = Widgets::Container_V2;
+		using Parent = Widgets::ScrollContainer;
 
 		PropertyGridWidget();
 		~PropertyGridWidget();

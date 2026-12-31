@@ -9,7 +9,7 @@
 #include "Core/Collections/Array.h"
 
 #include "Widgets/Tools/Color.h"
-#include "Widgets/Widgets/Container_V2.h"
+#include "Widgets/Widgets/ScrollContainer.h"
 
 namespace Widgets
 {
@@ -20,10 +20,10 @@ namespace Widgets
 	class SelectionRow;
 	class Split;
 
-	class TableView : public Container_V2
+	class TableView : public ScrollContainer
 	{
 	public:
-		using Parent = Container_V2;
+		using Parent = ScrollContainer;
 
 		TableView();
 		~TableView();

@@ -73,7 +73,7 @@
 #include "Widgets/WidgetMgr.h"
 #include "Widgets/Widgets/CheckBox.h"
 #include "Widgets/Widgets/ComboBox.h"
-#include "Widgets/Widgets/Container_V2.h"
+#include "Widgets/Widgets/ScrollContainer.h"
 #include "Widgets/Widgets/TableView.h"
 
 #ifdef _DEBUG
@@ -480,7 +480,7 @@ void CreateMainWindow(const std::string& shaderPath)
 		//pTab->AddWidget(pLayout);
 		pMiddleTabContainer->AddTab("Widgets", pTab);
 
-		//Widgets::Container_V2* pOffsetContainer = new Widgets::Container_V2();
+		//Widgets::ScrollContainer* pOffsetContainer = new Widgets::ScrollContainer();
 		//Widgets::Container* pOffsetContainer = new Widgets::Container();
 		//pOffsetContainer->SetSizePolicy(Widgets::Widget::DEFAULT);
 		//pOffsetContainer->SetSize(Core::UInt2(500, 200));

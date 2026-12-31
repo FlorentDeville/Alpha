@@ -2,7 +2,7 @@
 /* Copyright (C) 2026 Florent Devillechabrol <florent.devillechabrol@gmail.com>	*/
 /********************************************************************************/
 
-#include "Widgets/Widgets/Container_V2.h"
+#include "Widgets/Widgets/ScrollContainer.h"
 
 #include "Widgets/Container.h"
 #include "Widgets/Events/GlobalEvent.h"
@@ -20,7 +20,7 @@ namespace Widgets
 		return value;
 	}
 
-	Container_V2::Container_V2()
+	ScrollContainer::ScrollContainer()
 		: Widget()
 		, m_absPosOffset(0, 0)
 		, m_scrollingDistance(0, 0)
@@ -92,7 +92,7 @@ namespace Widgets
 		}
 	}
 
-	Container_V2::~Container_V2()
+	ScrollContainer::~ScrollContainer()
 	{
 		Parent::DeleteChild(m_pVScrollContainer);
 		Parent::DeleteChild(m_pVScrollBar);
@@ -100,26 +100,26 @@ namespace Widgets
 		Parent::DeleteChild(m_pHScrollBar);
 	}
 
-	void Container_V2::AddWidget(Widget* pWidget)
+	void ScrollContainer::AddWidget(Widget* pWidget)
 	{
 		Parent::AddWidget(pWidget);
 		m_externalWidgets.PushBack(pWidget);
 	}
 
-	void Container_V2::InsertWidget(Widget* pWidget, int position)
+	void ScrollContainer::InsertWidget(Widget* pWidget, int position)
 	{
 		const int32_t INTERNAL_WIDGETS_COUNT = 4;
 		Parent::InsertWidget(pWidget, position + INTERNAL_WIDGETS_COUNT);
 		m_externalWidgets.PushBack(pWidget);
 	}
 
-	void Container_V2::DeleteChild(Widget* pWidget)
+	void ScrollContainer::DeleteChild(Widget* pWidget)
 	{
 		Parent::DeleteChild(pWidget);
 		m_externalWidgets.Erase(pWidget);
 	}
 
-	void Container_V2::DeleteAllChildren()
+	void ScrollContainer::DeleteAllChildren()
 	{
 		for (Widget* pExternalWidget : m_externalWidgets)
 			Parent::DeleteChild(pExternalWidget);
@@ -127,7 +127,7 @@ namespace Widgets
 		m_externalWidgets.Clear();
 	}
 
-	void Container_V2::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
+	void ScrollContainer::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
 	{
 		Core::Rect fullRect;
 		fullRect.m_left = m_absPos.x;
@@ -157,7 +157,7 @@ namespace Widgets
 		}
 	}
 
-	bool Container_V2::Handle(const GlobalEvent& ev)
+	bool ScrollContainer::Handle(const GlobalEvent& ev)
 	{
 		switch (ev.m_id)
 		{
@@ -191,7 +191,7 @@ namespace Widgets
 		}
 	}
 
-	void Container_V2::ScrollToHeight(uint32_t height)
+	void ScrollContainer::ScrollToHeight(uint32_t height)
 	{
 		if (!m_showVScrollBar)
 			return;
@@ -210,7 +210,7 @@ namespace Widgets
 			m_absPosOffset.y = max;
 	}
 
-	Size Container_V2::MeasureContent(const Size& availableSize)
+	Size ScrollContainer::MeasureContent(const Size& availableSize)
 	{
 		//first measure pass as if there is no scroll bar displayed
 		uint32_t width = m_enableHorizontalScroll ? Size::Infinity : availableSize.m_width;
@@ -316,7 +316,7 @@ namespace Widgets
 		return maxContentDesiredSize;
 	}
 
-	void Container_V2::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
+	void ScrollContainer::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
 	{
 		Core::UInt2 innerSize = parentSize;
 		if (m_showHScrollBar) innerSize.y -= SCROLL_CONTAINER_SIZE;
@@ -384,24 +384,24 @@ namespace Widgets
 		}
 	}
 
-	void Container_V2::HorizontalScroll(bool enable)
+	void ScrollContainer::HorizontalScroll(bool enable)
 	{
 		m_enableHorizontalScroll = enable;
 	}
 
-	void Container_V2::VerticalScroll(bool enable)
+	void ScrollContainer::VerticalScroll(bool enable)
 	{
 		m_enableVerticalScroll = enable;
 	}
 
-	void Container_V2::UpdateVScrollBarPositionFromOffset()
+	void ScrollContainer::UpdateVScrollBarPositionFromOffset()
 	{
 		float ratio = -m_absPosOffset.y / static_cast<float>(m_scrollingDistance.y);
 		int32_t scrollBarYPos = static_cast<int32_t>((m_vScrollContainerSize / 2) * ratio);
 		m_pVScrollBar->GetMargin().m_top = scrollBarYPos;
 	}
 
-	void Container_V2::VScrollBar_OnMouseDown(const Widgets::MouseEvent& ev)
+	void ScrollContainer::VScrollBar_OnMouseDown(const Widgets::MouseEvent& ev)
 	{
 		m_pVScrollBar->CaptureMouse();
 		m_isDraggingScrollBar = true;
@@ -409,13 +409,13 @@ namespace Widgets
 		m_draggingStartPosOffset = m_absPosOffset;
 	}
 
-	void Container_V2::VScrollBar_OnMouseUp(const Widgets::MouseEvent& ev)
+	void ScrollContainer::VScrollBar_OnMouseUp(const Widgets::MouseEvent& ev)
 	{
 		m_pVScrollBar->ReleaseMouse();
 		m_isDraggingScrollBar = false;
 	}
 
-	void Container_V2::VScrollBar_OnMouseMove(const Widgets::MouseEvent& ev)
+	void ScrollContainer::VScrollBar_OnMouseMove(const Widgets::MouseEvent& ev)
 	{
 		if (!m_isDraggingScrollBar)
 			return;
@@ -428,7 +428,7 @@ namespace Widgets
 		WidgetMgr::Get().RequestResize();
 	}
 
-	void Container_V2::HScrollBar_OnMouseDown(const Widgets::MouseEvent& ev)
+	void ScrollContainer::HScrollBar_OnMouseDown(const Widgets::MouseEvent& ev)
 	{
 		m_pHScrollBar->CaptureMouse();
 		m_isDraggingScrollBar = true;
@@ -436,13 +436,13 @@ namespace Widgets
 		m_draggingStartPosOffset = m_absPosOffset;
 	}
 
-	void Container_V2::HScrollBar_OnMouseUp(const Widgets::MouseEvent& ev)
+	void ScrollContainer::HScrollBar_OnMouseUp(const Widgets::MouseEvent& ev)
 	{
 		m_pHScrollBar->ReleaseMouse();
 		m_isDraggingScrollBar = false;
 	}
 
-	void Container_V2::HScrollBar_OnMouseMove(const Widgets::MouseEvent& ev)
+	void ScrollContainer::HScrollBar_OnMouseMove(const Widgets::MouseEvent& ev)
 	{
 		if (!m_isDraggingScrollBar)
 			return;
