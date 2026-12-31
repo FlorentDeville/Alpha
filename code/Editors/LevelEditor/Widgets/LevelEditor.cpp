@@ -273,6 +273,7 @@ namespace Editors
 		pFrame->AddWidget(pLayout);
 
 		m_pPropertyGridWidget = new PropertyGridWidget();
+		m_pPropertyGridWidget->SetSizePolicy(Widgets::FILL);
 		pLayout->AddWidget(m_pPropertyGridWidget);
 
 		m_pPropertyGridPopulator = new PropertyGridPopulator();
