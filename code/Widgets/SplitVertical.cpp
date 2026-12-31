@@ -45,36 +45,6 @@ namespace Widgets
 		Widget::Draw(windowSize, scissor);
 	}
 
-	void SplitVertical::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		const Core::UInt2 oldSize = m_size;
-		ReComputeSize(parentSize);
-		ReComputePosition(parentAbsPos, parentSize);
-
-		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
-
-		//old ratio
-		switch (m_resizePolicy)
-		{
-		case KeepLeftSize:
-		{
-			//nothig to do
-		}
-		break;
-
-		case KeepRightSize:
-		{
-			Core::UInt2 oldRightContainerSize = m_pRightContainer->GetSize();
-			int leftContainerWidth = m_size.x - oldRightContainerSize.x - m_pSplit->GetWidth();
-			m_pLeftContainer->SetSize(Core::UInt2(leftContainerWidth, 0));
-		}
-		break;
-		}
-
-		for (Widget* pChild : m_children)
-			pChild->Resize(m_absPos, m_size);
-	}
-
 	void SplitVertical::AddWidget(Widget* pWidget)
 	{
 		assert(false && "You must use AddLeftPanel or AddRightPanel in a Split2Way widget.");

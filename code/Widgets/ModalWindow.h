@@ -17,8 +17,6 @@ namespace Widgets
 		ModalWindow(const std::string& title);
 		~ModalWindow();
 
-		void ReComputePosition(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
-
 		bool Handle(const GlobalEvent& ev) override;
 
 		void AddWidget(Widget* pWidget) override;

@@ -47,17 +47,6 @@ namespace Widgets
 		Widget::Draw(windowSize, scissor);
 	}
 
-	void SplitHorizontal::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		ReComputeSize(parentSize);
-		ReComputePosition(parentAbsPos, parentSize);
-
-		m_visibleRect = Core::Rect(m_absPos.x, m_absPos.x + m_size.x, m_absPos.y, m_absPos.y + m_size.y);
-
-		for (Widget* pChild : m_children)
-			pChild->Resize(m_absPos, m_size);
-	}
-
 	void SplitHorizontal::AddWidget(Widget* pWidget)
 	{
 		assert(false && "You must use AddTopPanel or AddBottomPanel in a SplitHorizontal widget.");

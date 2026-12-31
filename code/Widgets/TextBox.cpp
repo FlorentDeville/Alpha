@@ -123,11 +123,6 @@ namespace Widgets
 		Widgets::Widget::Draw(windowSize, scissor);	
 	}
 
-	void TextBox::ResizeChildren()
-	{
-		m_pCursorIcon->Resize(m_absPos, m_size);
-	}
-
 	bool TextBox::Handle(const GlobalEvent& ev)
 	{
 		if (m_currentState == READONLY)
@@ -327,7 +322,8 @@ namespace Widgets
 		int xPosition = cursorOffset.x + m_textLocalPos.x + textSize.x;
 
 		m_pCursorIcon->GetMargin().m_left = xPosition;
-		m_pCursorIcon->Resize(m_absPos, m_size);
+		m_pCursorIcon->Measure(Size(m_size.x, m_size.y));
+		m_pCursorIcon->Arrange(m_size, m_absPos);
 	}
 
 	void TextBox::ComputeTextLocalPosition()

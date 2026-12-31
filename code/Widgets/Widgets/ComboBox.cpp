@@ -46,7 +46,7 @@ namespace Widgets
 
 		m_pOptionsContainer = new Container();
 		m_pOptionsContainer->Disable();
-		m_pOptionsContainer->SetSizePolicy(FIXED, CONTENT);
+		m_pOptionsContainer->SetSizePolicy(FILL, CONTENT);
 		m_pOptionsContainer->GetDefaultStyle().SetBorderSize(1);
 		m_pOptionsContainer->GetDefaultStyle().ShowBorder(true);
 		m_pOptionsContainer->GetDefaultStyle().SetBackgroundColor(Widgets::Color(46, 46, 46));
@@ -203,9 +203,8 @@ namespace Widgets
 		pos.y += m_size.y;
 		pos.z = 10; // put it in front of everything
 		m_pOptionsContainer->Enable();
-		m_pOptionsContainer->SetWidth(m_size.x);
-		m_pOptionsContainer->Resize(pos, Core::UInt2(1000, 1000));
-		m_pOptionsContainer->SetHeight(m_pOptionsContainer->GetHeight() + 2);
+		Size desiredSize = m_pOptionsContainer->Measure(Size(m_size.x, Size::Infinity));
+		m_pOptionsContainer->Arrange(Core::UInt2(desiredSize.m_width, desiredSize.m_height), pos);
 	}
 
 	void ComboBox::HideOptions()

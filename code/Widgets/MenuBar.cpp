@@ -84,45 +84,6 @@ namespace Widgets
 		m_pLayout->AddWidget(pContainer);
 	}
 
-	void MenuBar::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		Widget::Resize(parentAbsPos, parentSize);
-
-		//recompute the position of every menu
-		for(int ii = 0; ii < m_menusArray.size(); ++ii)
-		{
-			Menu* pMenu = m_menusArray[ii];
-			Button* pButton = m_buttonsArray[ii];
-
-			Core::Int3 position;
-			position.x = pButton->GetScreenX();
-			position.y = pButton->GetScreenY() + pButton->GetHeight();
-			position.z = 10;
-
-			pMenu->Resize(position, parentSize);
-		}
-	}
-
-	void MenuBar::ResizeChildren()
-	{
-		m_pLayout->Resize(m_absPos, m_size);
-	}
-
-	void MenuBar::ReComputeSize_PostChildren()
-	{
-		if (m_layout.m_widthPolicy == CONTENT)
-		{
-			int max = m_pLayout->GetWidth() + m_pLayout->GetMargin().m_left + m_pLayout->GetMargin().m_right;
-			m_size.x = max;
-		}
-
-		if (m_layout.m_heightPolicy == CONTENT)
-		{
-			int max = m_pLayout->GetHeight() + m_pLayout->GetMargin().m_top + m_pLayout->GetMargin().m_bottom;
-			m_size.y = max;
-		}
-	}
-
 	void MenuBar::Enable(bool recursive)
 	{
 		Widget::Enable(false);

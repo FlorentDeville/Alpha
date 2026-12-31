@@ -39,12 +39,6 @@ namespace Widgets
 		return true;
 	}
 
-	void Menu::ReComputePosition(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		Container::ReComputePosition(parentAbsPos, parentSize);
-		m_absPos.z = 10;
-	}
-
 	MenuItem* Menu::AddMenuItem(const std::string& itemName)
 	{
 		MenuItem* pNewItem = new MenuItem(itemName);

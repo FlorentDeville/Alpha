@@ -52,7 +52,7 @@ namespace Widgets
 
 		m_pSlider->OnMouseDown([this](const Widgets::MouseEvent& ev) { Slider_OnMouseDown(ev); });
 		m_pSlider->OnMouseUp([this](const Widgets::MouseEvent& ev) { Slider_OnMouseUp(); });
-
+		m_pSlider->OnMouseMove([this](const Widgets::MouseEvent& ev) { Slider_OnMouseMove(ev); });
 		AddWidget(m_pSlider);
 
 		m_pTextbox = new TextBox();
@@ -75,38 +75,6 @@ namespace Widgets
 	SliderFloat::~SliderFloat()
 	{
 
-	}
-
-	void SliderFloat::Update(uint64_t dt)
-	{
-		if (!m_isSliderDragging)
-			return;
-
-		float oldCurrentValue = m_currentValue;
-
-		DirectX::XMINT2 currentMousePosition = WidgetMgr::Get().GetCursorPosition();
-		int displacement = currentMousePosition.x - m_mouseDragPreviousX;
-		float ratio = static_cast<float>(displacement) / static_cast<float>(m_size.x);
-		float range = m_maxValue - m_minValue;
-		float offset = range * ratio;
-		
-		m_currentValue += offset;
-		if (m_currentValue > m_maxValue)
-			m_currentValue = m_maxValue;
-		else if (m_currentValue < m_minValue)
-			m_currentValue = m_minValue;
-
-		if (m_currentValue != oldCurrentValue)
-		{
-			m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
-			m_pSlider->ReComputePosition(m_absPos, m_size);
-
-			m_mouseDragPreviousX = currentMousePosition.x;
-
-			RefreshStringCurrentValue();
-
-			m_onValidate(m_currentValue);
-		}
 	}
 
 	void SliderFloat::Draw(const Core::Float2& windowSize, const Core::Rect& scissor)
@@ -148,13 +116,6 @@ namespace Widgets
 		break;
 		}
 		
-	}
-
-	void SliderFloat::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
-		m_pTextbox->SetSize(m_size);
-		Widget::Resize(parentAbsPos, parentSize);
 	}
 
 	void SliderFloat::Enable(bool recursive)
@@ -246,7 +207,7 @@ namespace Widgets
 		{
 			RefreshStringCurrentValue();
 			m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
-			m_pSlider->ReComputePosition(m_absPos, m_size);
+			m_pSlider->Arrange(m_size, m_absPos);
 			m_onValidate(m_currentValue);
 		}
 	}
@@ -254,7 +215,8 @@ namespace Widgets
 	void SliderFloat::TransitionSliderToText()
 	{
 		m_pTextbox->Enable();
-		m_pTextbox->ReComputePosition(m_absPos, m_size);
+		Size desiredSize = m_pTextbox->Measure(Size(m_size.x, m_size.y));
+		m_pTextbox->Arrange(m_size, m_absPos);
 		m_pTextbox->SetText(m_strCurrentValue);
 		m_pSlider->Disable();
 		m_mode = Text;
@@ -275,6 +237,37 @@ namespace Widgets
 	{
 		m_isSliderDragging = false;
 		m_pSlider->ReleaseMouse();
+	}
+
+	void SliderFloat::Slider_OnMouseMove(const MouseEvent& ev)
+	{
+		if (!m_isSliderDragging)
+			return;
+
+		float oldCurrentValue = m_currentValue;
+
+		int displacement = ev.GetX() - m_mouseDragPreviousX;
+		float ratio = static_cast<float>(displacement) / static_cast<float>(m_size.x);
+		float range = m_maxValue - m_minValue;
+		float offset = range * ratio;
+
+		m_currentValue += offset;
+		if (m_currentValue > m_maxValue)
+			m_currentValue = m_maxValue;
+		else if (m_currentValue < m_minValue)
+			m_currentValue = m_minValue;
+
+		if (m_currentValue != oldCurrentValue)
+		{
+			m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
+			m_pSlider->Arrange(m_size, m_absPos);
+
+			m_mouseDragPreviousX = ev.GetX();
+
+			RefreshStringCurrentValue();
+
+			m_onValidate(m_currentValue);
+		}
 	}
 
 	void SliderFloat::TextBox_OnValidate(const std::string& strValue)
