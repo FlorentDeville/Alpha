@@ -214,7 +214,7 @@ namespace Widgets
 		{
 			RefreshStringCurrentValue();
 			m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
-			m_pSlider->ReComputePosition(m_absPos, m_size);
+			m_pSlider->Arrange(m_size, m_absPos);
 			m_onValidate(m_currentValue);
 		}
 	}
@@ -222,7 +222,8 @@ namespace Widgets
 	void SliderFloat::TransitionSliderToText()
 	{
 		m_pTextbox->Enable();
-		m_pTextbox->ReComputePosition(m_absPos, m_size);
+		Size desiredSize = m_pTextbox->Measure(Size(m_size.x, m_size.y));
+		m_pTextbox->Arrange(m_size, m_absPos);
 		m_pTextbox->SetText(m_strCurrentValue);
 		m_pSlider->Disable();
 		m_mode = Text;
