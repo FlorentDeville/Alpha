@@ -23,12 +23,15 @@ namespace Widgets
 		, m_hoverStyle()
 	{}
 
-	Layout::Layout(uint32_t w, uint32_t h, int32_t x, int32_t y)
-		: Widget(w, h, x, y)
+	Layout::Layout(uint32_t width, uint32_t height, int32_t marginLeft, int32_t marginTop)
+		: Widget()
 		, m_space(0, 0)
 		, m_dir(Layout::Direction::Horizontal)
 		, m_defaultStyle()
-	{}
+	{
+		SetSize(width, height);
+		SetMargin(marginLeft, 0, marginTop, 0);
+	}
 
 	Layout::Layout(Direction dir, SizePolicy widthStyle, SizePolicy heightStyle)
 		: Layout()

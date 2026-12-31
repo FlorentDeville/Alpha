@@ -43,16 +43,6 @@ namespace Widgets
 		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
 	}
 
-	Widget::Widget(uint32_t w, uint32_t h, int32_t x, int32_t y)
-		: Widget()
-	{
-		m_size.x = w;
-		m_size.y = h;
-		m_layout.m_defaultSize = m_size;
-		m_margin.m_left = x;
-		m_margin.m_top = y;
-	}
-
 	Widget::~Widget()
 	{
 		for (const Widget* pWidget : m_children)
@@ -403,6 +393,19 @@ namespace Widgets
 	void Widget::SetParent(Widget* pParent)
 	{
 		m_pParent = pParent;
+	}
+
+	void Widget::SetMargin(int32_t left, int32_t right, int32_t top, int32_t bottom)
+	{
+		m_margin.m_left = left;
+		m_margin.m_right = right;
+		m_margin.m_top = top;
+		m_margin.m_bottom = bottom;
+	}
+
+	void Widget::SetSize(uint32_t width, uint32_t height)
+	{
+		SetSize(Core::UInt2(width, height));
 	}
 
 	void Widget::SetSize(const Core::UInt2& size)

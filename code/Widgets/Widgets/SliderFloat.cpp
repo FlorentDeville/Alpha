@@ -19,7 +19,7 @@
 namespace Widgets
 {
 	SliderFloat::SliderFloat(float minValue, float maxValue, float currentValue)
-		: Widget(100, 20, 0, 0)
+		: Widget()
 		, m_minValue(minValue)
 		, m_maxValue(maxValue)
 		, m_currentValue(currentValue)
@@ -27,6 +27,7 @@ namespace Widgets
 		, m_mouseDragPreviousX(0)
 		, m_mode(Slider)
 	{
+		SetSize(100, 20);
 		RefreshStringCurrentValue();
 
 		m_defaultStyle.SetBackgroundColor(Widgets::Color(0.22f, 0.22f, 0.22f));

@@ -27,11 +27,13 @@ namespace Widgets
 	}
 
 	Container::Container(int width, int height)
-		: Widget(width, height, 0, 0)
+		: Widget()
 		, m_defaultStyle()
 		, m_hoverStyle()
 		, m_currentState(State::Default)
-	{}
+	{
+		SetSize(Core::UInt2(width, height));
+	}
 
 	Container::~Container()
 	{}

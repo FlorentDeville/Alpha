@@ -84,7 +84,6 @@ namespace Widgets
 		};
 
 		Widget();
-		Widget(uint32_t w, uint32_t h, int32_t x, int32_t y);
 		virtual ~Widget();
 
 		virtual void Update(uint64_t dt); //Real time update called every frame.
@@ -109,6 +108,9 @@ namespace Widgets
 
 		void SetParent(Widget* pParent);
 
+		void SetMargin(int32_t left, int32_t right, int32_t top, int32_t bottom);
+
+		void SetSize(uint32_t width, uint32_t height);
 		void SetSize(const Core::UInt2& size);
 		void SetWidth(uint32_t width);
 		void SetHeight(uint32_t height);
