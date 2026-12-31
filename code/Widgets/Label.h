@@ -20,6 +20,8 @@ namespace Widgets
 
 		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 
+		Size MeasureContent(const Size& availableSize) override;
+
 		void ReComputeSize(const Core::UInt2& parentSize) override;
 		void ReComputeSize_PostChildren() override;
 

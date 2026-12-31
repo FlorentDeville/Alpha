@@ -15,6 +15,7 @@
 
 #include "Widgets/Events/PostedEventCallback.h"
 #include "Widgets/Tools/Color.h"
+#include "Widgets/Tools/Size.h"
 #include "Widgets/Tools/Margin.h"
 #include "Widgets/Tools/SizeStyle.h"
 
@@ -126,6 +127,10 @@ namespace Widgets
 		void SetFocusPolicy(FOCUS_POLICY policy, bool recursive = false);
 
 		Core::UInt2 GetSize() const;
+		Core::UInt2 GetDesiredSize() const;
+
+		SizePolicy GetWidthSizePolicy() const;
+		SizePolicy GetHeightSizePolicy() const;
 
 		int32_t GetScreenX() const; //Get the x coordinate from the top left corner
 		int32_t GetScreenY() const; //Get the y coordinate from the top left corner
@@ -148,6 +153,18 @@ namespace Widgets
 
 		void CaptureMouse();	//Receive the mouse events events if the mouse is not on the widget
 		void ReleaseMouse();	//Stop receiving the mouse events
+
+		// Measure the desired size of the widget. The return size must be finite.
+		Size Measure(const Size& availableSize);
+
+		// Calculate the final rectangle of the widget
+		void Arrange(const Core::UInt2& availableSize, const Core::Int3& parentPosition);
+
+		// Customized measurement of content. availableSize is the available size of the widget to display its children.
+		// The returned Size must not be infinite. It can be different from the child desired size because of the margin.
+		virtual Size MeasureContent(const Size& availableSize);
+
+		virtual void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
 
 		virtual void ReComputeSize(const Core::UInt2& parentSize);
 		virtual void ReComputeSize_PostChildren(); //recompute the size after the resize children for the FIT style.
@@ -179,10 +196,10 @@ namespace Widgets
 		};
 
 		Core::UInt2 m_size; //current size in pixels
-		
+		Core::UInt2 m_desiredSize; //desired size calculated during the Measure step.
 		Core::Int3 m_absPos; //absolute position (from the top left corner)
 
-		Margin m_margin; //Space outside the widget.
+		Margin m_margin; //Space outside the widget. It is not accounted for in the size.
 
 		char m_padding[8];
 		Color m_backgroundColor;

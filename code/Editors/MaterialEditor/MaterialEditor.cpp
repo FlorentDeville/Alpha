@@ -323,6 +323,7 @@ namespace Editors
 		//add property grid
 		{
 			m_pPropertyGrid = new PropertyGridWidget();
+			m_pPropertyGrid->SetSizePolicy(Widgets::FILL);
 			pRightPanelLayout->AddWidget(m_pPropertyGrid);
 
 			m_pPropertyGridPopulator->Init(m_pPropertyGrid);

@@ -16,9 +16,7 @@ namespace Widgets
 		enum Direction
 		{
 			Horizontal,				//left to right
-			Horizontal_Reverse,		//right to left
 			Vertical,				//top to bottom
-			Vertical_Reverse		//bottom to top
 		};
 
 		Layout();
@@ -26,6 +24,9 @@ namespace Widgets
 		Layout(Direction dir, SizePolicy widthStyle, SizePolicy heightStyle);
 
 		virtual ~Layout();
+
+		Size MeasureContent(const Size& availableSize) override;
+		void ArrangeContent(const Core::UInt2& availableSize, const Core::Int3& absPos) override;
 
 		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 

@@ -94,6 +94,19 @@ namespace Widgets
 		Rendering::RenderModule::Get().PrepareRenderText(m_text, WidgetMgr::Get().GetUIFontId(), uiPos, DirectX::XMFLOAT2(m_fontScale, m_fontScale), localScissor, Widget::NEAR_CAMERA_PLANE, Widget::FAR_CAMERA_PLANE);
 	}
 
+	Size Label::MeasureContent(const Size& availableSize)
+	{
+		Rendering::FontId fid = WidgetMgr::Get().GetUIFontId();
+		const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(fid);
+	
+		DirectX::XMUINT2 textSize;
+		pFont->ComputeRect(m_text, textSize);
+
+		Size desiredSize(textSize.x, textSize.y);
+		//m_desiredSize.x = desiredSize;
+		return desiredSize;
+	}
+
 	void Label::ReComputeSize(const Core::UInt2& parentSize)
 	{
 		bool anyNotFit = (m_layout.m_widthPolicy != CONTENT) && (m_layout.m_heightPolicy != CONTENT);

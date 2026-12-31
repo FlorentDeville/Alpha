@@ -45,4 +45,12 @@ namespace Core
 
 		return true;
 	}
+
+	bool Rect::IsEmpty() const
+	{
+		if (m_right <= m_left || m_bottom <= m_top)
+			return true;
+
+		return false;
+	}
 }

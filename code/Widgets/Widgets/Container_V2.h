@@ -34,6 +34,12 @@ namespace Widgets
 		//Vertical scroll so the relative position inside the container is visible.
 		void ScrollToHeight(uint32_t height);
 
+		Size MeasureContent(const Size& availableSize) override;
+		void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition) override;
+
+		void HorizontalScroll(bool enable);
+		void VerticalScroll(bool enable);
+
 	protected:
 		Core::Int2 m_absPosOffset;
 		Core::UInt2 m_virtualSize;		//size propagated to the children
@@ -42,6 +48,9 @@ namespace Widgets
 
 		bool m_showVScrollBar;
 		bool m_showHScrollBar;
+
+		bool m_enableHorizontalScroll;
+		bool m_enableVerticalScroll;
 
 	private:
 		Core::Array<Widget*> m_externalWidgets;

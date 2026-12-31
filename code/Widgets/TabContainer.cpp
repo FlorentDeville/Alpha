@@ -14,9 +14,11 @@
 
 namespace Widgets
 {
+	static const int HEADER_HEIGHT = 21;
+
 	TabContainer::TabContainer(bool headerTop)
 		: Widget()
-		, m_selectedTab(0)
+		, m_selectedTab(-1)
 		, m_pInternalLayout(nullptr)
 		, m_pHeaderLayout(nullptr)
 		, m_pContentContainer(nullptr)
@@ -25,15 +27,11 @@ namespace Widgets
 
 		m_pInternalLayout = new Layout(0, 0, 0, 0);
 		m_pInternalLayout->SetSizePolicy(FILL, FILL);
-
-		if(headerTop)
-			m_pInternalLayout->SetDirection(Layout::Direction::Vertical);
-		else
-			m_pInternalLayout->SetDirection(Layout::Direction::Vertical_Reverse);
+		m_pInternalLayout->SetDirection(Layout::Direction::Vertical);
 
 		Widget::AddWidget(m_pInternalLayout);
 
-		m_pHeaderLayout = new Layout(0, 20, 0, 0);
+		m_pHeaderLayout = new Layout(0, HEADER_HEIGHT, 0, 0);
 		m_pHeaderLayout->SetSizePolicy(FILL, FIXED);
 		m_pHeaderLayout->SetDirection(Layout::Direction::Horizontal);
 		m_pHeaderLayout->SetSpace(Core::Int2(2, 0));
@@ -41,8 +39,16 @@ namespace Widgets
 		m_pContentContainer = new Widgets::Container(100, 100);
 		m_pContentContainer->SetSizePolicy(FILL, FILL);
 
-		m_pInternalLayout->AddWidget(m_pHeaderLayout);
-		m_pInternalLayout->AddWidget(m_pContentContainer);
+		if (headerTop)
+		{
+			m_pInternalLayout->AddWidget(m_pHeaderLayout);
+			m_pInternalLayout->AddWidget(m_pContentContainer);
+		}
+		else
+		{
+			m_pInternalLayout->AddWidget(m_pContentContainer);
+			m_pInternalLayout->AddWidget(m_pHeaderLayout);
+		}
 
 		m_selectedHeaderColor = Color(0.24f, 0.24f, 0.24f, 1.f);
 		m_defaultHeaderColor = Color(0.18f, 0.18f, 0.18f, 1.f);
@@ -61,8 +67,7 @@ namespace Widgets
 		const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(WidgetMgr::Get().GetUIFontId());
 
 		const int DEFAULT_WIDTH = 50;
-		const int DEFAULT_HEIGHT = 17;
-		DirectX::XMUINT2 textRect(DEFAULT_WIDTH, DEFAULT_HEIGHT);
+		DirectX::XMUINT2 textRect(DEFAULT_WIDTH, HEADER_HEIGHT);
 
 		uint64_t tabIndex = m_tabHeaders.size();
 		m_tabIdToIndex[SID(header.c_str())] = tabIndex;

@@ -19,6 +19,8 @@ namespace Core
 
 		bool IsInside(int32_t x, int32_t y) const;
 
+		bool IsEmpty() const;
+
 		int32_t m_left;
 		int32_t m_right;
 		int32_t m_top;

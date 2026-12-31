@@ -19,9 +19,7 @@ namespace Widgets
 		, m_pLayout(nullptr)
 		, m_resizePolicy(KeepLeftSize)
 	{
-		m_pLayout = new Layout(0, 0, 0, 0);
-		m_pLayout->SetSizePolicy(FILL, FILL);
-		m_pLayout->SetDirection(Layout::Direction::Horizontal);
+		m_pLayout = new Layout(Layout::Horizontal, FILL, FILL);
 		Widget::AddWidget(m_pLayout);
 
 		m_pLeftContainer = new Container(200, 0);
@@ -94,21 +92,34 @@ namespace Widgets
 
 	void SplitVertical::SetLeftPanelWidth(int width)
 	{
-		Core::UInt2 size = m_pLeftContainer->GetSize();
-		size.x = width;
-		m_pLeftContainer->SetSize(size);
+		assert(m_resizePolicy == KeepLeftSize && "You can't set the left panel width if the resize policy is not KeepLeftSize");
+		m_fixedSize = width;
 	}
 
 	void SplitVertical::SetRightPanelWidth(int width)
 	{
-		Core::UInt2 size = m_pRightContainer->GetSize();
-		size.x = width;
-		m_pRightContainer->SetSize(size);
+		assert(m_resizePolicy == KeepRightSize && "You can't set the right panel width if the resize policy is not KeepRightSize");
+		m_fixedSize = width;
 	}
 
 	void SplitVertical::SetResizePolicy(ResizePolicy policy)
 	{
 		m_resizePolicy = policy;
+	}
+
+	Size SplitVertical::MeasureContent(const Size& availableSize)
+	{
+		if (m_resizePolicy == KeepLeftSize)
+		{
+			m_pLeftContainer->SetWidth(m_fixedSize);
+		}
+		else //KeepRightSize
+		{
+			int32_t leftSize = availableSize.m_width - m_fixedSize - m_pSplit->GetWidth();
+			m_pLeftContainer->SetWidth(leftSize);
+		}
+
+		return Widget::MeasureContent(availableSize);
 	}
 
 	void SplitVertical::Split_OnDrag(const Core::Int2& mousePosition)
@@ -127,8 +138,10 @@ namespace Widgets
 		if (newRightContainerWidth < MIN_SIZE)
 			return;
 
-		m_pLeftContainer->SetWidth(newLeftContainerWidth);
-		m_pRightContainer->SetWidth(newRightContainerWidth);
+		if (m_resizePolicy == KeepLeftSize)
+			m_fixedSize = newLeftContainerWidth;
+		else
+			m_fixedSize = newRightContainerWidth;
 
 		WidgetMgr::Get().RequestResize();
 	}

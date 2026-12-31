@@ -310,11 +310,19 @@ namespace Widgets
 	{
 		Core::Int3 absPos(0, 0, 100);
 		Core::UInt2 size(m_pMainSysWindow->GetWidth(), m_pMainSysWindow->GetHeight());
+		Size availableSize(m_pMainSysWindow->GetWidth(), m_pMainSysWindow->GetHeight());
+		
 		if (m_pRoot)
-			m_pRoot->Resize(absPos, size);
+		{
+			m_pRoot->Measure(availableSize);
+			m_pRoot->Arrange(size, absPos);
+		}
 
 		if (m_pOverlay)
-			m_pOverlay->Resize(absPos, size);
+		{
+			m_pOverlay->Measure(availableSize);
+			m_pOverlay->Arrange(size, absPos);
+		}
 
 		ComputeSortedWidgetQueue();
 	}

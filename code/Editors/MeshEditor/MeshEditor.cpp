@@ -223,6 +223,8 @@ namespace Editors
 
 		//create property grid
 		PropertyGridWidget* pPropertyGrid = new PropertyGridWidget();
+		pPropertyGrid->SetSizePolicy(Widgets::FILL);
+		pPropertyGrid->HorizontalScroll(false);
 		pRightSideSplit->AddBottomPanel(pPropertyGrid);
 		
 		m_pPopulator = new PropertyGridPopulator();

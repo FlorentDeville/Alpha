@@ -37,6 +37,8 @@ namespace Widgets
 
 		void SetResizePolicy(ResizePolicy policy);
 
+		Size MeasureContent(const Size& availableSize) override;
+
 	private:
 		Layout* m_pLayout;
 		Container* m_pLeftContainer;
@@ -44,6 +46,7 @@ namespace Widgets
 		Container* m_pRightContainer;
 
 		ResizePolicy m_resizePolicy;
+		int32_t m_fixedSize;	//left panel size if KeepLeftSize, right panel size if KeepRightSize
 
 		void Split_OnDrag(const Core::Int2& mousePosition);
 	};

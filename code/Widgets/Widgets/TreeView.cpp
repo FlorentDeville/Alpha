@@ -1084,20 +1084,21 @@ namespace Widgets
 		if (!pLayout)
 			return;
 
-		int32_t minPos = pLayout->GetMargin().m_top;
-		int32_t maxPos = minPos + pLayout->GetHeight();
+		int32_t rowTop = pLayout->GetScreenY();
+		int32_t rowBottom = rowTop + pLayout->GetHeight();
 
-		int32_t visibleHeight = m_size.y;
-		if (m_showHScrollBar) visibleHeight -= SCROLL_CONTAINER_SIZE;
+		int32_t innerTop = GetScreenY();
+		int32_t innerBottom = innerTop + GetHeight();
+		if (m_showHScrollBar) innerBottom -= SCROLL_CONTAINER_SIZE;
 
-		if (minPos + m_absPosOffset.y <= 0) //too high
+		if (rowTop < innerTop)
 		{
-			ScrollToHeight(minPos);
+			ScrollToHeight(rowTop - m_absPosOffset.y - GetScreenY());
 			Widgets::WidgetMgr::Get().RequestResize();
 		}
-		else if (maxPos + m_absPosOffset.y >= visibleHeight) // too low
+		else if (rowBottom > innerBottom)
 		{
-			ScrollToHeight(maxPos);
+			ScrollToHeight(-m_absPosOffset.y + rowBottom - GetScreenY());
 			Widgets::WidgetMgr::Get().RequestResize();
 		}
 	}

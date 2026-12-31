@@ -30,10 +30,16 @@ namespace Editors
 		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 
 		//vlayout
-		Widgets::Layout* pVLayout = new Widgets::Layout();
-		pVLayout->SetDirection(Widgets::Layout::Vertical_Reverse);
-		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
+		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
 		AddWidget(pVLayout);
+
+		//list
+		m_pTable = new Widgets::TableView();
+		m_pTable->SetSizePolicy(Widgets::FILL, Widgets::FILL);
+		m_pTable->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
+		m_pTable->SetModel(pModel);
+
+		pVLayout->AddWidget(m_pTable);
 
 		{
 			//button ok escape
@@ -62,14 +68,6 @@ namespace Editors
 			pCancelButton->OnClick([this]() { OnCancel(); });
 			pHLayout->AddWidget(pCancelButton);
 		}
-
-		//list
-		m_pTable = new Widgets::TableView();
-		m_pTable->SetSizePolicy(Widgets::FILL, Widgets::FILL);
-		m_pTable->OnItemDoubleClick([this](const Widgets::ModelIndex& index) { OnOk(); });
-		m_pTable->SetModel(pModel);
-
-		pVLayout->AddWidget(m_pTable);
 	}
 
 	TableDialog::~TableDialog()

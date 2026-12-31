@@ -11,6 +11,7 @@
 namespace Widgets
 {
 	static uint32_t max(uint32_t a, uint32_t b) { return a > b ? a : b; }
+	static uint32_t min(uint32_t a, uint32_t b) { return a < b ? a : b; }
 
 	static int32_t saturate(int32_t value, int32_t min, int32_t max)
 	{
@@ -30,6 +31,8 @@ namespace Widgets
 		, m_hScrollContainerSize(0)
 		, m_showHScrollBar(false)
 		, m_externalWidgets()
+		, m_enableHorizontalScroll(true)
+		, m_enableVerticalScroll(true)
 	{
 		m_virtualSize.x = 100000;
 		m_virtualSize.y = 100000;
@@ -160,7 +163,7 @@ namespace Widgets
 		{
 		case EventType::kMouseWheel:
 		{
-			if (m_scrollingDistance.y == 0)
+			if (m_scrollingDistance.y == 0 || !m_showVScrollBar)
 				return true;
 
 			const int INCREMENT = 20;
@@ -312,8 +315,8 @@ namespace Widgets
 			return;
 
 		//compute the min and max offset value so height is visible
-		int32_t min = -static_cast<int32_t>(height);
-		int32_t max = min + m_size.y;
+		int32_t min = -static_cast<int32_t>(height);	//scroll value so the height is at the top
+		int32_t max = min + m_size.y;					//scroll value so the hight is at the bottom
 		if (m_showHScrollBar) max -= SCROLL_CONTAINER_SIZE;
 
 		min = saturate(min, -static_cast<int32_t>(m_scrollingDistance.y), 0);
@@ -323,6 +326,190 @@ namespace Widgets
 			m_absPosOffset.y = min;
 		else if (m_absPosOffset.y >= max)
 			m_absPosOffset.y = max;
+	}
+
+	Size Container_V2::MeasureContent(const Size& availableSize)
+	{
+		//first measure pass as if there is no scroll bar displayed
+		uint32_t width = m_enableHorizontalScroll ? Size::Infinity : availableSize.m_width;
+		uint32_t height = m_enableVerticalScroll ? Size::Infinity : availableSize.m_height;
+		Size contentAvailableSize(width, height);
+		Size maxContentDesiredSize;
+		for (Widget* pChild : m_externalWidgets)
+		{
+			if (!pChild->IsEnabled())
+				continue;
+
+			Size contentDesiredSize = pChild->Measure(contentAvailableSize);
+
+			maxContentDesiredSize.m_width = max(maxContentDesiredSize.m_width, contentDesiredSize.m_width);
+			maxContentDesiredSize.m_height = max(maxContentDesiredSize.m_height, contentDesiredSize.m_height);
+		}
+
+		//check if the scroll bar must be visible
+		uint32_t innerWidth = m_showVScrollBar ? availableSize.m_width - SCROLL_CONTAINER_SIZE : availableSize.m_width;
+		if (maxContentDesiredSize.m_width > innerWidth && m_enableHorizontalScroll)
+		{
+			m_pHScrollContainer->Enable();
+			m_pHScrollBar->Enable();
+			m_showHScrollBar = true;
+		}
+		else
+		{
+			m_pHScrollContainer->Disable();
+			m_pHScrollBar->Disable();
+			m_showHScrollBar = false;
+		}
+
+		uint32_t innerHeight = m_showHScrollBar ? availableSize.m_height - SCROLL_CONTAINER_SIZE : availableSize.m_height;
+		if (maxContentDesiredSize.m_height > innerHeight && m_enableVerticalScroll)
+		{
+			m_pVScrollContainer->Enable();
+			m_pVScrollBar->Enable();
+			m_showVScrollBar = true;
+		}
+		else
+		{
+			m_pVScrollContainer->Disable();
+			m_pVScrollBar->Disable();
+			m_showVScrollBar = false;
+		}
+
+		//set the size of the scroll bar because their size policy is fixed so it needs to bet set explicitly here
+		// so it can be used during the Arrange.
+		// Maybe a more elegant way would be to set the scroll container to fill and pass the size to measure.
+		if(m_showHScrollBar)
+		{
+			m_hScrollContainerSize = availableSize.m_width;
+			if (m_showVScrollBar)
+				m_hScrollContainerSize -= SCROLL_CONTAINER_SIZE;
+
+			Core::UInt2 hScrollSize(m_hScrollContainerSize, SCROLL_CONTAINER_SIZE);
+			m_pHScrollContainer->SetSize(hScrollSize);
+			m_pHScrollContainer->Measure(Size(hScrollSize.x, hScrollSize.y));
+
+			Core::UInt2 scrollBarSize(m_hScrollContainerSize / 2, SCROLLBAR_CONTAINER_SIZE);
+			m_pHScrollBar->SetSize(scrollBarSize);
+			m_pHScrollBar->Measure(Size(scrollBarSize.x, scrollBarSize.y));
+		}
+
+		if(m_showVScrollBar)
+		{
+			m_vScrollContainerSize = availableSize.m_height;
+			if (m_showHScrollBar)
+				m_vScrollContainerSize -= SCROLL_CONTAINER_SIZE;
+
+			Core::UInt2 vScrollSize(SCROLL_CONTAINER_SIZE, m_vScrollContainerSize);
+			m_pVScrollContainer->SetSize(vScrollSize);
+			m_pVScrollContainer->Measure(Size(vScrollSize.x, vScrollSize.y));
+
+			Core::UInt2 scrollBarSize(SCROLLBAR_CONTAINER_SIZE, m_vScrollContainerSize / 2);
+			m_pVScrollBar->SetSize(scrollBarSize);
+			m_pVScrollBar->Measure(Size(scrollBarSize.x, scrollBarSize.y));
+		}
+
+		//now if a scroll bar appears, measure again but this time taking into account the space used by the scroll bars
+		bool measureAgain = false;
+		if (!m_enableHorizontalScroll && m_showVScrollBar)
+		{
+			contentAvailableSize.m_width -= SCROLL_CONTAINER_SIZE;
+			measureAgain = true;
+		}
+		if (!m_enableVerticalScroll && m_showHScrollBar)
+		{
+			contentAvailableSize.m_height -= SCROLL_CONTAINER_SIZE;
+			measureAgain = true;
+		}
+
+		if (measureAgain)
+		{
+			for (Widget* pChild : m_externalWidgets)
+			{
+				if (!pChild->IsEnabled())
+					continue;
+
+				pChild->Measure(contentAvailableSize);
+			}
+		}
+		return maxContentDesiredSize;
+	}
+
+	void Container_V2::ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition)
+	{
+		Core::UInt2 innerSize = parentSize;
+		if (m_showHScrollBar) innerSize.y -= SCROLL_CONTAINER_SIZE;
+		if (m_showVScrollBar) innerSize.x -= SCROLL_CONTAINER_SIZE;
+
+		Core::UInt2 childrenMax = Core::UInt2(0, 0);
+
+		for (Widget* pChild : m_externalWidgets)
+		{
+			Core::UInt2 desiredSize = pChild->GetDesiredSize();
+
+			Core::UInt2 childSize;
+			childSize.x = max(innerSize.x, desiredSize.x);
+			childSize.y = max(innerSize.y, desiredSize.y);
+
+			Core::Int3 childPosition = parentPosition;
+			childPosition.x += m_absPosOffset.x;
+			childPosition.y += m_absPosOffset.y;
+			pChild->Arrange(childSize, childPosition);
+
+			childrenMax.x = max(childrenMax.x, pChild->GetWidth());
+			childrenMax.y = max(childrenMax.y, pChild->GetHeight());
+		}
+
+		m_scrollingDistance.x = childrenMax.x > static_cast<uint32_t>(m_hScrollContainerSize) ? childrenMax.x - m_hScrollContainerSize : 0;
+		m_absPosOffset.x = saturate(m_absPosOffset.x, -static_cast<int32_t>(m_scrollingDistance.x), 0);
+
+		m_scrollingDistance.y = childrenMax.y > static_cast<uint32_t>(m_vScrollContainerSize) ? childrenMax.y - m_vScrollContainerSize : 0;
+		m_absPosOffset.y = saturate(m_absPosOffset.y, -static_cast<int32_t>(m_scrollingDistance.y), 0);
+
+		//now place the scroll bar
+		if (m_showHScrollBar)
+		{
+			Core::Int3 scrollAbsPos = parentPosition;
+			scrollAbsPos.y += (parentSize.y - SCROLL_CONTAINER_SIZE);
+
+			m_pHScrollContainer->Arrange(parentSize, scrollAbsPos);
+
+			Core::Int3 scrollBarAbsPos = parentPosition;
+			float ratio = -m_absPosOffset.x / static_cast<float>(m_scrollingDistance.x);
+			int32_t scrollBarXPos = static_cast<int32_t>((m_hScrollContainerSize / 2) * ratio);
+			scrollBarAbsPos.x += scrollBarXPos;
+			scrollBarAbsPos.y += (m_size.y - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
+			scrollBarAbsPos.z -= 2;
+
+			m_pHScrollBar->Arrange(parentSize, scrollBarAbsPos);
+		}
+
+		if (m_showVScrollBar)
+		{
+			Core::UInt2 scrollSize(SCROLL_CONTAINER_SIZE, m_vScrollContainerSize);
+			Core::Int3 scrollAbsPos = parentPosition;
+			scrollAbsPos.x += (parentSize.x - SCROLL_CONTAINER_SIZE);
+
+			m_pVScrollContainer->Arrange(parentSize, scrollAbsPos);
+
+			Core::Int3 scrollBarAbsPos = parentPosition;
+			float ratio = -m_absPosOffset.y / static_cast<float>(m_scrollingDistance.y);
+			int32_t scrollBarYPos = static_cast<int32_t>((m_vScrollContainerSize / 2) * ratio);
+			scrollBarAbsPos.x += (m_size.x - SCROLL_CONTAINER_SIZE + ((SCROLL_CONTAINER_SIZE - SCROLLBAR_CONTAINER_SIZE) / 2));
+			scrollBarAbsPos.y += scrollBarYPos;
+			scrollBarAbsPos.z -= 2;
+
+			m_pVScrollBar->Arrange(parentSize, scrollBarAbsPos);
+		}
+	}
+
+	void Container_V2::HorizontalScroll(bool enable)
+	{
+		m_enableHorizontalScroll = enable;
+	}
+
+	void Container_V2::VerticalScroll(bool enable)
+	{
+		m_enableVerticalScroll = enable;
 	}
 
 	void Container_V2::UpdateVScrollBarPositionFromOffset()

@@ -6,9 +6,7 @@
 
 #include "Core/Collections/Array.h"
 
-#include "Widgets/Container.h"
-
-#include <vector>
+#include "Widgets/Widgets/Container_V2.h"
 
 namespace Widgets
 {
@@ -20,9 +18,11 @@ namespace Editors
 {
 	class PropertyGridItem;
 
-	class PropertyGridWidget : public Widgets::Container
+	class PropertyGridWidget : public Widgets::Container_V2
 	{
 	public:
+		using Parent = Widgets::Container_V2;
+
 		PropertyGridWidget();
 		~PropertyGridWidget();
 

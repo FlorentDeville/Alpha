@@ -14,13 +14,15 @@
 namespace Editors
 {
 	PropertyGridWidget::PropertyGridWidget()
-		: Widgets::Container()
+		: Parent()
 		, m_nameColumnWidth(200)
 		, m_rowHeight(20)
 	{
+		SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
+
 		m_pInternalLayout = new Widgets::Layout();
 		m_pInternalLayout->SetDirection(Widgets::Layout::Direction::Vertical);
-		m_pInternalLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);
+		m_pInternalLayout->SetSizePolicy(Widgets::FILL, Widgets::CONTENT);
 		AddWidget(m_pInternalLayout);
 
 		m_pClassName = new Widgets::Label();
@@ -61,7 +63,7 @@ namespace Editors
 				const int OFFSET_DEPTH = 10;
 				uint32_t containerWidth = OFFSET_DEPTH * depth;
 				Widgets::Widget* pSpacer = new Widgets::Widget(containerWidth, 0, 0, 0);
-				pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
+				pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 				pPropertyLayout->AddWidget(pSpacer);
 
 				nameColumnWidth -= containerWidth;
@@ -75,14 +77,14 @@ namespace Editors
 		else
 		{
 			Widgets::Widget* pSpacer = new Widgets::Widget(m_nameColumnWidth, 0, 0, 0);
-			pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
+			pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 			pPropertyLayout->AddWidget(pSpacer);
 		}
 
 		if (pNewProperty->GetEditingWidget())
 		{
 			Widgets::Widget* pSpacer = new Widgets::Widget(10, 0, 0, 0);
-			pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
+			pSpacer->SetSizePolicy(Widgets::FIXED, Widgets::CONTENT);
 
 			pPropertyLayout->AddWidget(pSpacer);
 			pPropertyLayout->AddWidget(pNewProperty->GetEditingWidget());

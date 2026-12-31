@@ -102,8 +102,8 @@ namespace Editors
 		//create the split between viewport and right panel
 		m_pSplit = new Widgets::SplitVertical();
 		m_pSplit->SetSizePolicy(Widgets::FILL, Widgets::FILL);
-		m_pSplit->SetRightPanelWidth(400);
 		m_pSplit->SetResizePolicy(Widgets::SplitVertical::KeepRightSize);
+		m_pSplit->SetRightPanelWidth(400);
 		m_pInternalLayout->AddWidget(m_pSplit);
 
 		m_pViewport = new LevelEditorViewportWidget(width, height);
