@@ -36,6 +36,7 @@ namespace Widgets
 		pIcon->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::MIDDLE);
 
 		m_pLabel = new Label();
+		m_pLabel->SetSize(Core::UInt2(0, 20));
 		m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
 		pLayout->AddWidget(m_pLabel);
 

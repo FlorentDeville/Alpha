@@ -13,7 +13,7 @@
 namespace Widgets
 {
 	Label::Label()
-		: Widget(0, 20, 0, 0)
+		: Widget()
 		, m_fontScale(1)
 		, m_text()
 	{
@@ -35,7 +35,7 @@ namespace Widgets
 	}
 
 	Label::Label(int32_t locX, int32_t locY, float scale, const std::string& text)
-		: Widget(0, 0, locX, locY)
+		: Widget()
 		, m_fontScale(scale)
 		, m_text(text)
 	{
@@ -46,7 +46,8 @@ namespace Widgets
 		
 		Core::UInt2 coreSize(size.x, size.y);
 		SetSize(coreSize);
-
+		GetMargin().m_left = locX;
+		GetMargin().m_bottom = locY;
 		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
