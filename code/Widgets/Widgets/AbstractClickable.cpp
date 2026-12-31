@@ -5,7 +5,6 @@
 #include "Widgets/Widgets/AbstractClickable.h"
 
 #include "Widgets/Events/GlobalEvent.h"
-//#include "Widgets/Events/MouseEvent.h"
 
 namespace Widgets
 {
@@ -14,10 +13,13 @@ namespace Widgets
 		, m_mouseDownEvent(false)
 	{}
 
-	AbstractClickable::AbstractClickable(uint32_t w, uint32_t h, int32_t x, int32_t y)
-		: Widget(w, h, x, y)
+	AbstractClickable::AbstractClickable(uint32_t width, uint32_t height, int32_t marginLeft, int32_t marginTop)
+		: Widget()
 		, m_mouseDownEvent(false)
-	{}
+	{
+		SetSize(width, height);
+		SetMargin(marginLeft, 0, marginTop, 0);
+	}
 
 	AbstractClickable::~AbstractClickable()
 	{}
