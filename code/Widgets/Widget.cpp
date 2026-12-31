@@ -405,6 +405,19 @@ namespace Widgets
 		m_pParent = pParent;
 	}
 
+	void Widget::SetMargin(int32_t left, int32_t right, int32_t top, int32_t bottom)
+	{
+		m_margin.m_left = left;
+		m_margin.m_right = right;
+		m_margin.m_top = top;
+		m_margin.m_bottom = bottom;
+	}
+
+	void Widget::SetSize(uint32_t width, uint32_t height)
+	{
+		SetSize(Core::UInt2(width, height));
+	}
+
 	void Widget::SetSize(const Core::UInt2& size)
 	{
 		m_layout.m_defaultSize = size;

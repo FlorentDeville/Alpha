@@ -20,7 +20,7 @@ namespace Widgets
 		};
 
 		Layout();
-		Layout(uint32_t w, uint32_t h, int32_t x, int32_t y);
+		Layout(uint32_t width, uint32_t height, int32_t marginLeft, int32_t marginTop);
 		Layout(Direction dir, SizePolicy widthStyle, SizePolicy heightStyle);
 
 		virtual ~Layout();
