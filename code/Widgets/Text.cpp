@@ -12,7 +12,7 @@
 namespace Widgets
 {
 	Text::Text(float scale, const std::string& text)
-		: Widget(0, 0, 0, 0)
+		: Widget()
 		, m_fontScale(scale)
 		, m_text(text)
 	{}
