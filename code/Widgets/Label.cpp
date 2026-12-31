@@ -17,6 +17,7 @@ namespace Widgets
 		, m_fontScale(1)
 		, m_text()
 	{
+		SetSize(Core::UInt2(0, 20));
 		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
@@ -47,7 +48,7 @@ namespace Widgets
 		Core::UInt2 coreSize(size.x, size.y);
 		SetSize(coreSize);
 		GetMargin().m_left = locX;
-		GetMargin().m_bottom = locY;
+		GetMargin().m_top = locY;
 		SetSizePolicy(FILL, FIXED);
 		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
 	}
