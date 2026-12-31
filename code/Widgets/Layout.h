@@ -28,10 +28,6 @@ namespace Widgets
 		Size MeasureContent(const Size& availableSize) override;
 		void ArrangeContent(const Core::UInt2& availableSize, const Core::Int3& absPos) override;
 
-		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
-
-		void ReComputeSize_PostChildren() override;
-
 		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 
 		bool Handle(const GlobalEvent& ev) override;

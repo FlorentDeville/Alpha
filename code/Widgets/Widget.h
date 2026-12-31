@@ -94,8 +94,6 @@ namespace Widgets
 		// scissor : rectangle from which the widgets must be cropped.
 		virtual void Draw(const Core::Float2& windowSize, const Core::Rect& scissor);
 
-		virtual void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize);
-
 		virtual bool Handle(const GlobalEvent& event); //Handle events and propagate to children
 
 		virtual void AddWidget(Widget* pWidget);
@@ -165,11 +163,6 @@ namespace Widgets
 		virtual Size MeasureContent(const Size& availableSize);
 
 		virtual void ArrangeContent(const Core::UInt2& parentSize, const Core::Int3& parentPosition);
-
-		virtual void ReComputeSize(const Core::UInt2& parentSize);
-		virtual void ReComputeSize_PostChildren(); //recompute the size after the resize children for the FIT style.
-		virtual void ReComputePosition(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize);
-		virtual void ResizeChildren();
 
 		void PostEvent(const PostedEventCallback& event);
 

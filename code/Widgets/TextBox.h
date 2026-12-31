@@ -29,7 +29,6 @@ namespace Widgets
 
 		void Update(uint64_t dt) override;
 		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
-		void ResizeChildren() override;
 
 		bool Handle(const GlobalEvent& ev) override;
 

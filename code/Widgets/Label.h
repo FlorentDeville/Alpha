@@ -22,9 +22,6 @@ namespace Widgets
 
 		Size MeasureContent(const Size& availableSize) override;
 
-		void ReComputeSize(const Core::UInt2& parentSize) override;
-		void ReComputeSize_PostChildren() override;
-
 		void SetFontScale(float scale);
 		void SetText(const std::string& text);
 

@@ -19,7 +19,6 @@ namespace Widgets
 		~SliderFloat();
 
 		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
-		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 
 		void Enable(bool recursive = true) override;
 

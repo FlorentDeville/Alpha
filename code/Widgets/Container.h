@@ -22,8 +22,6 @@ namespace Widgets
 
 		bool Handle(const GlobalEvent& ev) override;
 
-		void ResizeChildren() override;
-
 		ContainerStyle& GetDefaultStyle();
 		ContainerStyle& GetHoverStyle();
 

@@ -107,41 +107,6 @@ namespace Widgets
 		return desiredSize;
 	}
 
-	void Label::ReComputeSize(const Core::UInt2& parentSize)
-	{
-		bool anyNotFit = (m_layout.m_widthPolicy != CONTENT) && (m_layout.m_heightPolicy != CONTENT);
-		bool anyFit = (m_layout.m_widthPolicy == CONTENT) || (m_layout.m_heightPolicy == CONTENT);
-
-		if (anyNotFit)
-		{
-			Widget::ReComputeSize(parentSize);
-		}
-
-		if (anyFit)
-		{
-			Rendering::FontId fid = WidgetMgr::Get().GetUIFontId();
-			const Rendering::Font* pFont = Rendering::FontMgr::Get().GetFont(fid);
-
-			DirectX::XMUINT2 textSize;
-			pFont->ComputeRect(m_text, textSize);
-
-			if (m_layout.m_widthPolicy == CONTENT)
-			{
-				m_size.x = textSize.x;
-			}
-
-			if (m_layout.m_heightPolicy == CONTENT)
-			{
-				m_size.y = textSize.y;
-			}
-		}
-	}
-
-	void Label::ReComputeSize_PostChildren()
-	{
-		//don't do anything
-	}
-
 	void Label::SetFontScale(float scale)
 	{
 		m_fontScale = scale;

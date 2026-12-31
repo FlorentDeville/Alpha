@@ -118,13 +118,6 @@ namespace Widgets
 		
 	}
 
-	void SliderFloat::Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		m_pSlider->GetMargin().m_left = CalculateSliderLocalX();
-		m_pTextbox->SetSize(m_size);
-		Widget::Resize(parentAbsPos, parentSize);
-	}
-
 	void SliderFloat::Enable(bool recursive)
 	{
 		m_enabled = true;

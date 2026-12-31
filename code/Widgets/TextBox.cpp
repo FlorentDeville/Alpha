@@ -123,11 +123,6 @@ namespace Widgets
 		Widgets::Widget::Draw(windowSize, scissor);	
 	}
 
-	void TextBox::ResizeChildren()
-	{
-		m_pCursorIcon->Resize(m_absPos, m_size);
-	}
-
 	bool TextBox::Handle(const GlobalEvent& ev)
 	{
 		if (m_currentState == READONLY)

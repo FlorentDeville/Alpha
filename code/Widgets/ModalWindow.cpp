@@ -45,12 +45,6 @@ namespace Widgets
 	ModalWindow::~ModalWindow()
 	{}
 
-	void ModalWindow::ReComputePosition(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize)
-	{
-		Widgets::Container::ReComputePosition(parentAbsPos, parentSize);
-		m_absPos.z = 10;
-	}
-
 	bool ModalWindow::Handle(const GlobalEvent& ev)
 	{
 		if (ev.m_id == EventType::kVKeyDown)

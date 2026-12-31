@@ -27,9 +27,6 @@ namespace Widgets
 
 		void Draw(const Core::Float2& windowSize, const Core::Rect& scissor) override;
 		bool Handle(const GlobalEvent& ev) override;
-		void Resize(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
-		void ResizeChildren() override;
-		void ReComputePosition(const Core::Int3& parentAbsPos, const Core::UInt2& parentSize) override;
 
 		//Vertical scroll so the relative position inside the container is visible.
 		void ScrollToHeight(uint32_t height);

@@ -126,26 +126,6 @@ namespace Widgets
 		return false;
 	}
 
-	void Container::ResizeChildren()
-	{
-		if (!m_defaultStyle.m_showBorder)
-		{
-			Widgets::Widget::ResizeChildren();
-			return;
-		}
-
-		Core::Int3 absPos = m_absPos;
-		absPos.x += m_defaultStyle.m_borderSize;
-		absPos.y += m_defaultStyle.m_borderSize;
-
-		Core::UInt2 size = m_size;
-		size.x -= 2 * m_defaultStyle.m_borderSize;
-		size.y -= 2 * m_defaultStyle.m_borderSize;
-
-		for (Widget* pChild : m_children)
-			pChild->Resize(absPos, size);
-	}
-
 	ContainerStyle& Container::GetDefaultStyle()
 	{
 		return m_defaultStyle;

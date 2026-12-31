@@ -90,20 +90,6 @@ namespace Widgets
 	CheckBox::~CheckBox()
 	{ }
 
-	void CheckBox::ReComputeSize(const Core::UInt2& parentSize)
-	{
-		if (m_showLabel)
-		{
-			m_size.x = m_pLabel->GetMargin().m_left + m_pLabel->GetSize().x + 1; //+1 is a margin to make sure the text is inside
-			m_size.y = m_layout.m_defaultSize.y;
-		}
-		else
-		{
-			m_size.x = m_pContainer->GetMargin().m_left + m_pContainer->GetSize().x + 2; //+2 is a margin so the entire container is inside.
-			m_size.y = m_layout.m_defaultSize.y;
-		}
-	}
-
 	void CheckBox::Enable(bool recursive)
 	{
 		Parent::Enable(recursive);

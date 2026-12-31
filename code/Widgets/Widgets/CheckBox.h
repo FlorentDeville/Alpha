@@ -23,7 +23,6 @@ namespace Widgets
 		CheckBox(bool value);
 		~CheckBox();
 
-		void ReComputeSize(const Core::UInt2& parentSize) override;
 		void Enable(bool recursive = true) override;
 
 		void SetValue(bool value);
