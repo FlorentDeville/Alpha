@@ -33,7 +33,7 @@ namespace Editors
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
 		pLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-		pLabel->SetPositionStyle(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
+		pLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 		Widgets::Button* pButton = new Widgets::Button(30, 20, 0, 0);
 		pButton->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);

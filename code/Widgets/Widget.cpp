@@ -440,7 +440,7 @@ namespace Widgets
 		SetSizePolicy(policy, policy);
 	}
 
-	void Widget::SetPositionStyle(HAlignment hAlign, VAlignment vAlign)
+	void Widget::SetAlignment(HAlignment hAlign, VAlignment vAlign)
 	{
 		m_layout.m_hPositionStyle = hAlign;
 		m_layout.m_vPositionStyle = vAlign;

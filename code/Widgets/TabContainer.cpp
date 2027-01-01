@@ -77,7 +77,7 @@ namespace Widgets
 		//cheat padding
 		Label* pTitleLabel = new Label(" " + header + " ");
 		pTitleLabel->SetSizePolicy(CONTENT, FIXED);
-		pTitleLabel->SetPositionStyle(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
+		pTitleLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 		pTitleContainer->SetSizePolicy(CONTENT, FIXED);
 		pTitleContainer->AddWidget(pTitleLabel);
 		pTitleContainer->OnMouseDown([this, pTitleContainer](const MouseEvent& ev) { OnMouseDown_TitleContainer(ev, pTitleContainer); });

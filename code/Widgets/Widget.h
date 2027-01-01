@@ -105,7 +105,7 @@ namespace Widgets
 		void SetBackgroundColor(const Color& color);
 		void SetSizePolicy(SizePolicy width, SizePolicy height);
 		void SetSizePolicy(SizePolicy policy);	// Apply the same policy for width and height
-		void SetPositionStyle(HAlignment hAlign, VAlignment vAlign);
+		void SetAlignment(HAlignment hAlign, VAlignment vAlign);
 
 		void SetName(const std::string& name);
 

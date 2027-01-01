@@ -47,7 +47,7 @@ namespace Editors
 
 		Widgets::Label* pLabel = new Widgets::Label("...");
 		pLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-		pLabel->SetPositionStyle(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
+		pLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 		Widgets::TextBox* pTextbox = new Widgets::TextBox();
 		pTextbox->SetReadOnly(true);
