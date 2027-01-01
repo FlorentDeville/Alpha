@@ -26,14 +26,12 @@ namespace Widgets
 
 		const int BOX_SIZE = 12;
 		m_pContainer = new Container(BOX_SIZE, BOX_SIZE);
-		m_pContainer->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
 		m_pContainer->GetMargin().m_top = 4;
 		AddWidget(m_pContainer);
 
 		m_pLabel = new Label(text);
 		m_pLabel->SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		m_pLabel->GetMargin().m_left = 15;
-		m_pLabel->SetPositionStyle(Widget::HPOSITION_STYLE::NONE, Widget::VPOSITION_STYLE::NONE);
 		AddWidget(m_pLabel);
 
 		const int BORDER_COLOR = 120;

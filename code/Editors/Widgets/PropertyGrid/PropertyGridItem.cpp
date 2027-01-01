@@ -122,7 +122,7 @@ namespace Editors
 
 		m_pDeleteButton = new Widgets::Button(12, 12, 0, 0);
 		m_pDeleteButton->AddWidget(pDeleteIcon);
-		m_pDeleteButton->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::NONE, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		m_pDeleteButton->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::LEFT, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
 		
 		pNameLayout->AddWidget(m_pDeleteButton);
 

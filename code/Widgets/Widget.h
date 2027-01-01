@@ -65,8 +65,7 @@ namespace Widgets
 		{
 			LEFT,
 			CENTER,
-			RIGHT,
-			NONE		//Use the provided position
+			RIGHT
 		};
 
 		enum class VPOSITION_STYLE

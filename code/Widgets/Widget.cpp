@@ -39,7 +39,7 @@ namespace Widgets
 		m_layout.m_widthPolicy = FIXED;
 		m_layout.m_heightPolicy = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
-		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
+		m_layout.m_hPositionStyle = HPOSITION_STYLE::LEFT;
 		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
 	}
 
@@ -167,12 +167,8 @@ namespace Widgets
 		//calculate the final size depending on the position style
 		switch (m_layout.m_hPositionStyle)
 		{
-		case HPOSITION_STYLE::NONE:
-			m_absPos.x = parentAbsPos.x + m_margin.m_left;
-			break;
-
 		case HPOSITION_STYLE::LEFT:
-			m_absPos.x = parentAbsPos.x;
+			m_absPos.x = parentAbsPos.x + m_margin.m_left;
 			break;
 
 		case HPOSITION_STYLE::CENTER:
