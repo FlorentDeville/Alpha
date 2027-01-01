@@ -40,7 +40,7 @@ namespace Widgets
 		m_layout.m_heightPolicy = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
 		m_layout.m_hPositionStyle = HPOSITION_STYLE::LEFT;
-		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
+		m_layout.m_vPositionStyle = VPOSITION_STYLE::TOP;
 	}
 
 	Widget::~Widget()
@@ -182,12 +182,8 @@ namespace Widgets
 
 		switch (m_layout.m_vPositionStyle)
 		{
-		case VPOSITION_STYLE::NONE:
-			m_absPos.y = parentAbsPos.y + m_margin.m_top;
-			break;
-
 		case VPOSITION_STYLE::TOP:
-			m_absPos.y = parentAbsPos.y;
+			m_absPos.y = parentAbsPos.y + m_margin.m_top;
 			break;
 
 		case VPOSITION_STYLE::MIDDLE:

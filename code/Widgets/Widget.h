@@ -73,7 +73,6 @@ namespace Widgets
 			TOP,
 			MIDDLE,
 			BOTTOM,
-			NONE		//Use the provided position
 		};
 
 		enum class FOCUS_POLICY
