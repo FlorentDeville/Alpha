@@ -32,6 +32,7 @@
     <ClInclude Include="Models\SelectionModel.h" />
     <ClInclude Include="Models\SelectionRow.h" />
     <ClInclude Include="Shortcuts\Shortcut.h" />
+    <ClInclude Include="Tools\Alignment.h" />
     <ClInclude Include="Tools\Size.h" />
     <ClInclude Include="Tools\Margin.h" />
     <ClInclude Include="Tools\SizeStyle.h" />

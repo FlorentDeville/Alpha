@@ -21,7 +21,7 @@ namespace Editors
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
 		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
-		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		SetPositionStyle(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
@@ -47,7 +47,7 @@ namespace Editors
 		Widgets::Button* pOkButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 		Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, "Ok");
 		pOkLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-		pOkLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
+		pOkLabel->SetPositionStyle(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
 		pOkButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pOkButton->OnClick([this]() { OnOk(); });
@@ -57,7 +57,7 @@ namespace Editors
 		Widgets::Button* pCancelButton = new Widgets::Button(250, OK_CANCEL_HEIGHT, 0, 0);
 		Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "Cancel");
 		pCancelLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-		pCancelLabel->SetPositionStyle(Widget::HPOSITION_STYLE::CENTER, Widget::VPOSITION_STYLE::MIDDLE);
+		pCancelLabel->SetPositionStyle(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
 		pCancelButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pCancelButton->OnClick([this]() { OnCancel(); });

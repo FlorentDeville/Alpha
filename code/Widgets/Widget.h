@@ -14,9 +14,10 @@
 #include "Core/Math/Vectors.h"
 
 #include "Widgets/Events/PostedEventCallback.h"
+#include "Widgets/Tools/Alignment.h"
 #include "Widgets/Tools/Color.h"
-#include "Widgets/Tools/Size.h"
 #include "Widgets/Tools/Margin.h"
+#include "Widgets/Tools/Size.h"
 #include "Widgets/Tools/SizeStyle.h"
 
 struct Message;
@@ -61,20 +62,6 @@ namespace Widgets
 		static const float NEAR_CAMERA_PLANE;
 		static const float FAR_CAMERA_PLANE;
 
-		enum class HPOSITION_STYLE
-		{
-			LEFT,
-			CENTER,
-			RIGHT
-		};
-
-		enum class VPOSITION_STYLE
-		{
-			TOP,
-			MIDDLE,
-			BOTTOM,
-		};
-
 		enum class FOCUS_POLICY
 		{
 			DEFAULT,
@@ -118,7 +105,7 @@ namespace Widgets
 		void SetBackgroundColor(const Color& color);
 		void SetSizePolicy(SizePolicy width, SizePolicy height);
 		void SetSizePolicy(SizePolicy policy);	// Apply the same policy for width and height
-		void SetPositionStyle(HPOSITION_STYLE hStyle, VPOSITION_STYLE vStyle);
+		void SetPositionStyle(HAlignment hAlign, VAlignment vAlign);
 
 		void SetName(const std::string& name);
 
@@ -183,8 +170,8 @@ namespace Widgets
 		public:
 			SizePolicy m_widthPolicy;
 			SizePolicy m_heightPolicy;
-			HPOSITION_STYLE m_hPositionStyle;
-			VPOSITION_STYLE m_vPositionStyle;
+			HAlignment m_hPositionStyle;
+			VAlignment m_vPositionStyle;
 			Core::UInt2 m_defaultSize; // size provided by the client and used when style is default
 		};
 

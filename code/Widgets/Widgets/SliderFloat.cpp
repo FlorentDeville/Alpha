@@ -46,7 +46,7 @@ namespace Widgets
 
 		//first make the slider
 		m_pSlider = new Container(10, 18);
-		m_pSlider->SetPositionStyle(Widget::HPOSITION_STYLE::LEFT, Widget::VPOSITION_STYLE::MIDDLE);
+		m_pSlider->SetPositionStyle(HAlignment::LEFT, VAlignment::MIDDLE);
 		m_pSlider->GetDefaultStyle().SetBackgroundColor(m_defaultStyle.m_sliderColor);
 		m_pSlider->GetHoverStyle().SetBackgroundColor(m_hoverSliderStyle.m_sliderColor);
 		m_pSlider->GetMargin().m_left = CalculateSliderLocalX();

@@ -39,8 +39,8 @@ namespace Widgets
 		m_layout.m_widthPolicy = FIXED;
 		m_layout.m_heightPolicy = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
-		m_layout.m_hPositionStyle = HPOSITION_STYLE::LEFT;
-		m_layout.m_vPositionStyle = VPOSITION_STYLE::TOP;
+		m_layout.m_hPositionStyle = HAlignment::LEFT;
+		m_layout.m_vPositionStyle = VAlignment::TOP;
 	}
 
 	Widget::~Widget()
@@ -167,30 +167,30 @@ namespace Widgets
 		//calculate the final size depending on the position style
 		switch (m_layout.m_hPositionStyle)
 		{
-		case HPOSITION_STYLE::LEFT:
+		case HAlignment::LEFT:
 			m_absPos.x = parentAbsPos.x + m_margin.m_left;
 			break;
 
-		case HPOSITION_STYLE::CENTER:
+		case HAlignment::CENTER:
 			m_absPos.x = parentAbsPos.x + (availableSize.x / 2) - (m_size.x / 2);
 			break;
 
-		case HPOSITION_STYLE::RIGHT:
+		case HAlignment::RIGHT:
 			m_absPos.x = parentAbsPos.x + availableSize.x - m_size.x;
 			break;
 		}
 
 		switch (m_layout.m_vPositionStyle)
 		{
-		case VPOSITION_STYLE::TOP:
+		case VAlignment::TOP:
 			m_absPos.y = parentAbsPos.y + m_margin.m_top;
 			break;
 
-		case VPOSITION_STYLE::MIDDLE:
+		case VAlignment::MIDDLE:
 			m_absPos.y = parentAbsPos.y + (availableSize.y / 2) - (m_size.y / 2);
 			break;
 
-		case VPOSITION_STYLE::BOTTOM:
+		case VAlignment::BOTTOM:
 			m_absPos.y = parentAbsPos.y + availableSize.y - m_size.y;
 			break;
 		}
@@ -440,10 +440,10 @@ namespace Widgets
 		SetSizePolicy(policy, policy);
 	}
 
-	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)
+	void Widget::SetPositionStyle(HAlignment hAlign, VAlignment vAlign)
 	{
-		m_layout.m_hPositionStyle = hStyle;
-		m_layout.m_vPositionStyle = vStyle;
+		m_layout.m_hPositionStyle = hAlign;
+		m_layout.m_vPositionStyle = vAlign;
 	}
 
 	void Widget::SetName(const std::string& name)

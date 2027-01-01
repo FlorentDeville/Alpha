@@ -33,7 +33,7 @@ namespace Widgets
 		Rendering::TextureId expandedIcon = widgetMgr.GetIconTextureId(Widgets::IconId::kIconDown);
 		Widgets::Icon* pIcon = new Widgets::Icon(expandedIcon);
 		pIcon->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
-		pIcon->SetPositionStyle(Widget::HPOSITION_STYLE::LEFT, Widget::VPOSITION_STYLE::MIDDLE);
+		pIcon->SetPositionStyle(HAlignment::LEFT, VAlignment::MIDDLE);
 
 		m_pLabel = new Label();
 		m_pLabel->SetSize(Core::UInt2(0, 20));
