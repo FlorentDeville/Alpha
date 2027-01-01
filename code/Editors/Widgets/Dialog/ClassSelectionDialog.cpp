@@ -177,7 +177,7 @@ namespace Editors
 
 		SetSize(Core::UInt2(WIDTH, HEIGHT));
 		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
-		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 	}
 
 	ClassSelectionDialog::~ClassSelectionDialog()

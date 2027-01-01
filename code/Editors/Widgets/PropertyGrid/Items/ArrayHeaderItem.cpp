@@ -56,7 +56,7 @@ namespace Editors
 		{
 			Widgets::Label* pLabel = new Widgets::Label("+");
 			pLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-			pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+			pLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 			Widgets::Button* pAddElementButton = new Widgets::Button(10, 20, 0, 0);
 			pAddElementButton->AddWidget(pLabel);

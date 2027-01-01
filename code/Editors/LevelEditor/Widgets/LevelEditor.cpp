@@ -363,7 +363,7 @@ namespace Editors
 		Widgets::ModalWindow* pWindow = new Widgets::ModalWindow("Entity Name");
 		pWindow->SetSize(Core::UInt2(500, 70));
 		pWindow->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
-		pWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		pWindow->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 		//vlayout
 		Widgets::Layout* pVLayout = new Widgets::Layout();
@@ -393,7 +393,7 @@ namespace Editors
 		Widgets::Button* pOkButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pOkLabel = new Widgets::Label(0, 0, 1, "OK");
 		pOkLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-		pOkLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		pOkLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 		pOkButton->AddWidget(pOkLabel);
 		pOkButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pOkButton->OnClick([this, pNameTextBox, callback]() -> bool
@@ -408,7 +408,7 @@ namespace Editors
 		Widgets::Button* pCancelButton = new Widgets::Button(250, 25, 0, 0);
 		Widgets::Label* pCancelLabel = new Widgets::Label(0, 0, 1, "CANCEL");
 		pCancelLabel->SetSizePolicy(Widgets::CONTENT, Widgets::CONTENT);
-		pCancelLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		pCancelLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 		pCancelButton->AddWidget(pCancelLabel);
 		pCancelButton->SetSizePolicy(Widgets::FIXED, Widgets::FILL);
 		pCancelButton->OnClick([]() -> bool { Widgets::WidgetMgr::Get().CloseModalWindow(); return true; });
@@ -829,7 +829,7 @@ namespace Editors
 
 		pNewWindow->SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
 		pNewWindow->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
-		pNewWindow->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		pNewWindow->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 		Widgets::Layout* pVLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::CONTENT);
 		pVLayout->SetSizePolicy(Widgets::FILL, Widgets::FILL);

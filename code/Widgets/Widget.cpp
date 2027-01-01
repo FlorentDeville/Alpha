@@ -39,8 +39,8 @@ namespace Widgets
 		m_layout.m_widthPolicy = FIXED;
 		m_layout.m_heightPolicy = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
-		m_layout.m_hPositionStyle = HPOSITION_STYLE::NONE;
-		m_layout.m_vPositionStyle = VPOSITION_STYLE::NONE;
+		m_layout.m_hAlignment = HAlignment::LEFT;
+		m_layout.m_vAlignment = VAlignment::TOP;
 	}
 
 	Widget::~Widget()
@@ -165,40 +165,32 @@ namespace Widgets
 		if (availableSize.y < m_size.y) m_size.y = availableSize.y;
 
 		//calculate the final size depending on the position style
-		switch (m_layout.m_hPositionStyle)
+		switch (m_layout.m_hAlignment)
 		{
-		case HPOSITION_STYLE::NONE:
+		case HAlignment::LEFT:
 			m_absPos.x = parentAbsPos.x + m_margin.m_left;
 			break;
 
-		case HPOSITION_STYLE::LEFT:
-			m_absPos.x = parentAbsPos.x;
-			break;
-
-		case HPOSITION_STYLE::CENTER:
+		case HAlignment::CENTER:
 			m_absPos.x = parentAbsPos.x + (availableSize.x / 2) - (m_size.x / 2);
 			break;
 
-		case HPOSITION_STYLE::RIGHT:
+		case HAlignment::RIGHT:
 			m_absPos.x = parentAbsPos.x + availableSize.x - m_size.x;
 			break;
 		}
 
-		switch (m_layout.m_vPositionStyle)
+		switch (m_layout.m_vAlignment)
 		{
-		case VPOSITION_STYLE::NONE:
+		case VAlignment::TOP:
 			m_absPos.y = parentAbsPos.y + m_margin.m_top;
 			break;
 
-		case VPOSITION_STYLE::TOP:
-			m_absPos.y = parentAbsPos.y;
-			break;
-
-		case VPOSITION_STYLE::MIDDLE:
+		case VAlignment::MIDDLE:
 			m_absPos.y = parentAbsPos.y + (availableSize.y / 2) - (m_size.y / 2);
 			break;
 
-		case VPOSITION_STYLE::BOTTOM:
+		case VAlignment::BOTTOM:
 			m_absPos.y = parentAbsPos.y + availableSize.y - m_size.y;
 			break;
 		}
@@ -448,10 +440,10 @@ namespace Widgets
 		SetSizePolicy(policy, policy);
 	}
 
-	void Widget::SetPositionStyle(Widget::HPOSITION_STYLE hStyle, Widget::VPOSITION_STYLE vStyle)
+	void Widget::SetAlignment(HAlignment hAlign, VAlignment vAlign)
 	{
-		m_layout.m_hPositionStyle = hStyle;
-		m_layout.m_vPositionStyle = vStyle;
+		m_layout.m_hAlignment = hAlign;
+		m_layout.m_vAlignment = vAlign;
 	}
 
 	void Widget::SetName(const std::string& name)

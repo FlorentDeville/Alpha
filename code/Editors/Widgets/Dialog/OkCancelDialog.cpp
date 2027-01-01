@@ -29,7 +29,7 @@ namespace Editors
 
 		SetSize(Core::UInt2(WINDOW_WIDTH, WINDOW_HEIGHT));
 		SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
-		SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 
 		//create layout
 		Widgets::Layout* pLayout = new Widgets::Layout(Widgets::Layout::Vertical, Widgets::FILL, Widgets::FILL);
@@ -42,7 +42,7 @@ namespace Editors
 		//create label
 		Widgets::Label* pLabel = new Widgets::Label(text);
 		pLabel->SetSizePolicy(Widgets::FIXED, Widgets::FIXED);
-		pLabel->SetPositionStyle(Widgets::Widget::HPOSITION_STYLE::CENTER, Widgets::Widget::VPOSITION_STYLE::MIDDLE);
+		pLabel->SetAlignment(Widgets::HAlignment::CENTER, Widgets::VAlignment::MIDDLE);
 		pContainer->AddWidget(pLabel);
 
 		//create layout containing ok and cancel buttons
