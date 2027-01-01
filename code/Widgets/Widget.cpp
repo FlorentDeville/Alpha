@@ -39,8 +39,8 @@ namespace Widgets
 		m_layout.m_widthPolicy = FIXED;
 		m_layout.m_heightPolicy = FIXED;
 		m_layout.m_defaultSize = Core::UInt2(0, 0);
-		m_layout.m_hPositionStyle = HAlignment::LEFT;
-		m_layout.m_vPositionStyle = VAlignment::TOP;
+		m_layout.m_hAlignment = HAlignment::LEFT;
+		m_layout.m_vAlignment = VAlignment::TOP;
 	}
 
 	Widget::~Widget()
@@ -165,7 +165,7 @@ namespace Widgets
 		if (availableSize.y < m_size.y) m_size.y = availableSize.y;
 
 		//calculate the final size depending on the position style
-		switch (m_layout.m_hPositionStyle)
+		switch (m_layout.m_hAlignment)
 		{
 		case HAlignment::LEFT:
 			m_absPos.x = parentAbsPos.x + m_margin.m_left;
@@ -180,7 +180,7 @@ namespace Widgets
 			break;
 		}
 
-		switch (m_layout.m_vPositionStyle)
+		switch (m_layout.m_vAlignment)
 		{
 		case VAlignment::TOP:
 			m_absPos.y = parentAbsPos.y + m_margin.m_top;
@@ -442,8 +442,8 @@ namespace Widgets
 
 	void Widget::SetAlignment(HAlignment hAlign, VAlignment vAlign)
 	{
-		m_layout.m_hPositionStyle = hAlign;
-		m_layout.m_vPositionStyle = vAlign;
+		m_layout.m_hAlignment = hAlign;
+		m_layout.m_vAlignment = vAlign;
 	}
 
 	void Widget::SetName(const std::string& name)

@@ -170,8 +170,8 @@ namespace Widgets
 		public:
 			SizePolicy m_widthPolicy;
 			SizePolicy m_heightPolicy;
-			HAlignment m_hPositionStyle;
-			VAlignment m_vPositionStyle;
+			HAlignment m_hAlignment;
+			VAlignment m_vAlignment;
 			Core::UInt2 m_defaultSize; // size provided by the client and used when style is default
 		};
 
