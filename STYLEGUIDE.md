@@ -13,7 +13,7 @@ The opening brace comes in a new line. Don't put the opening brace at the end of
 ```
 void Bar(void)
 {
-	foo();
+	Foo();
 }
 ```
 
