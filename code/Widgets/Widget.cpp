@@ -30,7 +30,7 @@ namespace Widgets
 		, m_borderWidth(0)
 		, m_name()
 		, m_enabled(true)
-		, m_focusPolicy(FOCUS_POLICY::DEFAULT)
+		, m_focusPolicy(FocusPolicy::DEFAULT)
 		, m_pParent(nullptr)
 		, m_padding()
 		, m_visibleRect()
@@ -451,7 +451,7 @@ namespace Widgets
 		m_name = name;
 	}
 
-	void Widget::SetFocusPolicy(FOCUS_POLICY policy, bool recursive)
+	void Widget::SetFocusPolicy(FocusPolicy policy, bool recursive)
 	{
 		m_focusPolicy = policy;
 
@@ -502,7 +502,7 @@ namespace Widgets
 		return m_size.y;
 	}
 
-	FOCUS_POLICY Widget::GetFocusPolicy() const
+	FocusPolicy Widget::GetFocusPolicy() const
 	{
 		return m_focusPolicy;
 	}

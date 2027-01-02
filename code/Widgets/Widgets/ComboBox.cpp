@@ -32,18 +32,18 @@ namespace Widgets
 		const Widgets::WidgetMgr& widgetMgr = Widgets::WidgetMgr::Get();
 		Rendering::TextureId expandedIcon = widgetMgr.GetIconTextureId(Widgets::IconId::kIconDown);
 		Widgets::Icon* pIcon = new Widgets::Icon(expandedIcon);
-		pIcon->SetFocusPolicy(FOCUS_POLICY::NO_FOCUS);
+		pIcon->SetFocusPolicy(FocusPolicy::NO_FOCUS);
 		pIcon->SetAlignment(HAlignment::LEFT, VAlignment::MIDDLE);
 
 		m_pLabel = new Label();
 		m_pLabel->SetSize(Core::UInt2(0, 20));
-		m_pLabel->SetFocusPolicy(FOCUS_POLICY::NO_FOCUS);
+		m_pLabel->SetFocusPolicy(FocusPolicy::NO_FOCUS);
 		pLayout->AddWidget(m_pLabel);
 
 		pLayout->AddWidget(pIcon);
 		pLayout->GetDefaultStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		pLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
-		pLayout->SetFocusPolicy(FOCUS_POLICY::NO_FOCUS);
+		pLayout->SetFocusPolicy(FocusPolicy::NO_FOCUS);
 
 		m_pOptionsContainer = new Container();
 		m_pOptionsContainer->Disable();
@@ -60,7 +60,7 @@ namespace Widgets
 		m_pOptionsLayout->GetHoverStyle().SetBackgroundColor(Widgets::Color(0, 0, 0, 0));
 		m_pOptionsContainer->AddWidget(m_pOptionsLayout);
 
-		m_pOptionsContainer->SetFocusPolicy(FOCUS_POLICY::NO_FOCUS, true);
+		m_pOptionsContainer->SetFocusPolicy(FocusPolicy::NO_FOCUS, true);
 
 		GetDefaultStyle().SetBorderSize(1);
 		GetDefaultStyle().ShowBorder(true);
@@ -141,7 +141,7 @@ namespace Widgets
 
 		Button* pButton = new Button(label);
 		pButton->SetSizePolicy(FILL, FIXED);
-		pButton->SetFocusPolicy(FOCUS_POLICY::NO_FOCUS, true);
+		pButton->SetFocusPolicy(FocusPolicy::NO_FOCUS, true);
 		pButton->OnMouseDown([this, optionIndex](const Widgets::MouseEvent& ev)
 			{
 				InternalSetSelection(optionIndex);

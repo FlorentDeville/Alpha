@@ -6,7 +6,7 @@
 
 namespace Widgets
 {
-	enum class FOCUS_POLICY
+	enum class FocusPolicy
 	{
 		DEFAULT,
 		NO_FOCUS
