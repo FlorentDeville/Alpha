@@ -143,6 +143,12 @@ namespace Editors
 		}
 
 		m_pClassName->SetText("");
+
+		//Remove this when Widget doesn't have a list of children anymore.
+		//PropertyGridWidget should inherit from ScrollContainer which inherits from SingleChildWidget.
+		//In the ScrollContainer::ArrangeContent, I can compute correctly m_absOffset dynamically
+		//and shouldn't need to reset it here.
+		m_absPosOffset = Core::Int2(0, 0);
 	}
 
 	Core::Array<PropertyGridItem*>& PropertyGridWidget::GetPropertyGridItems()
