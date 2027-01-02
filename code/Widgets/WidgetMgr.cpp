@@ -181,6 +181,9 @@ namespace Widgets
 
 	void WidgetMgr::Release()
 	{
+		if (m_pOverlay && m_isOverlayModal)
+			delete m_pOverlay;
+
 		Rendering::PipelineStateMgr::Get().DeletePipelineState(m_widgetViewportPsoId);
 
 		Rendering::TextureMgr& textureMgr = Rendering::TextureMgr::Get();
