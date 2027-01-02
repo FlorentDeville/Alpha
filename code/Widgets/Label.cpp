@@ -19,7 +19,7 @@ namespace Widgets
 	{
 		SetSize(Core::UInt2(0, 20));
 		SetSizePolicy(FILL, FIXED);
-		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
+		m_focusPolicy = FOCUS_POLICY::NO_FOCUS;
 	}
 
 	Label::Label(const std::string& text)
@@ -50,7 +50,7 @@ namespace Widgets
 		GetMargin().m_left = locX;
 		GetMargin().m_top = locY;
 		SetSizePolicy(FILL, FIXED);
-		m_focusPolicy = Widget::FOCUS_POLICY::NO_FOCUS;
+		m_focusPolicy = FOCUS_POLICY::NO_FOCUS;
 	}
 
 	Label::~Label()

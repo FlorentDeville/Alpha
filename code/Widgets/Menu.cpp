@@ -25,7 +25,7 @@ namespace Widgets
 		m_pLayout->GetHoverStyle().SetBorderColor(Color(0.44f, 0.44f, 0.44f, 1.f));
 		m_pLayout->GetHoverStyle().SetBackgroundColor(Color(0.24f, 0.24f, 0.24f, 1.f));
 		m_pLayout->SetDirection(Layout::Direction::Vertical);
-		m_pLayout->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
+		m_pLayout->SetFocusPolicy(FOCUS_POLICY::NO_FOCUS);
 		AddWidget(m_pLayout);
 	}
 

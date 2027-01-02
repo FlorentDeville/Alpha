@@ -502,7 +502,7 @@ namespace Widgets
 		return m_size.y;
 	}
 
-	Widget::FOCUS_POLICY Widget::GetFocusPolicy() const
+	FOCUS_POLICY Widget::GetFocusPolicy() const
 	{
 		return m_focusPolicy;
 	}

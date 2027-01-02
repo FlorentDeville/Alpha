@@ -16,6 +16,7 @@
 #include "Widgets/Events/PostedEventCallback.h"
 #include "Widgets/Tools/Alignment.h"
 #include "Widgets/Tools/Color.h"
+#include "Widgets/Tools/FocusPolicy.h"
 #include "Widgets/Tools/Margin.h"
 #include "Widgets/Tools/Size.h"
 #include "Widgets/Tools/SizeStyle.h"
@@ -61,12 +62,6 @@ namespace Widgets
 		//All the widgets (including the text) are between the near and far plane. The distances are in world space.
 		static const float NEAR_CAMERA_PLANE;
 		static const float FAR_CAMERA_PLANE;
-
-		enum class FOCUS_POLICY
-		{
-			DEFAULT,
-			NO_FOCUS
-		};
 
 		Widget();
 		virtual ~Widget();
