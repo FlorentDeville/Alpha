@@ -512,11 +512,6 @@ namespace Widgets
 		return Widgets::WidgetMgr::Get().GetFocusedWidget() == this;
 	}
 
-	const std::vector<Widget*>& Widget::GetChildren() const
-	{
-		return m_children;
-	}
-
 	uint32_t Widget::GetChildrenCount() const
 	{
 		return static_cast<uint32_t>(m_children.size());

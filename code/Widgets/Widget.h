@@ -121,9 +121,7 @@ namespace Widgets
 		FocusPolicy GetFocusPolicy() const;
 		bool HasFocus() const;
 
-		const std::vector<Widget*>& GetChildren() const;
 		uint32_t GetChildrenCount() const;
-
 		Widget* GetChild(int ii);
 
 		Widget* GetParent();

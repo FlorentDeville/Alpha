@@ -279,23 +279,21 @@ namespace Widgets
 
 		m_columnWidth[column] = width;
 
-		std::vector<Widgets::Widget*> rows = m_pLayout->GetChildren();
-		
-		if (rows.size() < 1)
+		if (m_pLayout->GetChildrenCount() < 1)
 			return;
 
 		//first resize the header
 		{
-			Widgets::Widget* pHeaderRow = rows[0];
-			Widgets::Widget* pCell = pHeaderRow->GetChildren()[column * 2];
+			Widgets::Widget* pHeaderRow = m_pLayout->GetChild(0);
+			Widgets::Widget* pCell = pHeaderRow->GetChild(column * 2);
 			pCell->SetWidth(width);
 		}
 
 		//now resize the rows
-		for(size_t ii = 1; ii < rows.size(); ++ii)
+		for(uint32_t ii = 1; ii < m_pLayout->GetChildrenCount(); ++ii)
 		{
-			Widgets::Widget* pRow = rows[ii];
-			Widgets::Widget* pCell = pRow->GetChildren()[column];
+			Widgets::Widget* pRow = m_pLayout->GetChild(ii);
+			Widgets::Widget* pCell = pRow->GetChild(column);
 			Core::UInt2 size = pCell->GetSize();
 			size.x = width;
 			pCell->SetSize(size);
@@ -756,14 +754,14 @@ namespace Widgets
 		if (!pRowLayout)
 			return nullptr;
 
-		Widget* pCell = pRowLayout->GetChildren()[index.GetColumn()];
+		Widget* pCell = pRowLayout->GetChild(index.GetColumn());
 		if (!pCell)
 			return nullptr;
 
 		if (index.GetColumn() == 0) // first column is a layout, not a label
 		{
 			Layout* pCellLayout = static_cast<Layout*>(pCell);
-			pCell = pCellLayout->GetChildren().back(); //the last widget is the label
+			pCell = pCellLayout->GetChild(pCellLayout->GetChildrenCount() -1); //the last widget is the label
 		}
 
 		Label* pLabel = static_cast<Label*>(pCell);
@@ -835,13 +833,20 @@ namespace Widgets
 
 	int TreeView::GetRowIndexInLayout(const Layout* pLayout) const
 	{
-		const std::vector<Widgets::Widget*> children = m_pLayout->GetChildren();
-		std::vector<Widgets::Widget*>::const_iterator it = std::find(children.cbegin(), children.cend(), pLayout);
+		uint32_t index = 0;
+		bool found = false;
+		for (index = 0; index < m_pLayout->GetChildrenCount(); ++index)
+		{
+			if (m_pLayout->GetChild(index) == pLayout)
+			{
+				found = true;
+				break;
+			}
+		}
 
-		if (it == children.cend())
+		if (!found)
 			return -1;
 
-		int index = static_cast<int>(std::distance(children.cbegin(), it));
 		return index;
 	}
 

@@ -134,12 +134,10 @@ namespace Editors
 
 		m_properties.Clear();
 
-		uint32_t count = m_pInternalLayout->GetChildrenCount();
-		const std::vector<Widgets::Widget*>& children = m_pInternalLayout->GetChildren();
 		uint32_t ii = 1;
 		while(ii < m_pInternalLayout->GetChildrenCount())
 		{
-			m_pInternalLayout->DeleteChild(children[ii]);
+			m_pInternalLayout->DeleteChild(m_pInternalLayout->GetChild(ii));
 		}
 
 		m_pClassName->SetText("");

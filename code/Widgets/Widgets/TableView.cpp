@@ -114,20 +114,18 @@ namespace Widgets
 
 		m_columnWidth[column] = width;
 
-		std::vector<Widgets::Widget*> rows = m_pLayout->GetChildren();
-
 		//first resize the header
 		{
-			Widgets::Widget* pHeaderRow = rows[0];
-			Widgets::Widget* pCell = pHeaderRow->GetChildren()[column * 2];
+			Widgets::Widget* pHeaderRow = m_pLayout->GetChild(0);
+			Widgets::Widget* pCell = pHeaderRow->GetChild(column * 2);
 			pCell->SetWidth(width);
 		}
 
 		//now resize the rows
-		for(size_t ii = 1; ii < rows.size(); ++ii)
+		for(uint32_t ii = 1; ii < m_pLayout->GetChildrenCount(); ++ii)
 		{
-			Widgets::Widget* pRow = rows[ii];
-			Widgets::Widget* pCell = pRow->GetChildren()[column];
+			Widgets::Widget* pRow = m_pLayout->GetChild(ii);
+			Widgets::Widget* pCell = pRow->GetChild(column);
 			Core::UInt2 size = pCell->GetSize();
 			size.x = width;
 			pCell->SetSize(size);
@@ -302,7 +300,7 @@ namespace Widgets
 		for (const SelectionRow& deselectedRow : deselected)
 		{
 			//if the row was removed, it's possible deselected contains an out of range index
-			size_t childrenCount = m_pLayout->GetChildren().size();
+			size_t childrenCount = m_pLayout->GetChildrenCount();
 			int row = deselectedRow.GetStartIndex().GetRow();
 			
 			if (row < 0 || row >= childrenCount)
@@ -363,7 +361,7 @@ namespace Widgets
 		if (!pRowLayout)
 			return nullptr;
 
-		Widget* pCell = pRowLayout->GetChildren()[column];
+		Widget* pCell = pRowLayout->GetChild(column);
 		if (!pCell)
 			return nullptr;
 
@@ -377,7 +375,7 @@ namespace Widgets
 			return nullptr;
 
 		int layoutIndex = GetRowLayoutIndex(row);
-		Widget* pRow = m_pLayout->GetChildren()[layoutIndex]; //+1 because the first row is the header
+		Widget* pRow = m_pLayout->GetChild(layoutIndex);
 		if (!pRow)
 			return nullptr;
 
@@ -387,13 +385,20 @@ namespace Widgets
 
 	int TableView::GetRowIndex(const Layout* pLayout) const
 	{
-		const std::vector<Widgets::Widget*> children = m_pLayout->GetChildren();
-		std::vector<Widgets::Widget*>::const_iterator it = std::find(children.cbegin(), children.cend(), pLayout);
-
-		if (it == children.cend())
+		bool found = false;
+		uint32_t index = 0;
+		for (index = 0; index < m_pLayout->GetChildrenCount(); ++index)
+		{
+			if (m_pLayout->GetChild(index) == pLayout)
+			{
+				found = true;
+				break;
+			}
+		}
+		
+		if (!found)
 			return -1;
 
-		int index = static_cast<int>(std::distance(children.cbegin(), it));
 		index = index - 1; //-1 because the first row is the header
 		return index;
 	}

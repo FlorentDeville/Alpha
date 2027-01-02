@@ -37,8 +37,11 @@ namespace Widgets
 	void CreateRecursiveWidgetsDeque(Widget* pWidget, std::deque<Widget*>& widgetsDeque)
 	{
 		widgetsDeque.push_back(pWidget);
-		for (Widget* pChild : pWidget->GetChildren())
+		for (uint32_t ii = 0; ii < pWidget->GetChildrenCount(); ++ii)
+		{
+			Widget* pChild = pWidget->GetChild(ii);
 			CreateRecursiveWidgetsDeque(pChild, widgetsDeque);
+		}
 	}
 
 	WidgetMgr::WidgetMgr()
