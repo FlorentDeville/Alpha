@@ -16,6 +16,7 @@
 #include "Widgets/Events/PostedEventCallback.h"
 #include "Widgets/Tools/Alignment.h"
 #include "Widgets/Tools/Color.h"
+#include "Widgets/Tools/FocusPolicy.h"
 #include "Widgets/Tools/Margin.h"
 #include "Widgets/Tools/Size.h"
 #include "Widgets/Tools/SizeStyle.h"
@@ -62,12 +63,6 @@ namespace Widgets
 		static const float NEAR_CAMERA_PLANE;
 		static const float FAR_CAMERA_PLANE;
 
-		enum class FOCUS_POLICY
-		{
-			DEFAULT,
-			NO_FOCUS
-		};
-
 		Widget();
 		virtual ~Widget();
 
@@ -109,7 +104,7 @@ namespace Widgets
 
 		void SetName(const std::string& name);
 
-		void SetFocusPolicy(FOCUS_POLICY policy, bool recursive = false);
+		void SetFocusPolicy(FocusPolicy policy, bool recursive = false);
 
 		Core::UInt2 GetSize() const;
 		Core::UInt2 GetDesiredSize() const;
@@ -123,7 +118,7 @@ namespace Widgets
 		uint32_t GetWidth() const;
 		uint32_t GetHeight() const;
 
-		FOCUS_POLICY GetFocusPolicy() const;
+		FocusPolicy GetFocusPolicy() const;
 		bool HasFocus() const;
 
 		const std::vector<Widget*>& GetChildren() const;
@@ -197,7 +192,7 @@ namespace Widgets
 		//All the members of LayoutDat should be read only for the Widget class. Only the user cshould change values.
 		LayoutData m_layout;
 
-		FOCUS_POLICY m_focusPolicy;
+		FocusPolicy m_focusPolicy;
 
 		std::string m_name;
 

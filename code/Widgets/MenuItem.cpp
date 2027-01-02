@@ -20,7 +20,7 @@ namespace Widgets
 		, m_pShortcut(nullptr)
 		, m_isChecked(false)
 	{
-		SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
+		SetFocusPolicy(FocusPolicy::NO_FOCUS);
 		SetSizePolicy(SizePolicy::CONTENT, SizePolicy::CONTENT);
 		const int HEIGHT = 20;
 		GetHoverStyle().SetBorderColor(Color(0.48f, 0.48f, 0.48f, 1.f));
@@ -46,7 +46,7 @@ namespace Widgets
 		{
 			m_pLabel = new Label(name);
 			m_pLabel->SetSizePolicy(SizePolicy::FIXED, SizePolicy::FIXED);
-			m_pLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
+			m_pLabel->SetFocusPolicy(FocusPolicy::NO_FOCUS);
 			Core::UInt2 size = m_pLabel->GetSize();
 			size.x = LABEL_WIDTH;
 			size.y = HEIGHT;
@@ -60,7 +60,7 @@ namespace Widgets
 		{
 			m_pShortcutLabel = new Label();
 			m_pShortcutLabel->SetSizePolicy(SizePolicy::FIXED, SizePolicy::CONTENT);
-			m_pShortcutLabel->SetFocusPolicy(Widget::FOCUS_POLICY::NO_FOCUS);
+			m_pShortcutLabel->SetFocusPolicy(FocusPolicy::NO_FOCUS);
 			Core::UInt2 size = m_pShortcutLabel->GetSize();
 			size.x = SHORTCUT_WIDTH;
 			size.y = HEIGHT;
